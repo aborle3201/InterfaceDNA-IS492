@@ -1,0 +1,55 @@
+{
+ "_about": "Career-goal profiles defined by the InterfaceDNA team (not a university source). A student's stated goal is matched to a profile by its aliases; a course fits a profile when its official title or Course Explorer description contains the profile's keywords. The portal always shows which words matched and quotes the description, and labels the mapping as team-defined guidance, not advising.",
+ "profiles": {
+  "ai_ml": {
+   "label": "Machine learning and AI",
+   "aliases": ["machine learning", "ml engineer", "ml", "artificial intelligence", "ai engineer", "ai researcher", "ai", "deep learning", "nlp", "computer vision"],
+   "keywords": ["machine learning", "artificial intelligence", "neural", "deep learning", "reinforcement learning", "natural language", "computer vision", "data mining", "statistical learning", "learning algorithms", "generative"]
+  },
+  "data_science": {
+   "label": "Data science and analytics",
+   "aliases": ["data science", "data scientist", "data analyst", "analytics", "data analysis", "business intelligence", "data engineer"],
+   "keywords": ["data science", "data analysis", "data analytics", "analytics", "statistic", "data mining", "visualization", "database", "big data", "data management", "machine learning"]
+  },
+  "software": {
+   "label": "Software engineering",
+   "aliases": ["software engineer", "software developer", "developer", "programmer", "swe", "full stack", "backend", "frontend", "web developer", "app developer"],
+   "keywords": ["software engineering", "software design", "software development", "programming languages", "testing", "compiler", "web", "mobile", "object-oriented", "design patterns", "programming"]
+  },
+  "security": {
+   "label": "Security and privacy",
+   "aliases": ["security", "cybersecurity", "cyber security", "security analyst", "privacy", "cryptograph"],
+   "keywords": ["security", "cryptograph", "privacy", "secure", "attack", "trustworthy"]
+  },
+  "systems": {
+   "label": "Systems, cloud and networking",
+   "aliases": ["cloud", "systems engineer", "devops", "network engineer", "distributed systems", "infrastructure", "embedded", "site reliability"],
+   "keywords": ["operating system", "distributed", "network", "cloud", "parallel", "embedded", "internet of things", "systems programming", "computer architecture"]
+  },
+  "hci": {
+   "label": "Human-computer interaction and UX",
+   "aliases": ["ux", "user experience", "ui designer", "product designer", "hci", "human-computer interaction", "interaction designer", "usability"],
+   "keywords": ["human-computer interaction", "user experience", "usability", "user interface", "interaction design", "accessibility", "user-centered", "human factors", "design thinking"]
+  },
+  "information": {
+   "label": "Information management",
+   "aliases": ["information management", "information architect", "data governance", "librarian", "knowledge management", "records management", "information systems"],
+   "keywords": ["information organization", "metadata", "information retrieval", "data curation", "information systems", "database", "information policy", "digital libraries", "data governance"]
+  },
+  "product": {
+   "label": "Product management and entrepreneurship",
+   "aliases": ["product manager", "product management", "entrepreneur", "startup", "founder", "consultant", "tech lead", "management"],
+   "keywords": ["entrepreneur", "innovation", "product", "startup", "leadership", "business", "venture", "management", "marketing"]
+  },
+  "theory": {
+   "label": "Algorithms and theory",
+   "aliases": ["algorithms", "theory", "theoretical computer science", "competitive programming", "quant", "research scientist"],
+   "keywords": ["algorithm", "complexity", "combinatori", "theory of computation", "discrete", "optimization", "graph"]
+  },
+  "graphics": {
+   "label": "Graphics, games and XR",
+   "aliases": ["game developer", "game design", "graphics", "animation", "virtual reality", "augmented reality", "xr", "vr", "ar"],
+   "keywords": ["graphics", "game", "extended reality", "virtual reality", "augmented reality", "animation", "rendering", "visualization"]
+  }
+ }
+}

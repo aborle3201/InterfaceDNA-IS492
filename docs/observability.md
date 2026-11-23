@@ -42,7 +42,7 @@ The application is tested locally with pytest and FastAPI's TestClient: **52 tes
 |---|---|---|
 | Backend regression | pytest and TestClient (52 tests) | Does not independently validate browser usability |
 | Policy-source verification | `tools/verify_sources.py`: 81 quotations and every deadline date | Source documents may become outdated |
-| Live model evaluation | 42 intent-classification cases | Model output may vary between runs |
+| Live model evaluation | 50 intent-classification cases | Model output may vary between runs |
 | Browser checks | Headless-browser walkthroughs of the main flows, phone width and dark mode | Not every combination of student, term and question |
 | UI evidence | `validation/checkpoint3/` screenshots | Some reflect the previous prototype |
 | Operational logging | HTTP outcomes, latency, intent, entities, model usage and errors | Not a production monitoring system |

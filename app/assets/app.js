@@ -21,6 +21,12 @@ const TASKS = {
     suggest: () => ['Why can’t I register for spring?', 'Do I have any holds on my account?']},
   courses: {icon: '⌕', title: 'Find courses', desc: 'Search the class schedule by term, subject, credit hours or topic.',
     suggest: () => [`Show me 3 credit courses I can take in ${S.term}`, `What 400-level CS courses are offered in ${S.term}?`, 'Tell me about CS 425']},
+  plan: {icon: '▦', title: 'Plan my registration', desc: 'Check courses together for time clashes, overlaps, prerequisites, hours and what they do for your degree.',
+    suggest: p => [`Can I take ${sample(p, 3).join(', ')} in ${nextTerm()}?`, `Do ${sample(p, 2).join(' and ')} clash in ${nextTerm()}?`]},
+  fit: {icon: '★', title: 'Course fit & career goals', desc: 'See how a course counts toward your degree, what it unlocks and how it fits your career goal.',
+    suggest: p => [`How does ${sample(p, 1)[0]} help me become ${p.program.startsWith('IS') || p.program === 'IM_MS' ? 'a data analyst' : 'an ML engineer'}?`,
+      `What should I take in ${nextTerm()} to become ${p.program.startsWith('IS') || p.program === 'IM_MS' ? 'a UX designer' : 'a software engineer'}?`,
+      `How much does ${sample(p, 2)[1]} count toward my degree?`]},
   policy: {icon: '§', title: 'Policies & deadlines', desc: 'Ask about deadlines, refunds, full-time rules or registration dates.',
     suggest: () => [`What are the drop deadlines for ${S.term}?`, 'How many credits do international students need?', 'When does spring registration open?']},
   any: {icon: '?', title: 'Something else', desc: 'Describe what you want to do in your own words.',
@@ -35,6 +41,11 @@ const GROUPS = [
 ];
 const LEVEL = {ok: ['Verified', 'ok'], info: ['Note', 'info'], warn: ['Needs attention', 'warn'], block: ['Blocks action', 'block'], unknown: ['Not verified', '']};
 
+const nextTerm = () => S.terms.find(t => t.status === 'upcoming' && /^(Fall|Spring)/.test(t.term))?.term || 'Spring 2027';
+// Example courses for suggestions, by program (real course codes from the catalog).
+const SAMPLES = {CS_BS: ['CS 411', 'CS 425', 'CS 441'], IS_BS: ['IS 457', 'IS 445', 'IS 467'], CS_MCS: ['CS 425', 'CS 412', 'CS 498'],
+  IM_MS: ['IS 457', 'IS 590', 'IS 507'], ILEE_BS: ['TE 450', 'TE 360', 'TE 461']};
+const sample = (p, n) => (SAMPLES[p.program] || SAMPLES.CS_BS).slice(0, n);
 const droppable = p => p.term_courses.filter(c => c.status !== 'Completed');
 const S = {
   term: null, terms: [], current: null,
@@ -252,6 +263,15 @@ function viewAsk(p, task) {
           <li class="active">Understanding your goal (live AI)</li><li class="active">Checking ${esc(p.name.split(' ')[0])}'s record</li>
           <li class="active">Checking quoted university policy</li></ul>` : ''}
       </section>
+      ${task === 'plan' ? `<section class="card">
+        <h3>Or check a plan directly</h3>
+        <p class="small muted">Rules only, no AI. Term: <strong>${esc(S.term)}</strong> (change it in the term picker).</p>
+        <label class="field" for="cart">Courses (up to 8)</label>
+        <input id="cart" type="text" value="${esc(S.cart || sample(p, 3).join(', '))}" placeholder="CS 411, CS 425">
+        <label class="field" for="goal">Career goal (optional)</label>
+        <input id="goal" type="text" value="${esc(S.goal || '')}" placeholder="e.g. ML engineer, data analyst, UX designer">
+        <div class="actions"><button type="button" class="btn primary" id="check-plan" ${S.busy ? 'disabled' : ''}>Check my plan</button></div>
+      </section>` : ''}
       <aside class="card"><h3>How this works</h3>
         <p class="small muted">A language model (Groq) reads only your question to work out the task and any course you name. It never sees your record and never decides the outcome.</p>
         <p class="small muted">Rules then check ${esc(p.name.split(' ')[0])}'s record against quoted university policy, and anything the sources don't answer is marked <em>Not verified</em>.</p>
@@ -261,6 +281,21 @@ function viewAsk(p, task) {
   $('question').addEventListener('input', e => S.question = e.target.value);
   $('main').querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { S.question = c.textContent; $('question').value = S.question; $('question').focus(); }));
   $('analyze').addEventListener('click', () => analyze(p, task));
+  $('check-plan')?.addEventListener('click', () => checkPlan(p));
+}
+async function checkPlan(p) {
+  if (S.busy) return;
+  S.cart = $('cart').value; S.goal = $('goal').value;
+  const courses = S.cart.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+  if (!courses.length) { S.error = 'Add at least one course, for example CS 411.'; return viewAsk(p, 'plan'); }
+  Object.assign(S, {busy: true, error: ''});
+  try {
+    const d = await api('/api/plan', {student_id: p.id, term: S.term, courses, goal: S.goal || null});
+    Object.assign(S, {busy: false, receipt: null, resultTerm: d.term, sid: d.session_id, result: d.result, intent: d.intent,
+      entities: d.entities || {}, interpretation: null, usage: null});
+    $('failure').value = 'none';
+    go(`#/s/${p.id}/result`);
+  } catch (e) { S.busy = false; S.error = e.message; viewAsk(p, 'plan'); }
 }
 async function analyze(p, task) {
   if (S.busy) return;
@@ -284,6 +319,8 @@ function heading() {
   if (S.intent === 'course_info') return S.entities.course_code || 'Course details';
   if (S.intent === 'course_search') return `Courses for ${S.resultTerm}`;
   if (S.intent === 'record') return `Your courses · ${S.resultTerm}`;
+  if (S.intent === 'plan') return `Your ${S.resultTerm} registration plan`;
+  if (S.intent === 'course_fit') return S.entities.course_code ? `How ${S.entities.course_code} fits you` : 'Courses for your goal';
   return {graduation: 'Your graduation requirements', hold: 'Your registration holds',
     policy: 'University policies and deadlines'}[S.intent] || 'Here’s where to look';
 }
@@ -306,6 +343,28 @@ function coursesTable(r) {
       <td>${esc(c.credits || '—')}</td><td>${c.record ? `<span class="badge">${esc(c.record)}</span>` : '<span class="badge ok">Available</span>'}</td></tr>`).join('')}
     </tbody></table></div>${r.courses.length > shown.length ? `<p class="muted small">Showing ${shown.length} of ${r.courses.length}. Add a subject, level or topic to narrow the list.</p>` : ''}`
     : '<p class="muted">No courses match. Try fewer filters or another term.</p>'}</section>`;
+}
+const DAYS = [['M', 'Mon'], ['T', 'Tue'], ['W', 'Wed'], ['R', 'Thu'], ['F', 'Fri']];
+function scheduleTable(r) {
+  if (!r.schedule || !r.schedule.length) return '';
+  const timed = r.schedule.filter(m => m.start_min != null), other = r.schedule.filter(m => m.start_min == null);
+  const cell = d => timed.filter(m => m.days.includes(d)).sort((a, b) => a.start_min - b.start_min)
+    .map(m => `<div class="small"><strong>${esc(m.code)}</strong> ${esc(m.start)}–${esc(m.end)}<div class="muted">${esc(m.type)} ${esc(m.section)}${m.pot !== '1' ? ` · POT ${esc(m.pot)}` : ''}</div></div>`).join('') || '<span class="muted small">—</span>';
+  return `<section class="group"><h3>A clash-free weekly schedule</h3><div class="table-wrap"><table>
+    <thead><tr>${DAYS.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead>
+    <tbody><tr>${DAYS.map(([d]) => `<td style="vertical-align:top">${cell(d)}</td>`).join('')}</tr></tbody></table></div>
+    ${other.length ? `<p class="small muted">Arranged or online: ${[...new Set(other.map(m => `${m.code} ${m.section}`))].map(esc).join(', ')}</p>` : ''}
+    <p class="small muted">Sections and times from Course Explorer. Check seats and linked sections there before registering.</p></section>`;
+}
+function recommendationsTable(r) {
+  if (!r.recommendations) return '';
+  return `<section class="group"><h3>Suggested courses</h3>${r.recommendations.length ? `<div class="table-wrap"><table>
+    <thead><tr><th>Course</th><th>Why it fits</th><th>Degree</th><th>Prerequisites</th></tr></thead><tbody>
+    ${r.recommendations.map(x => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener"><strong>${esc(x.code)}</strong></a><div class="small">${esc(x.title)}</div></td>
+      <td><span class="badge ${x.score >= 2 ? 'ok' : 'info'}">${esc(x.fit)}</span><div class="small muted">“${esc(x.quote)}”</div></td>
+      <td>${x.counts ? '<span class="badge ok">Counts</span>' : '<span class="badge">Check</span>'}</td>
+      <td>${{met: '<span class="badge ok">Met</span>', unmet: '<span class="badge warn">Not met</span>'}[x.prerequisites] || '<span class="badge">Check</span>'}</td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="muted">No courses match this goal in this term.</p>'}</section>`;
 }
 function viewResult(p) {
   const r = S.result;
@@ -336,8 +395,8 @@ const status = r.status === 'ready'
     ${crumbs(['Students', '#/'], [p.name, `#/s/${p.id}`], [TASKS[S.task]?.title || 'Request', `#/s/${p.id}/ask/${S.task}`], ['Your page'])}
     <div class="page-head"><div><h1 tabindex="-1">${esc(heading())}</h1><p>${esc(r.summary)}</p></div>
       <a class="btn secondary" href="#/s/${esc(p.id)}/ask/${esc(S.task)}">Change my question</a></div>
-    <div class="interpretation"><span class="badge accent">AI interpretation</span> ${esc(S.interpretation)}
-      <span class="badge">term: ${esc(S.resultTerm || S.term)}</span><span class="badge">intent: ${esc(S.intent)}</span>${S.entities.course_code ? `<span class="badge">course: ${esc(S.entities.course_code)}</span>` : ''}
+    <div class="interpretation"><span class="badge accent">${S.interpretation == null ? 'Checked directly' : 'AI interpretation'}</span> ${esc(S.interpretation ?? 'Your courses were checked by the rules only; no AI was used.')}
+      <span class="badge">term: ${esc(S.resultTerm || S.term)}</span><span class="badge">intent: ${esc(S.intent)}</span>${S.entities.course_code ? `<span class="badge">course: ${esc(S.entities.course_code)}</span>` : ''}${(S.entities.course_codes || []).length ? `<span class="badge">courses: ${esc(S.entities.course_codes.join(', '))}</span>` : ''}${S.entities.goal ? `<span class="badge">goal: ${esc(S.entities.goal)}</span>` : ''}
       ${S.usage ? `<span>· ${esc(S.usage.model)}</span>` : ''}</div>
     <div class="alert ${status[0]}" role="status"><strong>${esc(status[1])}</strong></div>
     ${importantCard(r.important)}
@@ -345,6 +404,8 @@ const status = r.status === 'ready'
       <div>
         ${(r.metrics || []).length ? `<div class="metrics">${r.metrics.map(m => `<div class="metric${String(m.value).length > 14 ? ' long' : ''}"><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
         ${coursesTable(r)}
+        ${scheduleTable(r)}
+        ${recommendationsTable(r)}
         ${groups.map(([title, cs]) => `<section class="group"><h3>${esc(title)}</h3>${cs.map(checkHtml).join('')}</section>`).join('')}
         ${S.receipt ? `<div class="alert ${S.cancelled ? 'warn' : 'ok'}" style="margin-top:22px"><strong>${S.cancelled ? 'You cancelled this request.' : 'Already confirmed.'}</strong> Receipt <code>${esc(S.receipt)}</code>.</div>
           <div class="actions"><a class="btn secondary" href="#/s/${esc(p.id)}">Back to dashboard</a></div>` : r.status === 'ready' ? `

@@ -27,7 +27,8 @@ import rules  # noqa: E402
 
 SYSTEM = (BASE / 'prompts' / 'system.txt').read_text()
 SETTINGS = json.loads((BASE / 'prompts' / 'settings.json').read_text())
-INTENTS = ('drop', 'graduation', 'hold', 'record', 'course_search', 'course_info', 'policy', 'unknown')
+INTENTS = ('drop', 'graduation', 'hold', 'record', 'course_search', 'course_info', 'policy',
+           'plan', 'course_fit', 'unknown')
 TERM = re.compile(r'\b(fall|spring|summer|winter)\s+(\d{4})\b', re.I)
 TOPICS = ('full_time', 'deadlines', 'refunds', 'withdrawal', 'registration',
           'graduation_application', 'winter_session', 'holds')
@@ -44,6 +45,13 @@ class Start(BaseModel):
     message: str = Field(min_length=3, max_length=1000)
     student_id: str = Field(pattern=r'^S\d{5}$')
     term: str = Field(default=db.CURRENT_TERM, pattern=r'^(Fall|Spring|Summer|Winter) \d{4}$')
+
+
+class Plan(BaseModel):
+    student_id: str = Field(pattern=r'^S\d{5}$')
+    term: str = Field(pattern=r'^(Fall|Spring|Summer|Winter) \d{4}$')
+    courses: list[str] = Field(min_length=1, max_length=8)
+    goal: str | None = Field(default=None, max_length=80)
 
 
 class Confirm(BaseModel):
@@ -84,6 +92,14 @@ def normalize_term(raw, message):
     term = f'{m[1].title()} {m[2]}'
     typed = set(typed_terms(message))
     return term if term in typed and rules.term_info(term) else None
+
+
+def typed_codes(message):
+    """Every course code the student typed, in order, for known subjects only
+    (so 'at 400' is not read as a course)."""
+    known = db.subjects()
+    codes = [f'{a.upper()} {b}' for a, b in COURSE.findall(message) if a.upper() in known]
+    return list(dict.fromkeys(codes))
 
 
 def as_int(value):
@@ -213,7 +229,14 @@ def clean_entities(intent, raw, message):
         name = str(raw.get('course_name') or '').strip()
         if not out['course_code'] and 2 < len(name) <= 60 and name.lower() in message.lower():
             out['course_name'] = name
-    if intent in ('drop', 'record', 'course_search', 'course_info', 'policy'):
+    if intent == 'plan':
+        out['course_codes'] = typed_codes(message)
+    if intent == 'course_fit':
+        out['course_code'] = normalize_course(raw.get('course_code'), message)
+    if intent in ('plan', 'course_fit'):
+        goal = str(raw.get('goal') or '').strip()
+        out['goal'] = goal if 2 <= len(goal) <= 80 and goal.lower() in message.lower() else None
+    if intent in ('drop', 'record', 'course_search', 'course_info', 'policy', 'plan', 'course_fit'):
         # A single term the student typed is used even if the model missed it.
         known = [t for t in dict.fromkeys(typed_terms(message)) if rules.term_info(t)]
         out['term'] = normalize_term(raw.get('term'), message) or (known[0] if len(known) == 1 else None)
@@ -430,6 +453,33 @@ def start(body: Start):
         'result': result,
         'state': state,
     }
+
+
+@app.post('/api/plan')
+def plan(body: Plan):
+    """Registration planner cart: checked by the rules only, no model call."""
+    if not db.get_student(body.student_id):
+        raise HTTPException(404, 'Student not found')
+    term = known_term(body.term)
+    codes = []
+    for raw in body.courses:
+        m = COURSE.fullmatch(raw.strip())
+        if not m:
+            raise HTTPException(422, f'Not a course code: {raw[:20]}')
+        codes.append(f'{m[1].upper()} {m[2]}')
+    entities = {'course_codes': list(dict.fromkeys(codes))}
+    if body.goal and body.goal.strip():
+        entities['goal'] = body.goal.strip()
+    tic = time.perf_counter()
+    result = rules.evaluate('plan', body.student_id, entities, term=term)
+    sid = str(uuid.uuid4())
+    state = 'review' if result['status'] == 'ready' else 'blocked'
+    db.create_session(sid, body.student_id, 'plan', term, entities, state)
+    log.info('plan courses=%s state=%s latency_ms=%.0f', entities['course_codes'], state,
+             (time.perf_counter() - tic) * 1000)
+    result['important'] = rules.important(body.student_id, term)
+    return {'session_id': sid, 'term': term, 'intent': 'plan', 'entities': entities,
+            'interpretation': None, 'model_usage': None, 'result': result, 'state': state}
 
 
 @app.post('/api/requests/cancel')

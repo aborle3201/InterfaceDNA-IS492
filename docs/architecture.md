@@ -48,7 +48,7 @@ flowchart TD
 | Client | `app/index.html`, `app/assets/portal.css`, `app.js`. Five-step portal: choose a student, then a dashboard with *Needs your attention*, six service tiles, the term's schedule, *My requests*, the student record and key dates; then describe the goal; then an adaptive page with *Important for you*, grouped checks, course tables, *Where to check* directions and numbered quoted sources; then confirm and get a receipt. Also a term picker, a policy sources page with degree programs and class schedules, and a collapsed *Test scenarios* panel | Requires the server; no sign-in |
 | Orchestrator | Python FastAPI in `app/server.py`; page files served with `Cache-Control: no-cache` | Runs locally; deployment not yet verified |
 | AI model | Groq OpenAI-compatible endpoint, `openai/gpt-oss-120b`, temperature 0, JSON output, 1,000-token output cap | Live provider availability/quota required; free tier allows ~8,000 tokens/min |
-| Prompts | `app/prompts/system.txt` (intent definitions, entity rules, few-shot examples) and `settings.json`. Intents: `drop`, `graduation`, `hold`, `record`, `course_search`, `course_info`, `policy`, `unknown` | Intent/entity extraction only; not an autonomous tool-using agent |
+| Prompts | `app/prompts/system.txt` (intent definitions, entity rules, few-shot examples) and `settings.json`. Intents: `drop`, `graduation`, `hold`, `record`, `course_search`, `course_info`, `policy`, `plan`, `course_fit`, `unknown` | Intent/entity extraction only; not an autonomous tool-using agent |
 | Entity validation | `clean_entities()`: course codes, terms and keywords must appear in the student's text; numeric strings accepted; subjects must be known; credits 1–6, level 100–500, topic from a fixed set. `typed_terms()` resolves "next spring", "this fall", "next semester", "last semester". `resolve_name()` maps a course name to a code from the student's own courses or the catalog, and asks when several match. `precheck()` stops a multi-course drop, a term with no calendar, and a hypothetical "what if I fail…" graduation question | Filters only narrow results; they never supply facts |
 | University sources | PDFs in `University docs/`. `tools/extract_courses.py` and `tools/extract_offerings.py` build `sources/courses.json` and `sources/offerings.json` (text normalized to remove PDF ligatures). `sources/policies.json` and `sources/programs.json` hold hand-curated facts with verbatim quotes and dated values. `tools/verify_sources.py` checks every quote against its page and every date against its quote (81/81) | Retrieved November 4–5, 2026; not refreshed automatically |
 | Rule engine | `app/rules.py`. **Drops:** enrollment by term, pending drop requests, single-course withdrawal or cancellation, ISSS minimum, no-W and refund deadlines by part of term and level, graduate petition cutoff. **Graduation:** CS BS, IS BS, CS MCS and Information Management MS checks (required courses, total, unit, 500-level and advanced hours, hour caps, GPA), with a "Graduation is not guaranteed" summary and the graduation application. **Also:** holds and registration dates; the student's courses, grades, GPA and completed hours by term; course search with synonym-aware title matching; course details and degree relevance; quoted policy answers; important items; a guide to official pages for out-of-scope questions | Course part of term unknown; ILEE audit not supported; MCS breadth lists not in the documents; prerequisites not checked against transcripts |
@@ -58,7 +58,7 @@ flowchart TD
 | Actions | `/api/confirm` requires review state and explicit confirmation, reruns all rules and writes an `actions` row; `find_request()` blocks a repeat of an active request; `POST /api/requests/cancel` (explicit confirmation, own requests only) marks a request `cancelled`, after which its course counts again | Receipt only; no university action |
 | Fault injection | `/api/fault`: `none`, `policy_conflict`, `missing_record`, `service_outage`, applied to drops, graduation, holds, course search, course details and policy answers | Simulated faults rather than real provider outages |
 | Simulated date | `INTERFACEDNA_TODAY=YYYY-MM-DD` pins the date rules are evaluated on; otherwise the server's local date | Must be disclosed when used in a demo |
-| Model evaluation | `app/eval_intents.py` runs 42 cases in `app/prompts/intent_eval.json` (typical, edge, adversarial; intent, course code and expected filters) against the live model | Small set; one run per case |
+| Model evaluation | `app/eval_intents.py` runs 50 cases in `app/prompts/intent_eval.json` (typical, edge, adversarial; intent, course code and expected filters) against the live model | Small set; one run per case |
 | Observability | Python logging middleware plus model token usage | No stored monitoring dashboard or computed dollar cost |
 
 ## Important items and directions
@@ -106,7 +106,7 @@ A question outside the portal's scope gets **Here's where to look**: the importa
 
 1. **Student, term and goal.** The user selects a synthetic student and a term, then picks a service tile or writes a goal in their own words.
 2. **Live interpretation.** `POST /api/start` sends only the goal text to Groq, which returns an intent, entities and a short explanation.
-3. **Output validation.** The backend accepts only the eight intents and checks every entity against the student's text and allowed values. It resolves relative terms and course names, and stops early with an explanation for a multi-course drop, an unavailable term or a hypothetical failure question. The model never authorizes actions or supplies policy facts.
+3. **Output validation.** The backend accepts only the ten intents and checks every entity against the student's text and allowed values. It resolves relative terms and course names, and stops early with an explanation for a multi-course drop, an unavailable term or a hypothetical failure question. The model never authorizes actions or supplies policy facts.
 4. **Rule evaluation.** `app/rules.py` evaluates the student's record and the quoted facts for the selected term and evaluation date. Drops count pending drop requests; repeated requests are blocked with their receipt.
 5. **Adaptive page.** The backend returns metrics, checks with verification states, course tables, *Where to check* directions, numbered quoted sources and important items. The frontend renders them with fixed components rather than generating executable UI code.
 6. **Uncertainty and blocking.** Missing information, conflicting sources or an unverifiable deadline block confirmation and point to where the student can check.
@@ -180,3 +180,22 @@ The architecture has been validated as a local, synthetic-data prototype. It has
 - **Summer 2027** has session dates only, no Registrar drop deadlines.
 - The model classification is not fully deterministic at temperature 0; see the evaluation results above.
 - Production-grade authentication, request quotas, deployment and external integrations are out of scope.
+
+## Checkpoint 4 additions: registration planner and course fit
+
+- **Data:** `tools/fetch_sections.py` pulls real Fall 2026 and Spring 2027 sections from Course Explorer's public XML (one request per subject and term) into `sources/sections.json`:
+  - meeting days and times
+  - part of term
+  - restrictions
+  - official descriptions
+  - cross-listings
+  - "credit is not given for both" pairs
+
+  `sources/goals.json` holds team-defined career-goal profiles.
+- **Rules:** `app/planner.py` (deterministic, like `rules.py`):
+  - `plan()` checks a set of courses for offering, holds, repeats, credit overlap, prerequisites, time clashes, hours, F-1/J-1 minimum, tuition range and degree contribution.
+  - `find_schedule()` is a backtracking search over section groups that are linked by section letter. It returns one clash-free combination or, if none exists, the pairs that cannot fit together.
+  - `course_fit()` reports a course's degree role, hours left, unlocked courses, prerequisites and goal fit.
+  - `recommend()` ranks the term's courses for a goal.
+- **API:** `POST /api/plan` runs the planner without the model (a cart). The `plan` and `course_fit` intents reach it from natural language. Course codes for `plan` are taken only from what the student typed.
+- **Why this goes beyond a general LLM:** a chatbot doesn't have the student's record or the current section times. It also can't prove that a schedule is clash-free, or tie each claim to a source. Here, every check carries its Course Explorer, catalog or policy citation, unverifiable items are marked *Not verified*, and nothing is saved without confirmation.

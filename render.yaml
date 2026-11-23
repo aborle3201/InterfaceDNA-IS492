@@ -1,0 +1,20 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard -> New -> Blueprint -> connect this repository.
+# Set GROQ_API_KEY when Render asks for it (it is never stored in the repo).
+services:
+  - type: web
+    name: interfacedna
+    runtime: python
+    plan: free
+    rootDir: app
+    buildCommand: pip install -r requirements.txt && python db.py
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b

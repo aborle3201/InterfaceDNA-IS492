@@ -154,6 +154,15 @@ def evaluate(intent, student_id, entities, fault='none', on=None, term=None):
                        'not sure which applies. Check with the office that owns it.')
     if fault == 'missing_record' and intent == 'record':
         return blocked('Your student record is unavailable right now. Please try again later.')
+    if intent in ('plan', 'course_fit'):
+        import planner  # imports this module; loaded lazily to avoid a cycle
+        if fault == 'missing_record':
+            return blocked('Your student record is unavailable right now, so a plan can’t be '
+                           'checked against it. Please try again later.')
+        if intent == 'plan':
+            return already_requested(planner.plan(student, entities, on, term),
+                                     student['id'], intent, term, entities)
+        return planner.course_fit(student, entities, term)
     if intent == 'record':
         return record(student, term)
     if intent == 'course_search':

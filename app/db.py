@@ -253,6 +253,11 @@ def list_courses():
         return [dict(r) for r in conn.execute('SELECT code, title FROM courses')]
 
 
+def list_courses_full():
+    with transaction() as conn:
+        return [dict(r) for r in conn.execute('SELECT code, title, prerequisite FROM courses')]
+
+
 def get_course(code):
     with transaction() as conn:
         row = conn.execute('SELECT * FROM courses WHERE code = ?', (code,)).fetchone()
@@ -402,7 +407,8 @@ def find_request(student_id, intent, term, entities):
     """An already-confirmed request for the same task, if any."""
     return next((r for r in list_requests(student_id, active=True)
                  if r['intent'] == intent and r['term'] == term
-                 and r['entities'].get('course_code') == entities.get('course_code')),
+                 and r['entities'].get('course_code') == entities.get('course_code')
+                 and sorted(r['entities'].get('course_codes') or []) == sorted(entities.get('course_codes') or [])),
                 None)
 
 
