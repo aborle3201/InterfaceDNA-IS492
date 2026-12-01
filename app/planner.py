@@ -18,8 +18,10 @@ import rules
 from rules import Report, blocked, course_level
 
 CODE = re.compile(r'\b([A-Z]{2,4}) (\d{3})\b')
-DAY_NAMES = {'M': 'Mon', 'T': 'Tue', 'W': 'Wed', 'R': 'Thu', 'F': 'Fri', 'S': 'Sat', 'U': 'Sun'}
-SKIP_TYPES = re.compile(r'^(E\d|IND|ST|TH)$')  # exams, independent study, thesis
+DAY_NAMES = {'M': 'Mon', 'T': 'Tue', 'W': 'Wed',
+             'R': 'Thu', 'F': 'Fri', 'S': 'Sat', 'U': 'Sun'}
+# exams, independent study, thesis
+SKIP_TYPES = re.compile(r'^(E\d|IND|ST|TH)$')
 SEARCH_LIMIT = 200_000
 
 
@@ -68,7 +70,8 @@ def credits_of(code, c=None):
     cat = db.get_course(code)
     if cat:
         return cat['credits_min'], cat['credits_max']
-    nums = [int(n) for n in re.findall(r'\d+', (c or {}).get('credit_hours') or '')]
+    nums = [int(n) for n in re.findall(
+        r'\d+', (c or {}).get('credit_hours') or '')]
     return (min(nums), max(nums)) if nums else (None, None)
 
 
@@ -79,7 +82,8 @@ def prerequisite_text(code):
     if cat and cat['prerequisite']:
         return cat['prerequisite'], 'catalog'
     _, c = any_explorer(code)
-    m = re.search(r'Prerequisite:\s*([^\n]*)', (c or {}).get('description') or '')
+    m = re.search(r'Prerequisite:\s*([^\n]*)',
+                  (c or {}).get('description') or '')
     return (m[1].strip(), 'explorer') if m else (None, None)
 
 
@@ -89,7 +93,8 @@ def prerequisite_status(text, have, concurrent=()):
     'unknown'. Groups without course codes (consent, standing) are 'unknown'."""
     if not text:
         return 'met', []
-    groups = [g for part in text.split(';') for g in re.split(r'\band\b(?=[^;]*\b[A-Z]{2,4} \d{3})', part)]
+    groups = [g for part in text.split(';') for g in re.split(
+        r'\band\b(?=[^;]*\b[A-Z]{2,4} \d{3})', part)]
     unmet, unknown = [], False
     for g in groups:
         codes = [f'{a} {b}' for a, b in CODE.findall(g)]
@@ -120,7 +125,8 @@ def unlocks(code):
 def degree_role(student, prog, code):
     """(level, text): how one course counts toward the student's program."""
     subject = code.split()[0]
-    req = next((q for q in prog.get('required', []) if code in q['any_of']), None)
+    req = next((q for q in prog.get('required', [])
+               if code in q['any_of']), None)
     te = prog.get('technical_electives')
     if req:
         return 'ok', f'Required for {prog["name"]}: {req["label"]}.'
@@ -130,15 +136,23 @@ def degree_role(student, prog, code):
         return 'ok', (f'Eligible as a {prog["name"]} technical elective'
                       + (' and on the team project list.' if team else '.'))
     if prog.get('school_subject') == subject:
-        return 'ok', (f'Counts toward the {prog["school_hours"]} School of Information Sciences '
-                      'hours for your degree.')
+        label = prog.get(
+            'school_label',
+            f'{prog["school_subject"]} credit hours'
+        )
+        return 'ok', (
+            f'Counts toward the {prog["school_hours"]} '
+            f'{label} requirement for {prog["name"]}, '
+            'subject to applicable credit and degree-audit rules.'
+        )
     return 'unknown', (f'{code} isn’t a listed requirement for {prog["name"]} here; it may count '
                        'as an elective. Confirm with your academic advisor.')
 
 
 def progress(student):
     records = db.get_records(student['id'])
-    passed = [x for x in records if x['status'] == 'Completed' and x['grade'] != 'F']
+    passed = [x for x in records if x['status']
+              == 'Completed' and x['grade'] != 'F']
     current = [x for x in records if x['status'] in ('Enrolled', 'Registered')]
     return passed, current
 
@@ -152,7 +166,8 @@ def match_goal(goal):
     text = goal.lower()
     best, score = None, 0
     for key, p in _goals().items():
-        hits = sum(1 for a in p['aliases'] if re.search(rf'\b{re.escape(a.strip())}\b', text))
+        hits = sum(1 for a in p['aliases'] if re.search(
+            rf'\b{re.escape(a.strip())}\b', text))
         if hits > score:
             best, score = key, hits
     return best
@@ -186,12 +201,14 @@ def goal_check(r, profile_key, code, c=None, cite=()):
     label = _goals()[profile_key]['label']
     if score:
         r.check('ok' if score >= 2 else 'info', f'{code}: {fit_label(score).lower()} for {label}',
-                f'The official description mentions {", ".join(hits[:4])}: “{quote}”', list(cite),
+                f'The official description mentions {", ".join(hits[:4])}: “{quote}”', list(
+                    cite),
                 blocks=False)
     else:
         r.check('info', f'{code}: no direct match for {label}',
                 f'The official title and description of {code} don’t mention the topics '
-                f'linked to {label}. It may still be useful; ask your advisor.', list(cite),
+                f'linked to {label}. It may still be useful; ask your advisor.', list(
+                    cite),
                 blocks=False)
     return score
 
@@ -248,8 +265,11 @@ def components(student, c):
     groups = {}
     for meetings in by_crn.values():
         letter = (meetings[0]['section'] or '?')[:1]
-        groups.setdefault(letter, {}).setdefault(meetings[0]['type'], []).append(meetings)
-    timed = lambda g: any(m['start_min'] is not None for t in g.values() for sec in t for m in sec)
+        groups.setdefault(letter, {}).setdefault(
+            meetings[0]['type'], []).append(meetings)
+
+    def timed(g): return any(
+        m['start_min'] is not None for t in g.values() for sec in t for m in sec)
     ordered = sorted(groups.values(), key=lambda g: not timed(g))
     return [[g[t] for t in sorted(g)] for g in ordered]
 
@@ -261,7 +281,8 @@ def find_schedule(student, courses):
     for code, c in courses.items():
         comps = components(student, c)
         options[code] = comps or [[]]
-    order = sorted(options, key=lambda k: sum(len(t) for g in options[k] for t in g))
+    order = sorted(options, key=lambda k: sum(len(t)
+                   for g in options[k] for t in g))
     steps = 0
 
     def place(i, chosen):
@@ -366,7 +387,8 @@ def plan(student, entities, on, term):
                     'Repeating a passed course usually doesn’t earn credit again. Check with your '
                     'advisor first.', blocks=False, where=('Your academic advisor', None))
         elif code in in_progress:
-            now = next(x for x in current if x['code'] == code and x['term'] != term)
+            now = next(
+                x for x in current if x['code'] == code and x['term'] != term)
             r.check('warn', f'You’re taking {code} now',
                     f'{code} is on your {now["term"]} schedule ({now["status"]}). If you pass it, '
                     'repeating it usually doesn’t earn credit again.', blocks=False)
@@ -403,11 +425,13 @@ def plan(student, entities, on, term):
         text, origin = prerequisite_text(code)
         if not text:
             continue
-        state, unmet = prerequisite_status(text, have, concurrent=set(plan_codes))
+        state, unmet = prerequisite_status(
+            text, have, concurrent=set(plan_codes))
         cite = [r.course(db.get_course(code))] if origin == 'catalog' else (
             [offered_keys[code]] if code in offered_keys else [])
         if state == 'met':
-            r.check('ok', f'{code} prerequisites', f'Met by your record: {text}', cite, blocks=False)
+            r.check('ok', f'{code} prerequisites',
+                    f'Met by your record: {text}', cite, blocks=False)
         elif state == 'unmet' and student['level'] == 'UG':
             r.check('warn', f'{code} prerequisites not met',
                     f'Not found on your record: {"; ".join(unmet)}. Catalog: {text}', cite,
@@ -441,7 +465,8 @@ def plan(student, entities, on, term):
                     'the combination of these courses')
             r.check('block', 'Time clash: no section combination fits',
                     f'Every open section combination overlaps for {text}. Remove one course or '
-                    'choose another term.', [offered_keys[c] for p in pairs for c in p],
+                    'choose another term.', [offered_keys[c]
+                                             for p in pairs for c in p],
                     where=('Course Explorer', rules.COURSE_EXPLORER))
         else:
             for code in plan_codes:
@@ -474,7 +499,8 @@ def plan(student, entities, on, term):
         if student['visa'] in rules.VISAS:
             if lo >= minimum:
                 r.check('ok', f'{student["visa"]} full-time minimum',
-                        f'{hours} hours meets the {minimum}-hour minimum.', ['isss_full_time'],
+                        f'{hours} hours meets the {minimum}-hour minimum.', [
+                            'isss_full_time'],
                         blocks=False)
             else:
                 r.check('warn', f'Below the {student["visa"]} full-time minimum',
@@ -485,7 +511,8 @@ def plan(student, entities, on, term):
         ranges = r.fact('tuition_ranges')['values']
         rng = rules.tuition_range(lo, ranges)
         if rng:
-            r.metric('Tuition range', rng['name'] if isinstance(rng, dict) else rng)
+            r.metric('Tuition range', rng['name']
+                     if isinstance(rng, dict) else rng)
 
     # 8. Degree contribution and hours left
     new_hours = sum((credits_of(x, explorer_data.get(x))[0] or 0) for x in wanted
@@ -493,11 +520,13 @@ def plan(student, entities, on, term):
     done_hours = sum(x['credits'] for x in passed)
     now_hours = sum(x['credits'] for x in current)
     left = max(0, prog['total_hours'] - done_hours - now_hours - new_hours)
-    r.metric(f'Hours left toward {prog["name"]} after this plan (of {prog["total_hours"]})', left)
+    r.metric(
+        f'Hours left toward {prog["name"]} after this plan (of {prog["total_hours"]})', left)
     contributions = []
     for code in wanted:
         level, text = degree_role(student, prog, code)
-        contributions.append({'code': code, 'counts': level == 'ok', 'text': text})
+        contributions.append(
+            {'code': code, 'counts': level == 'ok', 'text': text})
         r.check(level, f'{code} toward your degree', text, [pkey] if level == 'ok' else [],
                 blocks=False)
 
@@ -561,12 +590,14 @@ def course_fit(student, entities, term):
         r.check('info', 'Your record', f'{record}.', blocks=False)
 
     level, text = degree_role(student, prog, code)
-    r.check(level, 'Counts toward your degree', text, [pkey] if level == 'ok' else [], blocks=False)
+    r.check(level, 'Counts toward your degree', text, [
+            pkey] if level == 'ok' else [], blocks=False)
     done_hours = sum(x['credits'] for x in passed)
     now_hours = sum(x['credits'] for x in current)
     add = 0 if record else (a or 0)
     left = max(0, prog['total_hours'] - done_hours - now_hours - add)
-    r.metric(f'Hours left toward {prog["name"]} after it (of {prog["total_hours"]})', left)
+    r.metric(
+        f'Hours left toward {prog["name"]} after it (of {prog["total_hours"]})', left)
 
     opens = unlocks(code)
     if opens:
@@ -579,7 +610,8 @@ def course_fit(student, entities, term):
     if text_p:
         have = {x['code'] for x in passed} | {x['code'] for x in current}
         state, unmet = prerequisite_status(text_p, have)
-        lvl = {'met': 'ok', 'unmet': 'warn' if student['level'] == 'UG' else 'unknown'}.get(state, 'unknown')
+        lvl = {'met': 'ok', 'unmet': 'warn' if student['level'] == 'UG' else 'unknown'}.get(
+            state, 'unknown')
         r.check(lvl, 'Prerequisites',
                 {'met': f'Met by your record: {text_p}',
                  'unmet': f'Not found on your record: {"; ".join(unmet)}. Catalog: {text_p}'}.get(
@@ -626,7 +658,8 @@ def recommend(student, profile, term):
         rows.append({'code': code, 'title': c['title'], 'fit': fit_label(score), 'score': score,
                      'matched': hits[:4], 'quote': quote, 'counts': counts == 'ok', 'degree': why,
                      'prerequisites': state, 'url': c['url']})
-    rows.sort(key=lambda x: (-x['counts'], x['prerequisites'] != 'met', -x['score'], x['code']))
+    rows.sort(
+        key=lambda x: (-x['counts'], x['prerequisites'] != 'met', -x['score'], x['code']))
     rows = rows[:10]
     label = _goals()[profile]['label']
     r.metric('Goal', label)
@@ -639,6 +672,7 @@ def recommend(student, profile, term):
     goal_note(r)
     for x in rows:
         x['source'] = cite_explorer(r, term, term_courses(term)[x['code']])
-    out = r.result(f'{len(rows)} {term} course(s) that fit {label}.', None, status='info')
+    out = r.result(
+        f'{len(rows)} {term} course(s) that fit {label}.', None, status='info')
     out['recommendations'] = rows
     return out

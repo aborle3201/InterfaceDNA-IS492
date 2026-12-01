@@ -31,6 +31,8 @@ def section_url(term, code):
     season, year = term.split()
     subject, number = code.split()
     return f'{COURSE_EXPLORER}schedule/{year}/{season.lower()}/{subject}/{number}'
+
+
 LEVEL_WORD = {'UG': 'undergraduate', 'GR': 'graduate'}
 POT = {'1': 'full semester (POT 1)', 'A': 'first 8 weeks (POT A)',
        'B': 'second 8 weeks (POT B)'}
@@ -93,7 +95,7 @@ class Report:
             'publisher': 'University of Illinois Urbana-Champaign', 'url': None,
             'document': c['source_document'], 'page': c['source_page'],
             'quote': f'{c["code"]} {c["title"]} credit: {c["credits_text"]} Hours.'
-                     + (f' Prerequisite: {c["prerequisite"]}' if c['prerequisite'] else ''),
+            + (f' Prerequisite: {c["prerequisite"]}' if c['prerequisite'] else ''),
             'retrieved': '2026-11-04', 'synthetic': False,
         }
         return key
@@ -183,8 +185,8 @@ def already_requested(result, student_id, intent, term, entities):
     result['checks'].insert(0, {
         'level': 'block', 'title': title, 'cites': [], 'blocks': True,
         'text': f'Receipt {previous["receipt"]}, recorded '
-                f'{fmt(datetime.fromisoformat(previous["created_at"]).astimezone().date())}. '
-                'It is listed under My requests on your dashboard.'})
+        f'{fmt(datetime.fromisoformat(previous["created_at"]).astimezone().date())}. '
+        'It is listed under My requests on your dashboard.'})
     result.update(status='blocked', action=None, reason=f'{title}.')
     return result
 
@@ -196,7 +198,8 @@ def terms(on=None):
     on = on or today()
     out = []
     for t in db.get_terms():
-        begins, ends = date.fromisoformat(t['instruction_begins']), date.fromisoformat(t['finals_end'])
+        begins, ends = date.fromisoformat(
+            t['instruction_begins']), date.fromisoformat(t['finals_end'])
         out.append({
             'term': t['term'], 'calendar': t['key'],
             'begins': t['instruction_begins'], 'ends': t['finals_end'],
@@ -288,7 +291,8 @@ def key_dates(level, term=None, on=None):
     dates = [entry(cal['instruction_begins'], 'First day of instruction', info['calendar']),
              entry(cal['finals_end'], 'Final examinations end', info['calendar'])]
     with db.transaction() as conn:
-        keys = [r['key'] for r in conn.execute("SELECT key FROM policy_facts WHERE vals LIKE '[%'")]
+        keys = [r['key'] for r in conn.execute(
+            "SELECT key FROM policy_facts WHERE vals LIKE '[%'")]
     seen = set()
     for key in keys:
         for v in db.get_fact(key)['values']:
@@ -327,17 +331,20 @@ def drop(student, entities, fault, on, term):
     info = term_info(term)
     if not info:
         return blocked(f'Course information for {term} isn’t available.')
-    previous = db.find_request(student['id'], 'drop', term, {'course_code': code})
+    previous = db.find_request(
+        student['id'], 'drop', term, {'course_code': code})
     if previous:
         return blocked(f'You already requested to drop {code} for {term} '
                        f'(receipt {previous["receipt"][:8]}). It is listed under My requests.')
     # Courses with a recorded drop request no longer count toward hours.
     pending = {r['entities'].get('course_code') for r in db.list_requests(student['id'], active=True)
                if r['intent'] == 'drop' and r['term'] == term}
-    courses = [c for c in db.get_term_courses(student['id'], term) if c['code'] not in pending]
+    courses = [c for c in db.get_term_courses(
+        student['id'], term) if c['code'] not in pending]
     course = next((c for c in courses if c['code'] == code), None)
     if not course:
-        elsewhere = next((x for x in db.get_records(student['id']) if x['code'] == code), None)
+        elsewhere = next((x for x in db.get_records(
+            student['id']) if x['code'] == code), None)
         hint = ''
         if elsewhere and elsewhere['status'] == 'Completed':
             hint = f' You completed {code} in {elsewhere["term"]}.'
@@ -355,12 +362,14 @@ def drop(student, entities, fault, on, term):
 
     r = Report()
     level = student['level']
-    begins, ends = date.fromisoformat(info['begins']), date.fromisoformat(info['ends'])
+    begins, ends = date.fromisoformat(
+        info['begins']), date.fromisoformat(info['ends'])
     started = on >= begins
     registered = course['status'] == 'Registered'
     before = sum(c['credits'] for c in courses)
     after = before - course['credits']
-    r.metric('Course', f'{code} · {course["title"]} · {course["credits"]} hours')
+    r.metric(
+        'Course', f'{code} · {course["title"]} · {course["credits"]} hours')
     r.metric(f'{term} hours {"registered" if registered else "now"}', before)
     r.metric('Hours after drop', after)
     r.fact(info['calendar'])
@@ -433,7 +442,8 @@ def drop(student, entities, fault, on, term):
         rb, ra = tuition_range(before, ranges), tuition_range(after, ranges)
         refund_cites = ['tuition_ranges', 'tuition_range_refund',
                         *sorted({refunds[p]['key'] for p in pots})]
-        refund_open = [p for p in pots if on <= date.fromisoformat(refunds[p]['date'])]
+        refund_open = [p for p in pots if on <=
+                       date.fromisoformat(refunds[p]['date'])]
         if rb != ra and not refund_open:
             r.check('info', f'Tuition range changes from {rb} to {ra}, but no refund applies',
                     'A refund for a lower range requires dropping by the refund deadline '
@@ -469,7 +479,8 @@ def drop(student, entities, fault, on, term):
                 'Registrar’s academic calendar.', [], where=('Office of the Registrar academic calendar', None))
     else:
         cites = [parts['key'], *sorted({no_w[p]['key'] for p in pots})]
-        still_open = [p for p in pots if on <= date.fromisoformat(no_w[p]['date'])]
+        still_open = [p for p in pots if on <=
+                      date.fromisoformat(no_w[p]['date'])]
         dates = (f'Deadlines for {LEVEL_WORD[level]} students to drop '
                  f'without a grade of W: {pot_dates(no_w, pots)}.')
         if 'A' not in pots:
@@ -486,7 +497,8 @@ def drop(student, entities, fault, on, term):
             r.check('unknown', 'Drop deadline depends on the course’s part of term',
                     f'{code} is on the {term} class schedule, but its part of '
                     'term isn’t available here. ' + dates + ' Check the Section Details on '
-                    'Course Explorer.', cites + ['drop_deadlines_by_part_of_term'],
+                    'Course Explorer.', cites +
+                    ['drop_deadlines_by_part_of_term'],
                     where=(f'{code} section details on Course Explorer', section_url(term, code)))
 
     summary = (f'Dropping {code} would take your {term} registration from {before} to {after} hours.'
@@ -515,7 +527,8 @@ def graduation(student, fault, on):
             'Contact your graduate program office.', r)
 
     records = db.get_records(student['id'])
-    passed = [x for x in records if x['status'] == 'Completed' and x['grade'] != 'F']
+    passed = [x for x in records if x['status']
+              == 'Completed' and x['grade'] != 'F']
     current = [x for x in records if x['status'] == 'Enrolled']
     done_codes = {x['code'] for x in passed}
     now_codes = {x['code'] for x in current}
@@ -532,7 +545,8 @@ def graduation(student, fault, on):
     def threshold(title, done, now, need, unit='hours'):
         nonlocal missing
         if done >= need:
-            r.check('ok', title, f'{done} of {need} {unit} completed.', blocks=False)
+            r.check('ok', title,
+                    f'{done} of {need} {unit} completed.', blocks=False)
         elif done + now >= need:
             r.check('info', title,
                     f'{done} of {need} {unit} completed; met if current courses are passed.',
@@ -551,7 +565,8 @@ def graduation(student, fault, on):
             r.check('ok', req['label'], f'Completed ({hit[0]}).', blocks=False)
         elif any(c in now_codes for c in req['any_of']):
             now = next(c for c in req['any_of'] if c in now_codes)
-            r.check('info', req['label'], f'In progress ({now}).', blocks=False)
+            r.check('info', req['label'],
+                    f'In progress ({now}).', blocks=False)
         else:
             missing += 1
             r.check('warn', req['label'],
@@ -559,7 +574,8 @@ def graduation(student, fault, on):
                     f'(any of: {", ".join(req["any_of"])}).', blocks=False)
 
     if 'upper_division_hours' in prog:
-        upper = lambda rows: sum(x['credits'] for x in rows if course_level(x['code']) >= 300)
+        def upper(rows): return sum(x['credits']
+                                    for x in rows if course_level(x['code']) >= 300)
         threshold('Upper-division hours (300/400-level)', upper(passed), upper(current),
                   prog['upper_division_hours'])
 
@@ -591,14 +607,18 @@ def graduation(student, fault, on):
 
     if 'school_hours' in prog:
         subj = prog['school_subject'] + ' '
-        school = lambda rows: sum(x['credits'] for x in rows if x['code'].startswith(subj))
+
+        def school(rows): return sum(x['credits']
+                                     for x in rows if x['code'].startswith(subj))
         threshold(prog.get('school_label', f'{prog["school_subject"]} hours (School of Information Sciences)'),
                   school(passed), school(current), prog['school_hours'])
 
     lv = prog.get('level_hours')
     if lv:
-        at_level = lambda rows: sum(x['credits'] for x in rows if course_level(x['code']) >= lv['level'])
-        threshold(f'{lv["level"]}-level hours', at_level(passed), at_level(current), lv['min'])
+        def at_level(rows): return sum(
+            x['credits'] for x in rows if course_level(x['code']) >= lv['level'])
+        threshold(f'{lv["level"]}-level hours',
+                  at_level(passed), at_level(current), lv['min'])
 
     rh = prog.get('range_hours')
     if rh:
@@ -609,30 +629,36 @@ def graduation(student, fault, on):
                   sum(x['credits'] for x in current if in_range(x)), rh['min'])
 
     for cap in prog.get('max_hours', []):
-        used = sum(x['credits'] for x in passed + current if x['code'] in cap['courses'])
+        used = sum(x['credits']
+                   for x in passed + current if x['code'] in cap['courses'])
         if used > cap['max']:
             missing += 1
             r.check('warn', cap['label'], f'{used} hours on record; at most {cap["max"]} can count '
                     'toward the degree.', blocks=False)
         else:
-            r.check('ok', cap['label'], f'{used} of at most {cap["max"]} hours used.', blocks=False)
+            r.check(
+                'ok', cap['label'], f'{used} of at most {cap["max"]} hours used.', blocks=False)
 
     if 'min_gpa' in prog:
         points = dict(GRADES)
-        graded = [x for x in records if x['status'] == 'Completed' and x['grade']]
+        graded = [x for x in records if x['status']
+                  == 'Completed' and x['grade']]
         gpa_checks = [('Cumulative GPA' if student['level'] == 'UG' else 'Program GPA',
                        graded, prog['min_gpa'])]
         if 'min_school_gpa' in prog:
             gpa_checks.append(('GPA in School courses',
-                               [x for x in graded if x['code'].startswith(prog['school_subject'] + ' ')],
+                               [x for x in graded if x['code'].startswith(
+                                   prog['school_subject'] + ' ')],
                                prog['min_school_gpa']))
         for title, rows, need in gpa_checks:
             hours = sum(x['credits'] for x in rows)
-            gpa = round(sum(x['credits'] * points[x['grade']] for x in rows) / hours, 2) if hours else None
+            gpa = round(sum(x['credits'] * points[x['grade']]
+                        for x in rows) / hours, 2) if hours else None
             if gpa is None:
                 r.check('unknown', title, 'No graded courses yet.', blocks=False)
             elif gpa >= need:
-                r.check('ok', title, f'{gpa:.2f} (minimum {need:.2f}).', blocks=False)
+                r.check('ok', title,
+                        f'{gpa:.2f} (minimum {need:.2f}).', blocks=False)
             else:
                 missing += 1
                 r.check('warn', title, f'{gpa:.2f}, below the {need:.2f} minimum.',
@@ -652,11 +678,11 @@ def graduation(student, fault, on):
     for item in prog['not_evaluated']:
         r.check('unknown', item,
                 'Not included in this check; confirm with your '
-                + ('academic advisor.' if student['level'] == 'UG' else 'graduate program office.'),
+                + ('academic advisor.' if student['level']
+                   == 'UG' else 'graduate program office.'),
                 blocks=False, where=('Your academic advisor' if student['level'] == 'UG'
                                      else 'Your graduate program office', None))
 
-    
     if missing:
         summary = (
             f'Graduation is not guaranteed. '
@@ -683,7 +709,6 @@ def graduation(student, fault, on):
     return r.result(summary, None, status='info')
 
 
-
 # ---- Registration holds -----------------------------------------------------
 
 def hold(student, fault, on):
@@ -695,11 +720,13 @@ def hold(student, fault, on):
     r = Report()
     spring = r.fact('calendar_spring_2027')['values']
     r.metric('Active holds', len(holds))
-    r.metric('Next term', f'{spring["term"]} (instruction begins {fmt(spring["instruction_begins"])})')
+    r.metric(
+        'Next term', f'{spring["term"]} (instruction begins {fmt(spring["instruction_begins"])})')
     priority = dated('spring_priority_registration', student['level'])
     open_reg = dated('spring_open_registration', student['level'])
     if priority and open_reg:
-        verb = lambda d: 'began' if on >= date.fromisoformat(d) else 'begins'
+        def verb(d): return 'began' if on >= date.fromisoformat(
+            d) else 'begins'
         r.check('info', f'{spring["term"]} registration dates',
                 f'Priority registration {verb(priority["date"])} {fmt(priority["date"])}; '
                 f'open registration {verb(open_reg["date"])} {fmt(open_reg["date"])}.',
@@ -771,12 +798,14 @@ def resolve_course_name(name, rows):
     """Course codes in `rows` whose title matches what the student called the course."""
     return sorted({r['code'] for r in rows if title_matches(name, r['title'])})
 
+
 def record_status(student_id):
     """Course code -> how the student has it on record (completed, enrolled, registered)."""
     out = {}
     for x in db.get_records(student_id):
         if x['status'] == 'Completed':
-            out[x['code']] = f'Completed {x["term"]} ({x["grade"]})' if x['grade'] != 'F' else out.get(x['code'])
+            out[x['code']] = f'Completed {x["term"]} ({x["grade"]})' if x['grade'] != 'F' else out.get(
+                x['code'])
         else:
             out[x['code']] = f'{x["status"]} {x["term"]}'
     return {k: v for k, v in out.items() if v}
@@ -785,7 +814,8 @@ def record_status(student_id):
 def course_search(student, e, term):
     offerings = db.get_offerings(term)
     if not offerings:
-        available = ', '.join(t for t in ('Fall 2026', 'Spring 2027') if db.get_offerings(t))
+        available = ', '.join(t for t in (
+            'Fall 2026', 'Spring 2027') if db.get_offerings(t))
         return blocked(f'The class schedule for {term} isn’t available here. '
                        f'Class schedules are available for {available}.')
     subject = e.get('subject')
@@ -862,8 +892,10 @@ def course_info(student, e):
         listing = db.get_offerings(term).get(subject)
         if listing and code in listing['courses']:
             offered.append((term, r.schedule(term, subject, listing)))
-    r.metric('Offered', ', '.join(t for t, _ in offered) or 'Not on the loaded schedules')
-    r.check('info', 'Prerequisites', c['prerequisite'] or 'None listed in the catalog.', [ckey])
+    r.metric('Offered', ', '.join(t for t, _ in offered)
+             or 'Not on the loaded schedules')
+    r.check('info', 'Prerequisites',
+            c['prerequisite'] or 'None listed in the catalog.', [ckey])
     if offered:
         r.check('ok', 'When it’s offered',
                 f'{code} is on the {" and ".join(t for t, _ in offered)} class schedule.',
@@ -879,7 +911,8 @@ def course_info(student, e):
     prog = db.get_program(student['program'])
     r.program(student['program'], prog)
     pkey = f'program:{student["program"]}'
-    req = next((q for q in prog.get('required', []) if code in q['any_of']), None)
+    req = next((q for q in prog.get('required', [])
+               if code in q['any_of']), None)
     te = prog.get('technical_electives')
     if req:
         r.check('ok', 'Counts toward your degree',
@@ -892,9 +925,20 @@ def course_info(student, e):
                 f'Eligible as a {prog["name"]} technical elective'
                 + (' and on the team project list.' if team else '.'), [pkey])
     elif prog.get('school_subject') == subject:
-        r.check('ok', 'Counts toward your degree',
-                f'Counts toward the {prog["school_hours"]} School of Information Sciences '
-                'hours for your degree.', [pkey])
+        label = prog.get(
+            'school_label',
+            f'{prog["school_subject"]} credit hours'
+        )
+        r.check(
+            'ok',
+            'Counts toward your degree',
+            (
+                f'Counts toward the {label} requirement '
+                f'for {prog["name"]}, '
+                'subject to applicable credit and degree-audit rules.'
+            ),
+            [pkey]
+        )
     else:
         r.check('unknown', 'Counts toward your degree',
                 f'{code} isn’t a listed requirement for {prog["name"]} here; it may count '
@@ -938,7 +982,8 @@ def policy(student, e, term, on):
         facts = facts[:2] + ['grad_isss_prior_approval'] + facts[2:]
     r = Report()
     for key in facts:
-        r.check('info', FACT_TITLES[key], r.fact(key)['quote'], [key], blocks=False)
+        r.check('info', FACT_TITLES[key], r.fact(
+            key)['quote'], [key], blocks=False)
     dates = [d for d in key_dates(student['level'], term, on)
              if any(w in d['label'].lower() for w in words)] if words else []
     for d in dates:
@@ -977,7 +1022,8 @@ def important(student_id, term=None, on=None, horizon=21, upcoming_count=5):
             f'{h["detail"]} Holds may prohibit registration changes, receiving a transcript '
             'or graduating.', 'Registration section of Student Self-Service')
 
-    courses = [c for c in db.get_term_courses(student_id, term) if c['status'] != 'Completed']
+    courses = [c for c in db.get_term_courses(
+        student_id, term) if c['status'] != 'Completed']
     hours = sum(c['credits'] for c in courses)
     upcoming = info['status'] == 'upcoming'
     if student['visa'] in VISAS and full_term(term) and info['status'] != 'past':
@@ -991,7 +1037,8 @@ def important(student_id, term=None, on=None, horizon=21, upcoming_count=5):
     prog, finishing_before = db.get_program(student['program']), False
     if prog.get('audit_supported') and info['status'] != 'past':
         records = db.get_records(student_id)
-        done = sum(x['credits'] for x in records if x['status'] == 'Completed' and x['grade'] != 'F')
+        done = sum(x['credits'] for x in records if x['status']
+                   == 'Completed' and x['grade'] != 'F')
         earlier = sum(x['credits'] for x in records if x['status'] != 'Completed'
                       and x['term'] != term and term_info(x['term'])
                       and term_info(x['term'])['begins'] < info['begins'])
@@ -1007,7 +1054,8 @@ def important(student_id, term=None, on=None, horizon=21, upcoming_count=5):
                     'Your Academic Office' if passed else 'Student Self-Service')
 
     if upcoming and full_term(term) and not holds and not finishing_before and not courses:
-        opens = [d for d in key_dates(level, term, on) if 'registration' in d['label'].lower()]
+        opens = [d for d in key_dates(
+            level, term, on) if 'registration' in d['label'].lower()]
         add('info', f'Not registered for {term} yet',
             f'You have no courses registered for {term}.'
             + ''.join(f' {d["label"]}: {d["display"]}{" (passed)" if d["past"] else ""}.' for d in opens),
@@ -1022,7 +1070,8 @@ def important(student_id, term=None, on=None, horizon=21, upcoming_count=5):
             continue
         shown += 1
         add('urgent' if days <= 7 else 'soon' if days <= horizon else 'info', d['label'],
-            f'{d["display"]} — {"today" if days == 0 else f"in {days} day" + ("s" if days != 1 else "")}.',
+            f'{d["display"]} — {"today" if days == 0 else f"in {days} day" +
+                                ("s" if days != 1 else "")}.',
             f'{d["source"]["publisher"]}: {d["source"]["title"]}', d['source']['url'])
 
     requests = db.list_requests(student_id, active=True)
@@ -1032,9 +1081,12 @@ def important(student_id, term=None, on=None, horizon=21, upcoming_count=5):
     order = {'urgent': 0, 'warn': 1, 'soon': 2, 'info': 3}
     return sorted(items, key=lambda i: order[i['urgency']])
 
+
 GUIDE = [
-    ('Visa and full-time enrollment', 'International Student and Scholar Services (ISSS)', ISSS_URL),
-    ('Refunds and tuition charges', 'Registrar: Refunds of Registration Charges', REFUNDS_URL),
+    ('Visa and full-time enrollment',
+     'International Student and Scholar Services (ISSS)', ISSS_URL),
+    ('Refunds and tuition charges',
+     'Registrar: Refunds of Registration Charges', REFUNDS_URL),
     ('Fall 2026 deadlines', 'Registrar: Fall 2026 Academic Calendar',
      'https://www.registrar.illinois.edu/fall-2026-academic-calendar/'),
     ('Spring 2027 deadlines', 'Registrar: Spring 2027 Academic Calendar',
@@ -1051,7 +1103,8 @@ def general(student, term):
     official places for each kind of question."""
     r = Report()
     for topic, where, url in GUIDE:
-        r.check('info', topic, f'Check {where}.', blocks=False, where=(where, url))
+        r.check('info', topic, f'Check {where}.',
+                blocks=False, where=(where, url))
     return r.result(
         'I can’t answer that question directly here. I can help with dropping a course, '
         'finding courses, course details, graduation requirements, holds, and policies and '
@@ -1074,11 +1127,13 @@ def record(student, term):
                            f'{c["status"]} ({c["grade"]})' if c['grade'] else c['status'])}
                for c in rows]
     records = db.get_records(student['id'])
-    done = sum(x['credits'] for x in records if x['status'] == 'Completed' and x['grade'] != 'F')
+    done = sum(x['credits'] for x in records if x['status']
+               == 'Completed' and x['grade'] != 'F')
     hours = sum(c['credits'] for c in rows)
     r.metric(f'{term} hours', hours)
     r.metric('Hours completed', done)
-    r.metric('GPA', f'{student["gpa"]:.2f}' if student['gpa'] is not None else '—')
+    r.metric(
+        'GPA', f'{student["gpa"]:.2f}' if student['gpa'] is not None else '—')
     r.check('info', 'Program', f'{student["program_name"]} · '
             f'{"Graduate" if student["level"] == "GR" else "Undergraduate"} · admitted {student["admit_term"]}'
             + (f' · {student["visa"]}' if student['visa'] else ''), blocks=False)
@@ -1090,7 +1145,9 @@ def record(student, term):
         r.check('info', 'Pending drop requests', f'{", ".join(sorted(pending))} marked as drop requested.',
                 blocks=False)
     status = info['status'] if info else 'current'
-    verb = {'past': 'took', 'upcoming': 'are registered for'}.get(status, 'are taking')
-    out = r.result(f'You {verb} {len(rows)} course(s) in {term} ({hours} hours).', None, status='info')
+    verb = {'past': 'took', 'upcoming': 'are registered for'}.get(
+        status, 'are taking')
+    out = r.result(
+        f'You {verb} {len(rows)} course(s) in {term} ({hours} hours).', None, status='info')
     out['courses'] = courses
     return out
