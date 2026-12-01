@@ -110,6 +110,8 @@ async function setTerm(term) {
 // ---- Shell -------------------------------------------------------------------
 function notify(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(notify.t); notify.t = setTimeout(() => el.hidden = true, 3500); }
 function setSteps(active) {
+  $('steps').hidden = active == null;
+  if (active == null) return;
   $('steps').innerHTML = STEPS.map((s, i) => `<li class="${i < active ? 'done' : ''}" ${i === active ? 'aria-current="step"' : ''}>${esc(s)}</li>`).join('');
 }
 function setChrome(route) {
@@ -366,57 +368,352 @@ function coursesTable(r) {
     </tbody></table></div>${r.courses.length > shown.length ? `<p class="muted small">Showing ${shown.length} of ${r.courses.length}. Add a subject, level or topic to narrow the list.</p>` : ''}`
     : '<p class="muted">No courses match. Try fewer filters or another term.</p>'}</section>`;
 }
-const DAYS = [['M', 'Mon'], ['T', 'Tue'], ['W', 'Wed'], ['R', 'Thu'], ['F', 'Fri']];
-// Weekly grid: selected Course Explorer sections, never inferred meeting times.
-const GRID_START = 8 * 60, GRID_END = 21 * 60, GRID_STEP = 30;
+
+const DAYS = [
+  ['M', 'Mon'],
+  ['T', 'Tue'],
+  ['W', 'Wed'],
+  ['R', 'Thu'],
+  ['F', 'Fri']
+];
+
+const GRID_STEP = 30;
+
+// Display each non-overlapping class meeting as one calendar block.
 function weeklyCalendar(r) {
-  if (!Array.isArray(r.schedule) || !r.schedule.length) return '';
-  const meetings = r.schedule.filter(m => m.start_min != null && m.end_min != null && Number.isFinite(Number(m.start_min)) && Number.isFinite(Number(m.end_min)) && Number(m.end_min) > Number(m.start_min));
-  const arranged = r.schedule.filter(m => !meetings.includes(m));
-  const dayItems = d => meetings.filter(m => String(m.days || '').includes(d));
-  const clashes = new Set();
-  for (const [d] of DAYS) {
-    const entries = dayItems(d);
-    entries.forEach((a, i) => entries.slice(i + 1).forEach(b => {
-      const samePart = !a.pot || !b.pot || String(a.pot) === String(b.pot) || String(a.pot) === '1' || String(b.pot) === '1';
-      if (samePart && Number(a.start_min) < Number(b.end_min) && Number(b.start_min) < Number(a.end_min)) {
-        clashes.add(`${d}|${a.code}|${a.section}|${a.start_min}`);
-        clashes.add(`${d}|${b.code}|${b.section}|${b.start_min}`);
-      }
-    }));
+  if (!Array.isArray(r.schedule) || !r.schedule.length) {
+    return '';
   }
-  const bounds = meetings.length ? [Math.max(0, Math.floor(Math.min(...meetings.map(m => +m.start_min)) / 60) * 60),
-  Math.min(24 * 60, Math.ceil(Math.max(...meetings.map(m => +m.end_min)) / 60) * 60)] : [GRID_START, 17 * 60];
-  const minutes = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
-  const rows = [];
-  for (let t = bounds[0]; t < bounds[1]; t += GRID_STEP) rows.push(`<tr><th scope="row">${minutes(t)}</th>${DAYS.map(([d]) => {
-    const active = dayItems(d).filter(m => +m.start_min < t + GRID_STEP && +m.end_min > t);
-    return `<td>${active.map(m => {
-      const clash = clashes.has(`${d}|${m.code}|${m.section}|${m.start_min}`);
-      return `<div class="calendar-meeting${clash ? ' clash' : ''}" aria-label="${esc(m.code)} ${esc(m.start)} to ${esc(m.end)}${clash ? ', overlapping meeting' : ''}">
-        <strong>${esc(m.code)}</strong><span>${esc(m.start)}–${esc(m.end)}</span>
-        <small>${esc(m.type || '')} ${esc(m.section || '')}${m.location ? ` · ${esc(m.location)}` : ''}</small>${clash ? '<strong class="clash-label">Time clash</strong>' : ''}</div>`;
-    }).join('')}</td>`;
-  }).join('')}</tr>`);
-  return `<section class="group"><h2>Weekly calendar</h2><p class="muted small">One suggested combination of sections from Course Explorer. Each 30-minute row shows meetings that overlap that time; repeated meeting labels indicate the same class continuing, not extra classes.</p>
-    ${clashes.size ? '<div class="alert block" role="alert"><strong>Time conflict detected in the shown schedule.</strong> Check highlighted cells before proceeding.</div>' : '<div class="alert ok">No overlapping times detected among the displayed meetings. Other registration restrictions may still apply.</div>'}
-    <div class="calendar-scroll" role="region" aria-label="Weekly class calendar; scroll horizontally on small screens" tabindex="0"><table class="week-calendar"><thead><tr><th scope="col">Time</th>${DAYS.map(([, name]) => `<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
-    ${arranged.length ? `<p class="small muted">Arranged/online or untimed sections: ${arranged.map(m => esc(`${m.code} ${m.section || ''}`)).join(', ')}</p>` : ''}
-    <p class="small muted">Seat availability and section linkages must be checked in Course Explorer. A blank cell is not a guarantee of availability.</p></section>`;
+
+  const meetings = r.schedule.filter(m =>
+    m.start_min != null &&
+    m.end_min != null &&
+    Number.isFinite(Number(m.start_min)) &&
+    Number.isFinite(Number(m.end_min)) &&
+    Number(m.end_min) > Number(m.start_min)
+  );
+
+  const arranged = r.schedule.filter(m => !meetings.includes(m));
+
+  const onDay = day =>
+    meetings.filter(m => String(m.days || '').includes(day));
+
+  const overlaps = (a, b) =>
+    Number(a.start_min) < Number(b.end_min) &&
+    Number(b.start_min) < Number(a.end_min);
+
+  const samePart = (a, b) =>
+    !a.pot ||
+    !b.pot ||
+    String(a.pot) === String(b.pot) ||
+    String(a.pot) === '1' ||
+    String(b.pot) === '1';
+
+  const clashes = new Set();
+
+  for (const [day] of DAYS) {
+    const entries = onDay(day);
+
+    entries.forEach((a, i) => {
+      entries.slice(i + 1).forEach(b => {
+        if (samePart(a, b) && overlaps(a, b)) {
+          clashes.add(
+            `${day}|${a.code}|${a.section}|${a.start_min}`
+          );
+          clashes.add(
+            `${day}|${b.code}|${b.section}|${b.start_min}`
+          );
+        }
+      });
+    });
+  }
+
+  const start = meetings.length
+    ? Math.floor(
+        Math.min(...meetings.map(m => Number(m.start_min))) /
+        GRID_STEP
+      ) * GRID_STEP
+    : 8 * 60;
+
+  const end = meetings.length
+    ? Math.ceil(
+        Math.max(...meetings.map(m => Number(m.end_min))) /
+        GRID_STEP
+      ) * GRID_STEP
+    : 17 * 60;
+
+  const times = [];
+
+  for (let t = start; t < end; t += GRID_STEP) {
+    times.push(t);
+  }
+
+  const formatTime = n =>
+    `${String(Math.floor(n / 60)).padStart(2, '0')}:` +
+    `${String(n % 60).padStart(2, '0')}`;
+
+  const cells = {};
+
+  for (const [day] of DAYS) {
+    const entries = onDay(day);
+    const dayCells = Array(times.length).fill(null);
+
+    const gridOverlap = entries.some((a, i) =>
+      entries.slice(i + 1).some(b =>
+        Math.floor((Number(a.start_min) - start) / GRID_STEP) <
+          Math.ceil((Number(b.end_min) - start) / GRID_STEP) &&
+        Math.floor((Number(b.start_min) - start) / GRID_STEP) <
+          Math.ceil((Number(a.end_min) - start) / GRID_STEP)
+      )
+    );
+
+    const meetingHtml = (m, clash = false) => `
+      <div
+        class="calendar-meeting${clash ? ' clash' : ''}"
+        aria-label="${esc(m.code)} ${esc(m.start)} to ${esc(m.end)}"
+      >
+        <strong>${esc(m.code)}</strong>
+        <span>${esc(m.start)}–${esc(m.end)}</span>
+        <small>
+          ${esc(m.type || '')}
+          ${esc(m.section || '')}
+          ${m.location ? ` · ${esc(m.location)}` : ''}
+        </small>
+        ${clash
+          ? '<strong class="clash-label">Time clash</strong>'
+          : ''}
+      </div>
+    `;
+
+    if (gridOverlap) {
+      // Preserve all meetings where the time grid overlaps.
+      times.forEach((time, index) => {
+        const active = entries.filter(m =>
+          Number(m.start_min) < time + GRID_STEP &&
+          Number(m.end_min) > time
+        );
+
+        dayCells[index] = `
+          <td>
+            ${active.map(m => meetingHtml(
+              m,
+              clashes.has(
+                `${day}|${m.code}|${m.section}|${m.start_min}`
+              )
+            )).join('')}
+          </td>
+        `;
+      });
+    } else {
+      // Use row spans so one meeting appears once.
+      entries.forEach(m => {
+        const first = Math.max(
+          0,
+          Math.floor(
+            (Number(m.start_min) - start) / GRID_STEP
+          )
+        );
+
+        const last = Math.min(
+          times.length,
+          Math.ceil(
+            (Number(m.end_min) - start) / GRID_STEP
+          )
+        );
+
+        if (last <= first) return;
+
+        dayCells[first] = `
+          <td rowspan="${last - first}">
+            ${meetingHtml(m)}
+          </td>
+        `;
+
+        for (let i = first + 1; i < last; i++) {
+          dayCells[i] = '';
+        }
+      });
+
+      dayCells.forEach((cell, index) => {
+        if (cell === null) {
+          dayCells[index] = '<td></td>';
+        }
+      });
+    }
+
+    cells[day] = dayCells;
+  }
+
+  const rows = times.map((time, index) => `
+    <tr>
+      <th scope="row">${formatTime(time)}</th>
+      ${DAYS.map(([day]) => cells[day][index]).join('')}
+    </tr>
+  `);
+
+  return `
+    <section class="group" id="weekly-calendar">
+      <h2>Weekly calendar</h2>
+
+      <p class="muted small">
+        One suggested combination of sections from Course Explorer.
+        Each non-overlapping class meeting appears once.
+        This is a proposed timetable, not confirmed enrollment.
+      </p>
+
+      ${clashes.size
+        ? `
+          <div class="alert block" role="alert">
+            <strong>Time conflict detected.</strong>
+            Review the highlighted meetings.
+          </div>
+        `
+        : `
+          <div class="alert ok">
+            No overlapping times detected among the displayed meetings.
+            Other registration restrictions may still apply.
+          </div>
+        `
+      }
+
+      <div
+        class="calendar-scroll"
+        role="region"
+        aria-label="Weekly class calendar; scroll horizontally on small screens"
+        tabindex="0"
+      >
+        <table class="week-calendar">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              ${DAYS.map(([, label]) =>
+                `<th scope="col">${label}</th>`
+              ).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.join('')}
+          </tbody>
+        </table>
+      </div>
+
+      ${arranged.length
+        ? `
+          <p class="small muted">
+            Arranged, online or untimed sections:
+            ${arranged.map(m =>
+              esc(`${m.code} ${m.section || ''}`)
+            ).join(', ')}
+          </p>
+        `
+        : ''
+      }
+
+      <p class="small muted">
+        Seat availability, existing registrations and section linkages
+        must still be checked in Course Explorer.
+        A blank cell does not guarantee availability.
+      </p>
+    </section>
+  `;
 }
-function degreeContributions(r) {
+
+// Explain course contributions without implying full degree completion.
+function degreeContributions(r, p) {
   const contributions = r.plan?.contributions;
-  if (!Array.isArray(contributions) || !contributions.length) return '';
+
+  if (!Array.isArray(contributions) || !contributions.length) {
+    return '';
+  }
+
   const count = contributions.filter(c => c.counts).length;
   const total = contributions.length;
-  const percent = Math.round(count * 100 / total);
-  return `<section class="card degree-progress"><h2>Degree contribution of requested courses</h2>
-    <p class="muted small">${count} of ${total} requested courses identified as counting toward a degree requirement. This is <strong>not</strong> your overall degree completion percentage.</p>
-    <div class="progressbar" role="progressbar" aria-label="Requested courses counting toward degree" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>
-    <p><strong>${percent}%</strong> of requested courses have a verified contribution.</p>
-    <ul class="contributions">${contributions.map(c => `<li><span class="badge ${c.counts ? 'ok' : 'warn'}">${c.counts ? 'Counts' : 'Check'}</span> <strong>${esc(c.code)}</strong> — ${esc(c.text)}</li>`).join('')}</ul></section>`;
+  const percent = Math.round((count / total) * 100);
+
+  const registered = new Set(
+    (p?.term_courses || [])
+      .filter(c =>
+        c.status === 'Registered' ||
+        c.status === 'Enrolled'
+      )
+      .map(c => c.code)
+  );
+
+  return `
+    <section
+      class="card degree-progress"
+      id="degree-contributions"
+    >
+      <h2>
+        Degree requirement contribution —
+        ${count} of ${total} courses in this plan
+      </h2>
+
+      <p class="muted small">
+        These are courses identified as contributing toward
+        a degree requirement.
+        <strong>
+          This is not your overall degree-completion percentage
+          or an official degree audit.
+        </strong>
+      </p>
+
+      <div
+        class="progressbar"
+        role="progressbar"
+        aria-label="Courses identified as contributing toward degree requirements"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="${percent}"
+      >
+        <span style="width:${percent}%"></span>
+      </div>
+
+      <p>
+        <strong>${percent}%</strong>
+        of courses in this plan have an identified contribution.
+      </p>
+
+      <ul class="contributions">
+        ${contributions.map(c => `
+          <li>
+            <span class="badge ${c.counts ? 'ok' : 'warn'}">
+              ${c.counts ? 'Counts' : 'Check'}
+            </span>
+
+            <strong>${esc(c.code)}</strong>
+
+            ${registered.has(c.code)
+              ? `
+                <span class="badge info">
+                  Already registered
+                </span>
+              `
+              : `
+                <span class="badge">
+                  Included in checked plan
+                </span>
+              `
+            }
+
+            — ${esc(c.text)}
+          </li>
+        `).join('')}
+      </ul>
+
+      <p class="muted small">
+        Existing registrations may also appear in the plan.
+        Repeated courses may not earn additional credit.
+        Review any warnings below.
+      </p>
+    </section>
+  `;
 }
-function scheduleTable(r) { return weeklyCalendar(r); }
+
+function scheduleTable(r) {
+  return weeklyCalendar(r);
+}
+
 function recommendationsTable(r) {
   if (!r.recommendations) return '';
   return `<section class="group"><h3>Suggested courses</h3>${r.recommendations.length ? `<div class="table-wrap"><table>
@@ -446,12 +743,71 @@ function viewResult(p) {
       : ['block', `This action isn’t available. ${r.reason || ''}`];
 
   const checkHtml = c => {
-    const [lbl, cls] = LEVEL[c.level] || LEVEL.info;
+    const careerGuidance =
+      S.intent === 'course_fit' &&
+      /(?:fit for|career goal|career match)/i.test(c.title);
+
+    const [lbl, cls] = careerGuidance
+      ? ['Career guidance', 'info']
+      : (LEVEL[c.level] || LEVEL.info);
     const refs = (c.cites || []).map(k => srcIndex[k]).filter(Boolean);
     return `<article class="check ${c.level}"><h4>${esc(c.title)} <span class="badge ${cls}">${esc(lbl)}</span></h4><p>${esc(c.text)}</p>${whereHtml(c.where)}
       ${refs.length ? `<div class="refs">Source ${refs.map(n => `<button type="button" class="linklike" data-src="${n}" aria-label="Show source ${n}">[${n}]</button>`).join('')}</div>` : ''}</article>`;
   };
-  const groups = GROUPS.map(([title, test]) => [title, (r.checks || []).filter(test)]).filter(([, cs]) => cs.length);
+  const groups = GROUPS.map(([title, test]) =>
+    [title, (r.checks || []).filter(test)]
+  ).filter(([, checks]) => checks.length);
+
+  const isFit = S.intent === 'course_fit';
+
+  const resultChecks = isFit
+    ? groups.flatMap(([title, checks]) =>
+        checks.map(check => ({ title, check }))
+      )
+    : [];
+
+  const priority = ({ check }) => {
+    if (/fit for|career goal|career match/i.test(check.title)) return 0;
+    if (/counts toward|degree/i.test(check.title)) return 1;
+    if (/prerequisite/i.test(check.title)) return 2;
+    if (/unlock/i.test(check.title)) return 3;
+    return 4;
+  };
+
+  const fitCautions = resultChecks.filter(({ check }) =>
+    ['block', 'warn', 'unknown'].includes(check.level)
+  );
+
+  const fitChecks = resultChecks
+    .filter(({ check }) =>
+      !['block', 'warn', 'unknown'].includes(check.level)
+    )
+    .sort((a, b) => priority(a) - priority(b));
+
+  const fitResultsHtml = isFit ? `
+    <section class="group" id="course-fit-results">
+      <h2>Course fit at a glance</h2>
+
+      <p class="muted small">
+        University course and degree information is source-based.
+        Career matching is guidance derived from course descriptions,
+        not an official career assessment or employment guarantee.
+      </p>
+
+      ${fitCautions.length
+        ? `<h3>Important checks and uncertainties</h3>
+           ${fitCautions.map(({ check }) =>
+             checkHtml(check)
+           ).join('')}`
+        : ''
+      }
+
+      ${fitChecks.map(({ check }) =>
+        checkHtml(check)
+      ).join('')}
+    </section>
+  ` : '';
+
   render(`
     ${crumbs(['Students', '#/'], [p.name, `#/s/${p.id}`], [TASKS[S.task]?.title || 'Request', `#/s/${p.id}/ask/${S.task}`], ['Your page'])}
     <div class="page-head"><div><h1 tabindex="-1">${esc(heading())}</h1><p>${esc(r.summary)}</p></div>
@@ -460,15 +816,17 @@ function viewResult(p) {
       <span class="badge">term: ${esc(S.resultTerm || S.term)}</span><span class="badge">intent: ${esc(S.intent)}</span>${S.entities.course_code ? `<span class="badge">course: ${esc(S.entities.course_code)}</span>` : ''}${(S.entities.course_codes || []).length ? `<span class="badge">courses: ${esc(S.entities.course_codes.join(', '))}</span>` : ''}${S.entities.goal ? `<span class="badge">goal: ${esc(S.entities.goal)}</span>` : ''}
       ${S.usage ? `<span>· ${esc(S.usage.model)}</span>` : ''}</div>
     <div class="alert ${status[0]}" role="status"><strong>${esc(status[1])}</strong></div>
-    ${importantCard(r.important)}
+    ${isFit ? '' : importantCard(r.important)}
     <div class="grid two">
       <div>
+        ${isFit ? fitResultsHtml : ''}
         ${(r.metrics || []).length ? `<div class="metrics">${r.metrics.map(m => `<div class="metric${String(m.value).length > 14 ? ' long' : ''}"><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
         ${coursesTable(r)}
         ${scheduleTable(r)}
-        ${degreeContributions(r)}
+        ${degreeContributions(r, p)}
         ${recommendationsTable(r)}
-        ${groups.map(([title, cs]) => `<section class="group"><h3>${esc(title)}</h3>${cs.map(checkHtml).join('')}</section>`).join('')}
+        ${isFit ? '' : groups.map(([title, cs]) => `<section class="group"><h3>${esc(title)}</h3>${cs.map(checkHtml).join('')}</section>`).join('')}
+        ${isFit ? importantCard(r.important) : ''}
         ${S.receipt ? `<div class="alert ${S.cancelled ? 'warn' : 'ok'}" style="margin-top:22px"><strong>${S.cancelled ? 'You cancelled this request.' : 'Already confirmed.'}</strong> Receipt <code>${esc(S.receipt)}</code>.</div>
           <div class="actions"><a class="btn secondary" href="#/s/${esc(p.id)}">Back to dashboard</a></div>` : r.status === 'ready' ? `
           <section class="confirm-box" style="margin-top:22px"><h2>Confirm</h2>
@@ -581,21 +939,129 @@ function viewSources() {
 
 // ---- Comparison view: methods are descriptive, study results remain blank until observed.
 function viewCompare() {
-  render(`${crumbs(['Students', '#/'], ['Compare approaches'])}
-    <div class="page-head"><div><h1 tabindex="-1">Three ways to answer the same registration question</h1>
-    <p>Example task: “Using the fictional Alex record for Spring 2027, can CS 411 and CS 425 fit, and what must be verified before registration?” All three conditions receive that same prompt and record. This is a protocol comparison, not a claim that any system performed better.</p></div></div>
+  render(`
+    ${crumbs(['Students', '#/'], ['Compare approaches'])}
+
+    <div class="page-head">
+      <div>
+        <h1 tabindex="-1">
+          Compare three ways to get academic guidance
+        </h1>
+        <p>
+          Our study compares how students complete similar
+          registration and degree-planning tasks using ChatGPT,
+          university websites, and InterfaceDNA.
+        </p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>How the comparison works</h2>
+      <p>
+        Participants use fictional student records and permitted
+        university sources for each method. We measure answer
+        correctness, task time, unsupported claims, usability,
+        and perceived trust.
+      </p>
+      <p class="muted small">
+        Example: For Alex in Spring 2027, decide whether
+        CS 411 and CS 425 can fit together and identify what
+        still needs verification. Comparable task variants are
+        used to reduce practice effects.
+      </p>
+    </section>
+
     <div class="comparison-grid">
-      <section class="card"><h2>ChatGPT</h2><p>Participant uses a general-purpose chat interface with the identical task prompt and permitted source materials. No access to InterfaceDNA student database.</p>
-      <p><strong>Capture:</strong> stated answer, supporting sources, time, unverified claims, participant rating.</p></section>
-      <section class="card"><h2>University websites</h2><p>Participant uses the specified Course Explorer, Academic Catalog and Registrar/ISSS pages. Provide the same synthetic record in the task packet.</p>
-      <p><strong>Capture:</strong> pages consulted, answer, time, mistakes, confidence.</p></section>
-      <section class="card"><h2>InterfaceDNA</h2><p>Participant selects the matched synthetic persona and runs the same task in InterfaceDNA. It displays structured checks, source evidence and relevant actions.</p>
-      <p><strong>Capture:</strong> answer, time, confirmations, trust, usefulness and confidence.</p></section>
-    </div><section class="card"><h2>User study results — pending actual sessions</h2>
-      <p class="muted">Complete these fields only after collecting and analyzing participant observations. No results have been inserted.</p>
-      <div class="table-wrap"><table><thead><tr><th>Measure</th><th>ChatGPT</th><th>University websites</th><th>InterfaceDNA</th></tr></thead>
-      <tbody>${['Task success (%)', 'Median time (seconds)', 'Incorrect or unsupported claims (count)', 'SUS (0–100)', 'UMUX-Lite (report scoring method)', 'Trust (1–5)', 'Usefulness (1–5)', 'Confidence (1–5)'].map(x => `<tr><th scope="row">${esc(x)}</th><td>Pending</td><td>Pending</td><td>Pending</td></tr>`).join('')}</tbody></table></div>
-      <p class="small muted">Record study data in docs/study_materials/data/ and compute group summaries after consented sessions.</p></section>`, 0);
+      <section class="card">
+        <h2>ChatGPT</h2>
+        <p>
+          Ask a general-purpose AI assistant using the supplied
+          fictional student information and source links.
+        </p>
+        <p class="small muted">
+          <strong>Measured:</strong>
+          accuracy, sources, time, unsupported claims,
+          and participant ratings.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>University websites</h2>
+        <p>
+          Use Course Explorer, the Academic Catalog,
+          Registrar and ISSS pages, together with the
+          same fictional student record.
+        </p>
+        <p class="small muted">
+          <strong>Measured:</strong>
+          navigation, accuracy, time, errors, and confidence.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>InterfaceDNA</h2>
+        <p>
+          Use a goal-specific interface combining synthetic
+          student records, quoted university sources,
+          and rule-based checks.
+        </p>
+        <p class="small muted">
+          <strong>Measured:</strong>
+          task outcomes, time, source understanding,
+          confirmation behavior, and participant ratings.
+        </p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Study results — awaiting participant data</h2>
+
+      <p class="muted small">
+        No comparative performance claims are made yet.
+        This table will contain measured results only after
+        the user study has been completed and analyzed.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col">ChatGPT</th>
+              <th scope="col">University websites</th>
+              <th scope="col">InterfaceDNA</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${[
+              'Task success (%)',
+              'Median time (seconds)',
+              'Incorrect or unsupported claims (count)',
+              'SUS (0–100)',
+              'UMUX-Lite (raw mean, 1–7)',
+              'Trust (1–5)',
+              'Usefulness (1–5)',
+              'Confidence (1–5)'
+            ].map(measure => `
+              <tr>
+                <th scope="row">${esc(measure)}</th>
+                <td>Pending</td>
+                <td>Pending</td>
+                <td>Pending</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted">
+        Study materials and anonymized reporting templates
+        are in docs/study_materials/.
+        Identifiable participant data must not be published.
+      </p>
+    </section>
+  `, null);
 }
 
 // ---- Router ------------------------------------------------------------------
