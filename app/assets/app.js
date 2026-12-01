@@ -4,33 +4,49 @@
 // back button working: #/, #/sources, #/s/ID, #/s/ID/ask/TASK, #/s/ID/result, #/s/ID/done
 
 const $ = id => document.getElementById(id);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const STEPS = ['Choose a student', 'Choose a service', 'Describe your goal', 'Review your page', 'Confirm'];
 // Students set up for the presentation scenarios get their scenario's question first.
 const FEATURED = {
-  S00001: {task: 'drop', question: 'Can I drop CS 411?'},
-  S00004: {task: 'drop', question: 'Can I drop CS 440?'},
+  S00001: { task: 'drop', question: 'Can I drop CS 411?' },
+  S00004: { task: 'drop', question: 'Can I drop CS 440?' },
 };
 const TASKS = {
-  drop: {icon: '−', title: 'Drop a course', desc: 'See credit, visa, tuition and deadline consequences before you drop.',
-    suggest: p => droppable(p).slice(0, 3).map(c => `Can I drop ${c.code}?`).concat(droppable(p)[0] ? [`What happens if I withdraw from ${droppable(p)[0].code}?`] : ['Can I drop a course?'])},
-  graduation: {icon: '✓', title: 'Graduation check', desc: 'Compare your record with your degree requirements.',
-    suggest: () => ['What do I still need to graduate?', 'Am I on track to graduate in December?']},
-  hold: {icon: '!', title: 'Registration & holds', desc: 'See holds that could block Spring 2027 registration.',
-    suggest: () => ['Why can’t I register for spring?', 'Do I have any holds on my account?']},
-  courses: {icon: '⌕', title: 'Find courses', desc: 'Search the class schedule by term, subject, credit hours or topic.',
-    suggest: () => [`Show me 3 credit courses I can take in ${S.term}`, `What 400-level CS courses are offered in ${S.term}?`, 'Tell me about CS 425']},
-  plan: {icon: '▦', title: 'Plan my registration', desc: 'Check courses together for time clashes, overlaps, prerequisites, hours and what they do for your degree.',
-    suggest: p => [`Can I take ${sample(p, 3).join(', ')} in ${nextTerm()}?`, `Do ${sample(p, 2).join(' and ')} clash in ${nextTerm()}?`]},
-  fit: {icon: '★', title: 'Course fit & career goals', desc: 'See how a course counts toward your degree, what it unlocks and how it fits your career goal.',
+  drop: {
+    icon: '−', title: 'Drop a course', desc: 'See credit, visa, tuition and deadline consequences before you drop.',
+    suggest: p => droppable(p).slice(0, 3).map(c => `Can I drop ${c.code}?`).concat(droppable(p)[0] ? [`What happens if I withdraw from ${droppable(p)[0].code}?`] : ['Can I drop a course?'])
+  },
+  graduation: {
+    icon: '✓', title: 'Graduation check', desc: 'Compare your record with your degree requirements.',
+    suggest: () => ['What do I still need to graduate?', 'Am I on track to graduate in December?']
+  },
+  hold: {
+    icon: '!', title: 'Registration & holds', desc: 'See holds that could block Spring 2027 registration.',
+    suggest: () => ['Why can’t I register for spring?', 'Do I have any holds on my account?']
+  },
+  courses: {
+    icon: '⌕', title: 'Find courses', desc: 'Search the class schedule by term, subject, credit hours or topic.',
+    suggest: () => [`Show me 3 credit courses I can take in ${S.term}`, `What 400-level CS courses are offered in ${S.term}?`, 'Tell me about CS 425']
+  },
+  plan: {
+    icon: '▦', title: 'Plan my registration', desc: 'Check courses together for time clashes, overlaps, prerequisites, hours and what they do for your degree.',
+    suggest: p => [`Can I take ${sample(p, 3).join(', ')} in ${nextTerm()}?`, `Do ${sample(p, 2).join(' and ')} clash in ${nextTerm()}?`]
+  },
+  fit: {
+    icon: '★', title: 'Course fit & career goals', desc: 'See how a course counts toward your degree, what it unlocks and how it fits your career goal.',
     suggest: p => [`How does ${sample(p, 1)[0]} help me become ${p.program.startsWith('IS') || p.program === 'IM_MS' ? 'a data analyst' : 'an ML engineer'}?`,
-      `What should I take in ${nextTerm()} to become ${p.program.startsWith('IS') || p.program === 'IM_MS' ? 'a UX designer' : 'a software engineer'}?`,
-      `How much does ${sample(p, 2)[1]} count toward my degree?`]},
-  policy: {icon: '§', title: 'Policies & deadlines', desc: 'Ask about deadlines, refunds, full-time rules or registration dates.',
-    suggest: () => [`What are the drop deadlines for ${S.term}?`, 'How many credits do international students need?', 'When does spring registration open?']},
-  any: {icon: '?', title: 'Something else', desc: 'Describe what you want to do in your own words.',
-    suggest: p => ['What courses do I have?', 'What did I take last semester?', 'What do I still need to graduate?', droppable(p)[0] ? `Can I drop ${droppable(p)[0].code}?` : 'Can I drop a course?', 'Why can’t I register?']},
+    `What should I take in ${nextTerm()} to become ${p.program.startsWith('IS') || p.program === 'IM_MS' ? 'a UX designer' : 'a software engineer'}?`,
+    `How much does ${sample(p, 2)[1]} count toward my degree?`]
+  },
+  policy: {
+    icon: '§', title: 'Policies & deadlines', desc: 'Ask about deadlines, refunds, full-time rules or registration dates.',
+    suggest: () => [`What are the drop deadlines for ${S.term}?`, 'How many credits do international students need?', 'When does spring registration open?']
+  },
+  any: {
+    icon: '?', title: 'Something else', desc: 'Describe what you want to do in your own words.',
+    suggest: p => ['What courses do I have?', 'What did I take last semester?', 'What do I still need to graduate?', droppable(p)[0] ? `Can I drop ${droppable(p)[0].code}?` : 'Can I drop a course?', 'Why can’t I register?']
+  },
 };
 const GROUPS = [
   ['Stops this action', c => c.blocks],
@@ -39,25 +55,27 @@ const GROUPS = [
   ['Good to know', c => !c.blocks && c.level === 'info'],
   ['Verified', c => !c.blocks && c.level === 'ok'],
 ];
-const LEVEL = {ok: ['Verified', 'ok'], info: ['Note', 'info'], warn: ['Needs attention', 'warn'], block: ['Blocks action', 'block'], unknown: ['Not verified', '']};
+const LEVEL = { ok: ['Verified', 'ok'], info: ['Note', 'info'], warn: ['Needs attention', 'warn'], block: ['Blocks action', 'block'], unknown: ['Not verified', ''] };
 
 const nextTerm = () => S.terms.find(t => t.status === 'upcoming' && /^(Fall|Spring)/.test(t.term))?.term || 'Spring 2027';
 // Example courses for suggestions, by program (real course codes from the catalog).
-const SAMPLES = {CS_BS: ['CS 411', 'CS 425', 'CS 441'], IS_BS: ['IS 457', 'IS 445', 'IS 467'], CS_MCS: ['CS 425', 'CS 412', 'CS 498'],
-  IM_MS: ['IS 457', 'IS 590', 'IS 507'], ILEE_BS: ['TE 450', 'TE 360', 'TE 461']};
+const SAMPLES = {
+  CS_BS: ['CS 411', 'CS 425', 'CS 441'], IS_BS: ['IS 457', 'IS 445', 'IS 467'], CS_MCS: ['CS 425', 'CS 412', 'CS 498'],
+  IM_MS: ['IS 457', 'IS 590', 'IS 507'], ILEE_BS: ['TE 450', 'TE 360', 'TE 461']
+};
 const sample = (p, n) => (SAMPLES[p.program] || SAMPLES.CS_BS).slice(0, n);
 const droppable = p => p.term_courses.filter(c => c.status !== 'Completed');
 const S = {
   term: null, terms: [], current: null,
   students: [], profile: null, rulesDate: null, sourcesData: null,
-  filter: {q: '', program: '', status: ''}, page: 0,
+  filter: { q: '', program: '', status: '' }, page: 0,
   task: 'any', question: '', busy: false, error: '',
   sid: null, result: null, intent: null, entities: {}, interpretation: '', usage: null, receipt: null, action: '',
 };
 
 // ---- API ---------------------------------------------------------------------
 async function api(path, body) {
-  const resp = await fetch(path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : undefined);
+  const resp = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
   let data;
   try { data = await resp.json(); } catch { throw Error('The server returned an invalid response.'); }
   if (!resp.ok) {
@@ -73,16 +91,16 @@ async function loadProfile(id) {
   return S.profile;
 }
 const termInfo = () => S.terms.find(t => t.term === S.term) || {};
-const STATUS_WORD = {past: 'past', current: 'current', upcoming: 'upcoming'};
+const STATUS_WORD = { past: 'past', current: 'current', upcoming: 'upcoming' };
 function fillTerms() {
   $('term').innerHTML = S.terms.map(t => `<option value="${esc(t.term)}" ${t.term === S.term ? 'selected' : ''}>${esc(t.term)} (${STATUS_WORD[t.status]})</option>`).join('');
   $('term-dates').textContent = termInfo().display || '';
 }
 async function setTerm(term) {
   S.term = term;
-  try { localStorage.setItem('idna-term', term); } catch {}
+  try { localStorage.setItem('idna-term', term); } catch { }
   fillTerms();
-  Object.assign(S, {sid: null, result: null, receipt: null, error: '', page: 0});
+  Object.assign(S, { sid: null, result: null, receipt: null, error: '', page: 0 });
   S.students = await api(`/api/students?term=${encodeURIComponent(term)}`);
   // A page built for one term doesn't carry over to another: go back to the dashboard.
   const m = location.hash.match(/^#\/s\/(S\d{5})\/(result|done)$/);
@@ -103,7 +121,7 @@ function setChrome(route) {
   dash.hidden = !p;
   if (p) dash.href = `#/s/${p.id}`;
   document.querySelectorAll('[data-nav]').forEach(a => a.removeAttribute('aria-current'));
-  const current = route === '#/sources' ? 'sources' : route.startsWith('#/s/') ? 'dashboard' : 'home';
+  const current = route === '#/sources' ? 'sources' : route === '#/compare' ? 'compare' : route.startsWith('#/s/') ? 'dashboard' : 'home';
   document.querySelector(`[data-nav="${current}"]`)?.setAttribute('aria-current', 'page');
   $('demo').hidden = !route.endsWith('/result');
 }
@@ -115,12 +133,12 @@ function render(html, step, focus = true) {
 }
 const level = l => l === 'GR' ? 'Graduate' : 'Undergraduate';
 const gpa = g => g == null ? '—' : Number(g).toFixed(2);
-const longDate = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+const longDate = iso => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const crumbs = (...parts) => `<nav class="crumbs" aria-label="Breadcrumb">${parts.map(([label, href]) => href ? `<a href="${href}">${esc(label)}</a>` : esc(label)).join(' / ')}</nav>`;
 
 // ---- Step 1: choose a student ------------------------------------------------
 function filtered() {
-  const {q, program, status} = S.filter;
+  const { q, program, status } = S.filter;
   const needle = q.trim().toLowerCase();
   return S.students.filter(s =>
     (!needle || s.name.toLowerCase().includes(needle) || s.id.toLowerCase().includes(needle)) &&
@@ -137,7 +155,7 @@ function viewHome() {
       <div class="facts">
         <span><strong>${esc(S.term)}</strong>${esc(termInfo().display || '')}</span>
         ${(termInfo().key_dates || []).filter(d => !d.past).slice(0, 3).map(d =>
-          `<span><strong>${esc(d.display.replace(/, \d{4}$/, ''))}</strong>${esc(d.label)}</span>`).join('')}
+    `<span><strong>${esc(d.display.replace(/, \d{4}$/, ''))}</strong>${esc(d.label)}</span>`).join('')}
       </div>
     </section>
     <h2>Student directory</h2>
@@ -184,10 +202,10 @@ function requestsCard(p) {
   const rows = p.requests || [];
   return `<section class="card"><h2>My requests</h2>
     ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Request</th><th>Term</th><th>Receipt</th><th>Status</th></tr></thead><tbody>
-      ${rows.map(r => `<tr><td>${esc(new Date(r.created_at).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'}))}</td><td>${esc(r.details.description)}</td><td>${esc(r.term)}</td>
+      ${rows.map(r => `<tr><td>${esc(new Date(r.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }))}</td><td>${esc(r.details.description)}</td><td>${esc(r.term)}</td>
         <td><code title="${esc(r.receipt)}">${esc(r.receipt.slice(0, 8))}</code></td>
         <td>${r.status === 'cancelled' ? '<span class="badge">Cancelled</span>'
-          : `<span class="badge ok">Recorded</span> <button type="button" class="linklike" data-cancel="${esc(r.receipt)}">Cancel</button>`}</td></tr>`).join('')}
+      : `<span class="badge ok">Recorded</span> <button type="button" class="linklike" data-cancel="${esc(r.receipt)}">Cancel</button>`}</td></tr>`).join('')}
     </tbody></table></div>` : '<p class="muted">No requests yet. Requests you confirm appear here with their receipt.</p>'}</section>`;
 }
 function scheduleCard(p) {
@@ -288,11 +306,13 @@ async function checkPlan(p) {
   S.cart = $('cart').value; S.goal = $('goal').value;
   const courses = S.cart.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
   if (!courses.length) { S.error = 'Add at least one course, for example CS 411.'; return viewAsk(p, 'plan'); }
-  Object.assign(S, {busy: true, error: ''});
+  Object.assign(S, { busy: true, error: '' });
   try {
-    const d = await api('/api/plan', {student_id: p.id, term: S.term, courses, goal: S.goal || null});
-    Object.assign(S, {busy: false, receipt: null, resultTerm: d.term, sid: d.session_id, result: d.result, intent: d.intent,
-      entities: d.entities || {}, interpretation: null, usage: null});
+    const d = await api('/api/plan', { student_id: p.id, term: S.term, courses, goal: S.goal || null });
+    Object.assign(S, {
+      busy: false, receipt: null, resultTerm: d.term, sid: d.session_id, result: d.result, intent: d.intent,
+      entities: d.entities || {}, interpretation: null, usage: null
+    });
     $('failure').value = 'none';
     go(`#/s/${p.id}/result`);
   } catch (e) { S.busy = false; S.error = e.message; viewAsk(p, 'plan'); }
@@ -300,11 +320,11 @@ async function checkPlan(p) {
 async function analyze(p, task) {
   if (S.busy) return;
   if (S.question.trim().length < 3) { S.error = 'Please describe your goal in 3 to 1,000 characters.'; return viewAsk(p, task); }
-  Object.assign(S, {busy: true, error: '', sid: null, result: null, receipt: null});
+  Object.assign(S, { busy: true, error: '', sid: null, result: null, receipt: null });
   viewAsk(p, task);
   try {
-    const d = await api('/api/start', {message: S.question, student_id: p.id, term: S.term});
-    Object.assign(S, {receipt: null, resultTerm: d.term, sid: d.session_id, result: d.result, intent: d.intent, entities: d.entities || {}, interpretation: d.interpretation, usage: d.model_usage});
+    const d = await api('/api/start', { message: S.question, student_id: p.id, term: S.term });
+    Object.assign(S, { receipt: null, resultTerm: d.term, sid: d.session_id, result: d.result, intent: d.intent, entities: d.entities || {}, interpretation: d.interpretation, usage: d.model_usage });
     $('failure').value = 'none';
     S.busy = false;
     go(`#/s/${p.id}/result`);
@@ -321,10 +341,12 @@ function heading() {
   if (S.intent === 'record') return `Your courses · ${S.resultTerm}`;
   if (S.intent === 'plan') return `Your ${S.resultTerm} registration plan`;
   if (S.intent === 'course_fit') return S.entities.course_code ? `How ${S.entities.course_code} fits you` : 'Courses for your goal';
-  return {graduation: 'Your graduation requirements', hold: 'Your registration holds',
-    policy: 'University policies and deadlines'}[S.intent] || 'Here’s where to look';
+  return {
+    graduation: 'Your graduation requirements', hold: 'Your registration holds',
+    policy: 'University policies and deadlines'
+  }[S.intent] || 'Here’s where to look';
 }
-const URGENCY = {urgent: ['Urgent', 'block'], warn: ['Needs attention', 'warn'], soon: ['Coming up', 'info'], info: ['Good to know', 'ok']};
+const URGENCY = { urgent: ['Urgent', 'block'], warn: ['Needs attention', 'warn'], soon: ['Coming up', 'info'], info: ['Good to know', 'ok'] };
 const whereHtml = w => w ? `<div class="where">Where to check: ${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.label)}</a>` : `<strong>${esc(w.label)}</strong>`}</div>` : '';
 function importantCard(items, title = 'Important for you') {
   if (!items || !items.length) return '';
@@ -345,17 +367,56 @@ function coursesTable(r) {
     : '<p class="muted">No courses match. Try fewer filters or another term.</p>'}</section>`;
 }
 const DAYS = [['M', 'Mon'], ['T', 'Tue'], ['W', 'Wed'], ['R', 'Thu'], ['F', 'Fri']];
-function scheduleTable(r) {
-  if (!r.schedule || !r.schedule.length) return '';
-  const timed = r.schedule.filter(m => m.start_min != null), other = r.schedule.filter(m => m.start_min == null);
-  const cell = d => timed.filter(m => m.days.includes(d)).sort((a, b) => a.start_min - b.start_min)
-    .map(m => `<div class="small"><strong>${esc(m.code)}</strong> ${esc(m.start)}–${esc(m.end)}<div class="muted">${esc(m.type)} ${esc(m.section)}${m.pot !== '1' ? ` · POT ${esc(m.pot)}` : ''}</div></div>`).join('') || '<span class="muted small">—</span>';
-  return `<section class="group"><h3>A clash-free weekly schedule</h3><div class="table-wrap"><table>
-    <thead><tr>${DAYS.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead>
-    <tbody><tr>${DAYS.map(([d]) => `<td style="vertical-align:top">${cell(d)}</td>`).join('')}</tr></tbody></table></div>
-    ${other.length ? `<p class="small muted">Arranged or online: ${[...new Set(other.map(m => `${m.code} ${m.section}`))].map(esc).join(', ')}</p>` : ''}
-    <p class="small muted">Sections and times from Course Explorer. Check seats and linked sections there before registering.</p></section>`;
+// Weekly grid: selected Course Explorer sections, never inferred meeting times.
+const GRID_START = 8 * 60, GRID_END = 21 * 60, GRID_STEP = 30;
+function weeklyCalendar(r) {
+  if (!Array.isArray(r.schedule) || !r.schedule.length) return '';
+  const meetings = r.schedule.filter(m => m.start_min != null && m.end_min != null && Number.isFinite(Number(m.start_min)) && Number.isFinite(Number(m.end_min)) && Number(m.end_min) > Number(m.start_min));
+  const arranged = r.schedule.filter(m => !meetings.includes(m));
+  const dayItems = d => meetings.filter(m => String(m.days || '').includes(d));
+  const clashes = new Set();
+  for (const [d] of DAYS) {
+    const entries = dayItems(d);
+    entries.forEach((a, i) => entries.slice(i + 1).forEach(b => {
+      const samePart = !a.pot || !b.pot || String(a.pot) === String(b.pot) || String(a.pot) === '1' || String(b.pot) === '1';
+      if (samePart && Number(a.start_min) < Number(b.end_min) && Number(b.start_min) < Number(a.end_min)) {
+        clashes.add(`${d}|${a.code}|${a.section}|${a.start_min}`);
+        clashes.add(`${d}|${b.code}|${b.section}|${b.start_min}`);
+      }
+    }));
+  }
+  const bounds = meetings.length ? [Math.max(0, Math.floor(Math.min(...meetings.map(m => +m.start_min)) / 60) * 60),
+  Math.min(24 * 60, Math.ceil(Math.max(...meetings.map(m => +m.end_min)) / 60) * 60)] : [GRID_START, 17 * 60];
+  const minutes = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+  const rows = [];
+  for (let t = bounds[0]; t < bounds[1]; t += GRID_STEP) rows.push(`<tr><th scope="row">${minutes(t)}</th>${DAYS.map(([d]) => {
+    const active = dayItems(d).filter(m => +m.start_min < t + GRID_STEP && +m.end_min > t);
+    return `<td>${active.map(m => {
+      const clash = clashes.has(`${d}|${m.code}|${m.section}|${m.start_min}`);
+      return `<div class="calendar-meeting${clash ? ' clash' : ''}" aria-label="${esc(m.code)} ${esc(m.start)} to ${esc(m.end)}${clash ? ', overlapping meeting' : ''}">
+        <strong>${esc(m.code)}</strong><span>${esc(m.start)}–${esc(m.end)}</span>
+        <small>${esc(m.type || '')} ${esc(m.section || '')}${m.location ? ` · ${esc(m.location)}` : ''}</small>${clash ? '<strong class="clash-label">Time clash</strong>' : ''}</div>`;
+    }).join('')}</td>`;
+  }).join('')}</tr>`);
+  return `<section class="group"><h2>Weekly calendar</h2><p class="muted small">One suggested combination of sections from Course Explorer. Each 30-minute row shows meetings that overlap that time; repeated meeting labels indicate the same class continuing, not extra classes.</p>
+    ${clashes.size ? '<div class="alert block" role="alert"><strong>Time conflict detected in the shown schedule.</strong> Check highlighted cells before proceeding.</div>' : '<div class="alert ok">No overlapping times detected among the displayed meetings. Other registration restrictions may still apply.</div>'}
+    <div class="calendar-scroll" role="region" aria-label="Weekly class calendar; scroll horizontally on small screens" tabindex="0"><table class="week-calendar"><thead><tr><th scope="col">Time</th>${DAYS.map(([, name]) => `<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
+    ${arranged.length ? `<p class="small muted">Arranged/online or untimed sections: ${arranged.map(m => esc(`${m.code} ${m.section || ''}`)).join(', ')}</p>` : ''}
+    <p class="small muted">Seat availability and section linkages must be checked in Course Explorer. A blank cell is not a guarantee of availability.</p></section>`;
 }
+function degreeContributions(r) {
+  const contributions = r.plan?.contributions;
+  if (!Array.isArray(contributions) || !contributions.length) return '';
+  const count = contributions.filter(c => c.counts).length;
+  const total = contributions.length;
+  const percent = Math.round(count * 100 / total);
+  return `<section class="card degree-progress"><h2>Degree contribution of requested courses</h2>
+    <p class="muted small">${count} of ${total} requested courses identified as counting toward a degree requirement. This is <strong>not</strong> your overall degree completion percentage.</p>
+    <div class="progressbar" role="progressbar" aria-label="Requested courses counting toward degree" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>
+    <p><strong>${percent}%</strong> of requested courses have a verified contribution.</p>
+    <ul class="contributions">${contributions.map(c => `<li><span class="badge ${c.counts ? 'ok' : 'warn'}">${c.counts ? 'Counts' : 'Check'}</span> <strong>${esc(c.code)}</strong> — ${esc(c.text)}</li>`).join('')}</ul></section>`;
+}
+function scheduleTable(r) { return weeklyCalendar(r); }
 function recommendationsTable(r) {
   if (!r.recommendations) return '';
   return `<section class="group"><h3>Suggested courses</h3>${r.recommendations.length ? `<div class="table-wrap"><table>
@@ -363,7 +424,7 @@ function recommendationsTable(r) {
     ${r.recommendations.map(x => `<tr><td><a href="${esc(x.url)}" target="_blank" rel="noopener"><strong>${esc(x.code)}</strong></a><div class="small">${esc(x.title)}</div></td>
       <td><span class="badge ${x.score >= 2 ? 'ok' : 'info'}">${esc(x.fit)}</span><div class="small muted">“${esc(x.quote)}”</div></td>
       <td>${x.counts ? '<span class="badge ok">Counts</span>' : '<span class="badge">Check</span>'}</td>
-      <td>${{met: '<span class="badge ok">Met</span>', unmet: '<span class="badge warn">Not met</span>'}[x.prerequisites] || '<span class="badge">Check</span>'}</td></tr>`).join('')}
+      <td>${{ met: '<span class="badge ok">Met</span>', unmet: '<span class="badge warn">Not met</span>' }[x.prerequisites] || '<span class="badge">Check</span>'}</td></tr>`).join('')}
     </tbody></table></div>` : '<p class="muted">No courses match this goal in this term.</p>'}</section>`;
 }
 function viewResult(p) {
@@ -374,15 +435,15 @@ function viewResult(p) {
   const sources = [...(r.sources || [])].sort((a, b) =>
     (order.includes(a.key) ? order.indexOf(a.key) : order.length) - (order.includes(b.key) ? order.indexOf(b.key) : order.length));
   const srcIndex = Object.fromEntries(sources.map((s, i) => [s.key, i + 1]));
-  
-const status = r.status === 'ready'
-  ? ['ok', `You can review and confirm this simulated action: ${r.action || 'the request shown below'}.`]
-  : r.status === 'info'
-    ? ['info', S.intent === 'record' ? 'Here’s your record.'
+
+  const status = r.status === 'ready'
+    ? ['ok', `You can review and confirm this simulated action: ${r.action || 'the request shown below'}.`]
+    : r.status === 'info'
+      ? ['info', S.intent === 'record' ? 'Here’s your record.'
         : S.intent === 'hold' ? 'Here’s what we found. This portal can’t verify payments or remove holds; contact the office that placed each hold.'
-        : S.intent === 'graduation' ? 'Here’s where you stand. This is a check, not an application; to apply or get a full audit, see the directions below.'
-        : 'Here’s what the sources say.']
-    : ['block', `This action isn’t available. ${r.reason || ''}`];
+          : S.intent === 'graduation' ? 'Here’s where you stand. This is a check, not an application; to apply or get a full audit, see the directions below.'
+            : 'Here’s what the sources say.']
+      : ['block', `This action isn’t available. ${r.reason || ''}`];
 
   const checkHtml = c => {
     const [lbl, cls] = LEVEL[c.level] || LEVEL.info;
@@ -405,6 +466,7 @@ const status = r.status === 'ready'
         ${(r.metrics || []).length ? `<div class="metrics">${r.metrics.map(m => `<div class="metric${String(m.value).length > 14 ? ' long' : ''}"><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
         ${coursesTable(r)}
         ${scheduleTable(r)}
+        ${degreeContributions(r)}
         ${recommendationsTable(r)}
         ${groups.map(([title, cs]) => `<section class="group"><h3>${esc(title)}</h3>${cs.map(checkHtml).join('')}</section>`).join('')}
         ${S.receipt ? `<div class="alert ${S.cancelled ? 'warn' : 'ok'}" style="margin-top:22px"><strong>${S.cancelled ? 'You cancelled this request.' : 'Already confirmed.'}</strong> Receipt <code>${esc(S.receipt)}</code>.</div>
@@ -423,14 +485,14 @@ const status = r.status === 'ready'
             <div class="meta">${esc(s.publisher)} · page ${esc(s.page)} · retrieved ${esc(s.retrieved)}</div>
             ${s.url ? `<div class="meta"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></div>` : ''}
             <details><summary class="small">Quoted text</summary><blockquote>${esc(s.quote)}</blockquote></details></div>`).join('')
-            : '<p class="muted small">No university source applies to this result.</p>'}
+      : '<p class="muted small">No university source applies to this result.</p>'}
         </section>
         <section class="card profile"><h3>${esc(p.name)}</h3>
           <p class="small muted">${esc(p.program_name)} · ${esc(p.visa || 'Domestic')} · ${esc(p.term_credits)} hours in ${esc(p.term)}</p></section>
       </aside>
     </div>`, 3);
   $('main').querySelectorAll('[data-src]').forEach(a => a.addEventListener('click', () => {
-    const el = $(`src-${a.dataset.src}`); el.querySelector('details').open = true; el.scrollIntoView({behavior: 'smooth', block: 'center'});
+    const el = $(`src-${a.dataset.src}`); el.querySelector('details').open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
   const ack = $('ack');
   if (ack) {
@@ -441,7 +503,7 @@ const status = r.status === 'ready'
 async function confirmAction(p) {
   $('confirm').disabled = true;
   try {
-    const d = await api('/api/confirm', {session_id: S.sid, confirmation: true});
+    const d = await api('/api/confirm', { session_id: S.sid, confirmation: true });
     S.receipt = d.receipt; S.action = d.description; S.error = ''; S.cancelled = false;
     S.profile = null;  // reload so My requests and the schedule show this request
     go(`#/s/${p.id}/done`);
@@ -450,7 +512,7 @@ async function confirmAction(p) {
 async function applyFault(mode) {
   if (!S.sid || !location.hash.endsWith('/result')) { notify('Build a page first, then inject a failure.'); $('failure').value = 'none'; return; }
   try {
-    const d = await api('/api/fault', {session_id: S.sid, mode});
+    const d = await api('/api/fault', { session_id: S.sid, mode });
     S.result = d.result; S.error = ''; viewResult(S.profile);
   } catch (e) { notify(e.message); $('failure').value = 'none'; }
 }
@@ -465,7 +527,7 @@ function bindCancel(p) {
     cell.querySelector('[data-keep]').addEventListener('click', () => route());
     cell.querySelector('[data-yes]').addEventListener('click', async () => {
       try {
-        await api('/api/requests/cancel', {student_id: p.id, receipt, confirmation: true});
+        await api('/api/requests/cancel', { student_id: p.id, receipt, confirmation: true });
         if (S.receipt === receipt) S.cancelled = true;
         S.profile = null;
         notify('Request cancelled.');
@@ -485,7 +547,7 @@ function viewDone(p) {
       <p>${esc(S.action)}</p>
       <p>Receipt <code>${esc(S.receipt)}</code></p>
       ${S.cancelled ? '<div class="alert warn" style="text-align:left"><strong>This request was cancelled.</strong> It stays under My requests marked Cancelled.</div>'
-        : `<div class="alert info" style="text-align:left">Keep this receipt number for your records. Changed your mind?
+      : `<div class="alert info" style="text-align:left">Keep this receipt number for your records. Changed your mind?
            <span><button type="button" class="linklike" data-cancel="${esc(S.receipt)}">Cancel this request</button></span></div>`}
       <div class="actions" style="justify-content:center"><a class="btn primary" href="#/s/${esc(p.id)}">Back to dashboard</a>
         <a class="btn secondary" href="#/">Choose another student</a></div>
@@ -517,6 +579,25 @@ function viewSources() {
     </section>` : '<p class="muted">Loading…</p>'}`, 0);
 }
 
+// ---- Comparison view: methods are descriptive, study results remain blank until observed.
+function viewCompare() {
+  render(`${crumbs(['Students', '#/'], ['Compare approaches'])}
+    <div class="page-head"><div><h1 tabindex="-1">Three ways to answer the same registration question</h1>
+    <p>Example task: “Using the fictional Alex record for Spring 2027, can CS 411 and CS 425 fit, and what must be verified before registration?” All three conditions receive that same prompt and record. This is a protocol comparison, not a claim that any system performed better.</p></div></div>
+    <div class="comparison-grid">
+      <section class="card"><h2>ChatGPT</h2><p>Participant uses a general-purpose chat interface with the identical task prompt and permitted source materials. No access to InterfaceDNA student database.</p>
+      <p><strong>Capture:</strong> stated answer, supporting sources, time, unverified claims, participant rating.</p></section>
+      <section class="card"><h2>University websites</h2><p>Participant uses the specified Course Explorer, Academic Catalog and Registrar/ISSS pages. Provide the same synthetic record in the task packet.</p>
+      <p><strong>Capture:</strong> pages consulted, answer, time, mistakes, confidence.</p></section>
+      <section class="card"><h2>InterfaceDNA</h2><p>Participant selects the matched synthetic persona and runs the same task in InterfaceDNA. It displays structured checks, source evidence and relevant actions.</p>
+      <p><strong>Capture:</strong> answer, time, confirmations, trust, usefulness and confidence.</p></section>
+    </div><section class="card"><h2>User study results — pending actual sessions</h2>
+      <p class="muted">Complete these fields only after collecting and analyzing participant observations. No results have been inserted.</p>
+      <div class="table-wrap"><table><thead><tr><th>Measure</th><th>ChatGPT</th><th>University websites</th><th>InterfaceDNA</th></tr></thead>
+      <tbody>${['Task success (%)', 'Median time (seconds)', 'Incorrect or unsupported claims (count)', 'SUS (0–100)', 'UMUX-Lite (report scoring method)', 'Trust (1–5)', 'Usefulness (1–5)', 'Confidence (1–5)'].map(x => `<tr><th scope="row">${esc(x)}</th><td>Pending</td><td>Pending</td><td>Pending</td></tr>`).join('')}</tbody></table></div>
+      <p class="small muted">Record study data in docs/study_materials/data/ and compute group summaries after consented sessions.</p></section>`, 0);
+}
+
 // ---- Router ------------------------------------------------------------------
 function go(hash, replace = false) {
   if (replace) { history.replaceState(null, '', hash); route(); } else location.hash = hash;
@@ -526,6 +607,7 @@ async function route() {
   const m = hash.match(/^#\/s\/(S\d{5})(?:\/(ask)\/(\w+)|\/(result|done))?$/);
   try {
     if (hash === '#/sources') return viewSources();
+    if (hash === '#/compare') return viewCompare();
     if (!m) return viewHome();
     const p = await loadProfile(m[1]);
     if (m[2]) return viewAsk(p, m[3]);
@@ -542,14 +624,14 @@ async function route() {
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $('theme').setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  try { localStorage.setItem('idna-theme', theme); } catch {}
+  try { localStorage.setItem('idna-theme', theme); } catch { }
 }
 $('theme').addEventListener('click', () => {
   const dark = document.documentElement.dataset.theme === 'dark' ||
     (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
   setTheme(dark ? 'light' : 'dark');
 });
-try { const t = localStorage.getItem('idna-theme'); if (t) setTheme(t); } catch {}
+try { const t = localStorage.getItem('idna-theme'); if (t) setTheme(t); } catch { }
 $('failure').addEventListener('change', e => applyFault(e.target.value));
 $('term').addEventListener('change', e => setTerm(e.target.value).catch(err => notify(err.message)));
 document.addEventListener('click', e => { if (e.target.id === 'switch') { S.profile = null; go('#/'); } });
@@ -559,9 +641,11 @@ window.addEventListener('hashchange', route);
   try {
     const [terms, health, sources] = await Promise.all([api('/api/terms'), api('/health'), api('/api/sources')]);
     let saved = null;
-    try { saved = localStorage.getItem('idna-term'); } catch {}
-    Object.assign(S, {terms: terms.terms, current: terms.current, rulesDate: health.rules_date, sourcesData: sources,
-      term: terms.terms.some(t => t.term === saved) ? saved : terms.current});
+    try { saved = localStorage.getItem('idna-term'); } catch { }
+    Object.assign(S, {
+      terms: terms.terms, current: terms.current, rulesDate: health.rules_date, sourcesData: sources,
+      term: terms.terms.some(t => t.term === saved) ? saved : terms.current
+    });
     fillTerms();
     S.students = await api(`/api/students?term=${encodeURIComponent(S.term)}`);
     $('today').textContent = `Today: ${longDate(health.rules_date)}`;
