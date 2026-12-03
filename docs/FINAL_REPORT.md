@@ -3,6 +3,15 @@
 **Authors:** Aabha Borle, Sakshi Katolkar, Anisha Kango  
 **University:** University of Illinois Urbana-Champaign
 
+### Live Application
+
+InterfaceDNA is publicly deployed on Render.
+
+**Live Demo:** https://interfacedna.onrender.com
+
+The application uses synthetic student records and simulated
+academic actions. No real university records are modified.
+
 ## Abstract
 
 University academic planning requires students to interpret course catalogs, registration information, degree requirements, and institutional policies across multiple systems. InterfaceDNA is a personalized academic assistance interface that combines natural-language understanding with deterministic rules and source-grounded university information. A large language model identifies the student's request, while rule-based components evaluate synthetic academic records and display task-specific explanations, warnings, and visualizations.
