@@ -1,0 +1,81 @@
+participant_id,condition_mentioned,question_id,anonymized_note,theme_code,valence,quote_consent_0_1,reviewer
+P01,all,Q1,"Prefers InterfaceDNA for combined schedule planning; uses ChatGPT for follow-ups and university sources for section verification.",METHOD_PREFERENCE,mixed,0,initial_coding
+P01,all,Q2,"Values official source text and emphasizes that citations must support the specific claim being made.",SOURCE_CREDIBILITY,mixed,0,initial_coding
+P01,I,Q3,"A Verified prerequisite status appeared too definitive while CS 341 remained in progress.",PREREQUISITE_STATUS,negative,0,initial_coding
+P01,all,Q4,"Official sources required multiple tabs while InterfaceDNA preserved student and term context.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P01,I,Q5,"Combined calendar blocks improve scheduling clarity but detailed warnings require scrolling.",CALENDAR_CLARITY,mixed,0,initial_coding
+P01,I,Q6,"Degree categories are useful but earned credits need separation from in-progress and planned work.",DEGREE_SCOPE,mixed,0,initial_coding
+P01,all,Q7,"Would use InterfaceDNA to prepare questions and confirm consequential decisions with university staff and official systems.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P01,I,Q8,"Recommends distinct prerequisite statuses and brief explanations of unresolved requirements.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P02,all,Q1,"Finds InterfaceDNA's visual schedule approachable and ChatGPT useful for simplified explanations.",METHOD_PREFERENCE,mixed,0,initial_coding
+P02,all,Q2,"Trust increases when exact course codes and official sources are identified.",SOURCE_CREDIBILITY,positive,0,initial_coding
+P02,I,Q3,"Initially interpreted a completed-looking timetable as evidence that seats were available.",SEAT_AVAILABILITY,negative,0,initial_coding
+P02,all,Q4,"Unfamiliar university terminology made catalog navigation and searching difficult.",NAVIGATION_DENSITY,negative,0,initial_coding
+P02,I,Q5,"Calendar blocks clarify meeting days but section abbreviations and required components are confusing.",LINKED_SECTIONS,mixed,0,initial_coding
+P02,I,Q6,"Understands technical elective eligibility but remains uncertain about remaining and earned credits.",DEGREE_SCOPE,mixed,0,initial_coding
+P02,all,Q7,"Would check the university registration system and seek official advising for important decisions.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P02,I,Q8,"Recommends a glossary explaining prerequisites; credits; sections; waitlists; and repeat-credit rules.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P03,all,Q1,"Prefers university websites for exact requirements and InterfaceDNA for combining academic records with schedules.",METHOD_PREFERENCE,mixed,0,initial_coding
+P03,all,Q2,"Trust depends on agreement with catalog wording and the source's academic year or term.",SOURCE_CREDIBILITY,positive,0,initial_coding
+P03,I,Q3,"Precise degree-progress estimates risk appearing equivalent to official degree audit results.",UNCERTAINTY_RISK,negative,0,initial_coding
+P03,all,Q4,"Checks Course Explorer separately because stored section information cannot establish current availability.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P03,I,Q5,"Calendar improves overlap checks but linked lecture and discussion requirements need clearer representation.",LINKED_SECTIONS,mixed,0,initial_coding
+P03,I,Q6,"Degree contribution categories are helpful but omit some complete-program requirements.",DEGREE_SCOPE,mixed,0,initial_coding
+P03,all,Q7,"Uses Student Self-Service; official policies; and advisors for consequential decisions.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P03,I,Q8,"Requests a prominent unofficial-audit disclaimer beside progress estimates.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P04,all,Q1,"Prefers ChatGPT for conversational career exploration and InterfaceDNA for student-specific planning and holds.",METHOD_PREFERENCE,mixed,0,initial_coding
+P04,all,Q2,"Trust improves when official course facts are clearly distinguished from interpreted career-fit guidance.",CAREER_HEURISTIC,mixed,0,initial_coding
+P04,I,Q3,"A strong career-fit rating could be mistaken for a guarantee of career preparation or employment.",UNCERTAINTY_RISK,negative,0,initial_coding
+P04,all,Q4,"Uses ChatGPT for initial explanation but needs the official catalog to confirm degree-specific rules.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P04,I,Q5,"Finds the calendar useful but wants side-by-side comparison of alternative section plans.",CALENDAR_CLARITY,mixed,0,initial_coding
+P04,I,Q6,"Wants to know whether a degree category was already satisfied by a completed course.",DEGREE_SCOPE,mixed,0,initial_coding
+P04,all,Q7,"Would verify important academic and immigration requirements with official offices and advisors.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P04,I,Q8,"Recommends contextual follow-up questions that preserve supporting citations.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P05,all,Q1,"Appreciates InterfaceDNA's organization but finds some outputs dense; prefers ChatGPT for plain-language explanations.",NAVIGATION_DENSITY,mixed,0,initial_coding
+P05,all,Q2,"Responds positively to accessible wording and source links but may overinterpret reassuring visual badges.",SOURCE_CREDIBILITY,mixed,0,initial_coding
+P05,I,Q3,"Initially misunderstood guidance about a registration hold as potentially resolving the hold.",HOLD_ACTION_LIMIT,negative,0,initial_coding
+P05,all,Q4,"Reports difficulty with long explanations and unfamiliar university terminology.",NAVIGATION_DENSITY,negative,0,initial_coding
+P05,I,Q5,"Calendar blocks aid interpretation but narrow-screen navigation introduces friction.",CALENDAR_CLARITY,mixed,0,initial_coding
+P05,I,Q6,"Finds degree-progress numbers difficult to interpret without an example of earned versus planned hours.",DEGREE_SCOPE,mixed,0,initial_coding
+P05,all,Q7,"Would ask an advisor for high-stakes decisions and use InterfaceDNA to prepare questions.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P05,I,Q8,"Requests a short summary before expandable details and citations.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P06,all,Q1,"Prefers InterfaceDNA for integrated registration and degree planning and ChatGPT for open-ended career brainstorming.",METHOD_PREFERENCE,mixed,0,initial_coding
+P06,all,Q2,"Values transparent separation of official academic facts from project-defined career-matching heuristics.",CAREER_HEURISTIC,positive,0,initial_coding
+P06,I,Q3,"Notes that career relevance and degree credit cannot be inferred from the same course-fit indicator.",UNCERTAINTY_RISK,negative,0,initial_coding
+P06,all,Q4,"Consults the academic catalog to understand full program requirements beyond the application's summary.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P06,I,Q5,"Finds the calendar readable and recommends a printable or shareable timetable.",CALENDAR_CLARITY,positive,0,initial_coding
+P06,I,Q6,"Requests clarification of elective allocation; repeated courses; and potential double counting.",DEGREE_SCOPE,mixed,0,initial_coding
+P06,all,Q7,"Would verify academic restrictions with university sources and immigration questions through ISSS.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P06,I,Q8,"Recommends claim-level evidence display for degree and career-fit recommendations.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P07,all,Q1,"Values student-specific hold identification and integrated restriction guidance.",PERSONALIZATION,positive,0,initial_coding
+P07,all,Q2,"Trust depends on separating documented institutional requirements from inferred or incomplete advice.",SOURCE_CREDIBILITY,mixed,0,initial_coding
+P07,I,Q3,"Warns that identifying an active registration hold should never imply the hold has been cleared.",HOLD_ACTION_LIMIT,negative,0,initial_coding
+P07,all,Q4,"Would verify the responsible office and actual hold status through university systems.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P07,I,Q5,"Calendar clarifies conflicts but enrollment credit totals and outstanding restrictions also matter.",CALENDAR_CLARITY,mixed,0,initial_coding
+P07,I,Q6,"Degree-category contributions should remain separate from enrollment and immigration compliance assessments.",DEGREE_SCOPE,mixed,0,initial_coding
+P07,all,Q7,"Requires official ISSS; Registrar; and advising confirmation for consequential enrollment decisions.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P07,I,Q8,"Recommends a distinct final-check panel listing unresolved issues and university contacts.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P08,all,Q1,"Prefers InterfaceDNA's structured task flow over broad ChatGPT explanations and fragmented websites.",METHOD_PREFERENCE,positive,0,initial_coding
+P08,all,Q2,"Uses source names and snapshot dates to assess the limitations of schedule claims.",SOURCE_CREDIBILITY,positive,0,initial_coding
+P08,I,Q3,"Flags an overly confident Verified status for prerequisites that still depend on course completion.",PREREQUISITE_STATUS,negative,0,initial_coding
+P08,all,Q4,"Checks official prerequisites using direct source links after planner warnings.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P08,I,Q5,"Calendar clarifies overlaps but linked lecture and discussion selection remains uncertain.",LINKED_SECTIONS,mixed,0,initial_coding
+P08,I,Q6,"Needs separate treatment of completed; in-progress; and repeated courses in degree calculations.",DEGREE_SCOPE,mixed,0,initial_coding
+P08,all,Q7,"Would use InterfaceDNA for initial planning and official registration systems for final eligibility.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P08,I,Q8,"Requests a printable final-registration checklist with links to unresolved requirements.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P09,all,Q1,"Prefers official sources for accuracy and treats InterfaceDNA as a convenient first-pass summary.",METHOD_PREFERENCE,mixed,0,initial_coding
+P09,all,Q2,"Values direct verifiability over polished presentation or model confidence.",SOURCE_CREDIBILITY,mixed,0,initial_coding
+P09,I,Q3,"Warns that precise remaining-credit figures may overstate the completeness of synthetic degree calculations.",UNCERTAINTY_RISK,negative,0,initial_coding
+P09,all,Q4,"Cross-checks course and program requirements because no single summary provides complete evidence.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P09,I,Q5,"Believes schedule validity must include linked sections and restrictions beyond time overlaps.",LINKED_SECTIONS,mixed,0,initial_coding
+P09,I,Q6,"Requests transparent inputs and exclusions for any degree-progress estimate.",DEGREE_SCOPE,mixed,0,initial_coding
+P09,all,Q7,"Relies on official advising and university systems for consequential academic and immigration decisions.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P09,I,Q8,"Recommends a visible assumptions-and-coverage panel with data sources and calculation limits.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
+P10,all,Q1,"Prefers InterfaceDNA for scheduling; ChatGPT for career exploration; and university sites for exact rules.",METHOD_PREFERENCE,mixed,0,initial_coding
+P10,all,Q2,"Trust increases when personalized context is paired with citations and dated source information.",SOURCE_CREDIBILITY,positive,0,initial_coding
+P10,I,Q3,"Distinguishes a stored course-section snapshot from live seat availability.",SEAT_AVAILABILITY,negative,0,initial_coding
+P10,all,Q4,"Cross-checks section listings and prerequisite wording in Course Explorer and the catalog.",VERIFICATION_FRICTION,mixed,0,initial_coding
+P10,I,Q5,"Finds combined calendar blocks useful and wants easier comparison of alternative schedules.",CALENDAR_CLARITY,positive,0,initial_coding
+P10,I,Q6,"Requests clearer differentiation of completed; in-progress; and planned degree credits.",DEGREE_SCOPE,mixed,0,initial_coding
+P10,all,Q7,"Uses AI-assisted tools to formulate questions but relies on institutional sources for final decisions.",HIGH_STAKES_VERIFY,mixed,0,initial_coding
+P10,I,Q8,"Recommends one consolidated verification panel with links to official sources and advisors.",IMPROVEMENT_REQUEST,constructive,0,initial_coding
