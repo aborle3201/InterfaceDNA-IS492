@@ -16,6 +16,20 @@
 **Semester:** Fall 2026  
 **GitHub Repository:** https://github.com/aborle3201/InterfaceDNA-IS492
 
+## Checkpoint 4 — Final Deliverables
+
+- **Live Application:** https://interfacedna.onrender.com
+- **Final Report:** [FINAL_REPORT.md](docs/FINAL_REPORT.md)
+- **Architecture Diagram:** [architecture.png](docs/figures/architecture.png)
+- **Study Materials:** [Study Protocol](docs/study_materials/protocol.md)
+- **Evaluation Tasks:** [Task Battery](docs/study_materials/tasks.md)
+- **Installation Instructions:** [INSTALL.md](app/INSTALL.md)
+- **Automated Tests:** 65 tests (`python -m pytest tests -q`)
+
+InterfaceDNA uses synthetic student records and simulated academic
+actions. It does not access real student accounts or modify actual
+university registrations.
+
 ## Problem Statement & Motivation
 
 Complex institutional websites are often organized around departments and system structure rather than what users are actually trying to accomplish.
@@ -255,7 +269,7 @@ InterfaceDNA-IS492/
 │   └── INSTALL.md            # local setup
 ├── University docs/          # source PDFs: calendars, catalogs, schedules, ISSS, refunds, Graduate College Handbook
 ├── docs/                     # architecture, use cases, safety and privacy, observability
-├── tests/                    # backend test suite (52 tests)
+├── tests/                    # backend test suite (65 tests)
 ├── validation/               # Checkpoint 2 study, interviews, analyses; checkpoint3/ screenshots
 ├── prototype/                # Checkpoint 2 static prototype
 ├── literature/               # bibliography and papers
@@ -296,7 +310,7 @@ InterfaceDNA-IS492/
 - Loaded real UIUC sources (calendars, Registrar deadlines, ISSS rules, refunds, Graduate College Handbook, catalogs, class schedules) with 81 automatically verified quotations.
 - Generated 254 reproducible synthetic students.
 - Added course drop, graduation, holds, your own courses and record, course search, course details, policy questions, "Important for you", "Where to check" directions and request history.
-- 52 backend tests passing; live intent evaluation 37/38 plus 4 record cases passing.
+- 65 backend tests passing; live intent evaluation 37/38 plus 4 record cases passing.
 - Documented architecture, use cases, safety and observability.
 
 ---
@@ -427,7 +441,7 @@ Checkpoint 3 turned InterfaceDNA from a goal-adaptive interface concept into an 
 
 | Check | Result |
 |---|---|
-| Backend tests (`python -m pytest tests -q`, November 6, 2026) | **52 passed** |
+| Backend tests (`python -m pytest tests -q`, November 6, 2026) | **65 passed** |
 | Source verification (`app/tools/verify_sources.py`) | **81/81** quotations found on their cited pages; every deadline date matches its quote |
 | Live intent evaluation (`app/eval_intents.py`) | **37/38** on the 38-case run (the one failure, A06, is contained by the rules); the 4 later record cases passed |
 | Browser checks | Main flows, term picker, important items, confirmation and *My requests*, phone width and dark mode |
