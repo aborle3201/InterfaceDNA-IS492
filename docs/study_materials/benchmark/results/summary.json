@@ -1,0 +1,83 @@
+{
+ "summary": {
+  "interfacedna": {
+   "n": 36,
+   "accuracy": 0.8333333333333334,
+   "wrong_rate": 0.0,
+   "abstain_rate": 0.16666666666666666,
+   "correct": 30,
+   "wrong": 0,
+   "abstain": 6,
+   "latency_median_ms": 2682.4441249482334,
+   "latency_p90_ms": 16861.62033304572,
+   "tokens_in": 70286,
+   "tokens_out": 9595,
+   "cost_usd_per_100_questions": 0.08335230555555556,
+   "intent_accuracy": 0.7222222222222222
+  },
+  "interfacedna_v2": {
+   "n": 32,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "abstain_rate": 0.0,
+   "correct": 32,
+   "wrong": 0,
+   "abstain": 0,
+   "latency_median_ms": 6077.578041120432,
+   "latency_p90_ms": 15860.8506671153,
+   "tokens_in": 82086,
+   "tokens_out": 5909,
+   "cost_usd_per_100_questions": 0.09776178125000001,
+   "intent_accuracy": 1.0
+  },
+  "rules_gold": {
+   "n": 36,
+   "accuracy": 1.0,
+   "wrong_rate": 0.0,
+   "abstain_rate": 0.0,
+   "correct": 36,
+   "wrong": 0,
+   "abstain": 0,
+   "latency_median_ms": 0.9784160647541285,
+   "latency_p90_ms": 4.871417069807649,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd_per_100_questions": 0.0
+  }
+ },
+ "per_type": {
+  "interfacedna": {
+   "clash": 1.0,
+   "prereq": 0.5,
+   "overlap": 0.0,
+   "offered": 1.0,
+   "deadline": 1.0,
+   "fulltime": 1.0,
+   "holds": 1.0,
+   "hours": 1.0,
+   "degree": 1.0
+  },
+  "interfacedna_v2": {
+   "clash": 1.0,
+   "prereq": 1.0,
+   "overlap": 1.0,
+   "offered": 1.0,
+   "deadline": 1.0,
+   "fulltime": 1.0,
+   "holds": 1.0,
+   "hours": 1.0,
+   "degree": 0.0
+  },
+  "rules_gold": {
+   "clash": 1.0,
+   "prereq": 1.0,
+   "overlap": 1.0,
+   "offered": 1.0,
+   "deadline": 1.0,
+   "fulltime": 1.0,
+   "holds": 1.0,
+   "hours": 1.0,
+   "degree": 1.0
+  }
+ }
+}

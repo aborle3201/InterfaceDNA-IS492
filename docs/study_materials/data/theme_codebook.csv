@@ -1,16 +1,16 @@
 theme_code,definition
 METHOD_PREFERENCE,"Differences in preferences for InterfaceDNA, ChatGPT, and official university websites depending on the academic task"
 SOURCE_CREDIBILITY,"Trust influenced by citations, official academic information, source dates, and evidence transparency"
-UNCERTAINTY_RISK,"Risk of treating conditional or incomplete academic information as fully verified"
+UNCERTAINTY_RISK,Risk of treating conditional or incomplete academic information as fully verified
 VERIFICATION_FRICTION,"Effort involved in navigating multiple websites, repeating searches, or reformulating questions"
-CALENDAR_CLARITY,"Usefulness and limitations of visual timetable planning and conflict detection"
+CALENDAR_CLARITY,Usefulness and limitations of visual timetable planning and conflict detection
 DEGREE_SCOPE,"Understanding of degree contributions, credit calculations, and limitations of unofficial progress estimates"
 HIGH_STAKES_VERIFY,"Need for official confirmation of consequential academic, registration, and immigration-related decisions"
 IMPROVEMENT_REQUEST,"Suggestions for improving interface clarity, accessibility, features, or verification support"
-PERSONALIZATION,"Value of incorporating student-specific academic records and contextual information"
+PERSONALIZATION,Value of incorporating student-specific academic records and contextual information
 NAVIGATION_DENSITY,"Difficulties involving information density, scrolling, unfamiliar terminology, and navigation"
-CAREER_HEURISTIC,"Interpretation of career-fit recommendations as guidance rather than guaranteed outcomes"
-PREREQUISITE_STATUS,"Ambiguity involving prerequisite completion and conditional registration eligibility"
-SEAT_AVAILABILITY,"Distinction between a conflict-free schedule and actual section or seat availability"
-HOLD_ACTION_LIMIT,"Distinction between identifying a registration hold and resolving it through official systems"
+CAREER_HEURISTIC,Interpretation of career-fit recommendations as guidance rather than guaranteed outcomes
+PREREQUISITE_STATUS,Ambiguity involving prerequisite completion and conditional registration eligibility
+SEAT_AVAILABILITY,Distinction between a conflict-free schedule and actual section or seat availability
+HOLD_ACTION_LIMIT,Distinction between identifying a registration hold and resolving it through official systems
 LINKED_SECTIONS,"Uncertainty involving lecture, discussion, and laboratory section combinations"

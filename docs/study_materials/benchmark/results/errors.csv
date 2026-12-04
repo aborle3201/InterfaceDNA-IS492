@@ -1,0 +1,7 @@
+condition,id,type,outcome,gold,answer,intent,gold_intent,note
+interfacedna,prereq02,prereq,abstain,False,,course_info,course_fit,info
+interfacedna,prereq03,prereq,abstain,True,,course_info,course_fit,info
+interfacedna,overlap01,overlap,abstain,False,,unknown,plan,info
+interfacedna,overlap02,overlap,abstain,False,,unknown,plan,info
+interfacedna,overlap03,overlap,abstain,False,,course_fit,plan,blocked
+interfacedna,overlap04,overlap,abstain,True,,course_fit,plan,blocked

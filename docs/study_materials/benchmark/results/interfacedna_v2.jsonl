@@ -1,0 +1,32 @@
+{"intent": "plan", "entities": {"course_codes": ["IS 142", "IS 413"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 4949.512209044769, "in": 2076, "out": 240, "id": "clash01"}
+{"intent": "plan", "entities": {"course_codes": ["IS 142", "IS 493"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 14705.094667035155, "in": 2076, "out": 168, "id": "clash02"}
+{"intent": "plan", "entities": {"course_codes": ["IS 142", "IS 236"], "term": "Spring 2027"}, "answer": false, "status": "ready", "ms": 15860.8506671153, "in": 2076, "out": 181, "id": "clash03"}
+{"intent": "plan", "entities": {"course_codes": ["CS 340", "CS 402"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 45884.00725100655, "in": 2076, "out": 168, "id": "clash04"}
+{"intent": "plan", "entities": {"course_codes": ["CS 340", "CS 464"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 882.1345841279253, "in": 2076, "out": 179, "id": "clash05"}
+{"intent": "plan", "entities": {"course_codes": ["CS 222", "CS 493"], "term": "Spring 2027"}, "answer": false, "status": "blocked", "ms": 845.8961250726134, "in": 2076, "out": 196, "id": "clash06"}
+{"intent": "course_fit", "entities": {"course_code": "CS 211"}, "answer": true, "status": "info", "ms": 13919.21874997206, "in": 2066, "out": 130, "id": "prereq01"}
+{"intent": "course_fit", "entities": {"course_code": "CS 105"}, "answer": false, "status": "info", "ms": 11747.851249878295, "in": 4114, "out": 130, "id": "prereq02"}
+{"intent": "course_fit", "entities": {"course_code": "CS 211"}, "answer": true, "status": "info", "ms": 1564.5326669327915, "in": 2066, "out": 130, "id": "prereq03"}
+{"intent": "course_fit", "entities": {"course_code": "CS 494"}, "answer": false, "status": "info", "ms": 946.5966658899561, "in": 2066, "out": 142, "id": "prereq04"}
+{"intent": "plan", "entities": {"course_codes": ["CS 210", "CS 211"]}, "answer": false, "status": "blocked", "ms": 828.2401659525931, "in": 2066, "out": 186, "id": "overlap01"}
+{"intent": "plan", "entities": {"course_codes": ["CS 277", "CS 225"]}, "answer": false, "status": "ready", "ms": 8952.719917986542, "in": 4114, "out": 255, "id": "overlap02"}
+{"intent": "plan", "entities": {"course_codes": ["CS 435", "CS 438"]}, "answer": false, "status": "ready", "ms": 20730.943624977954, "in": 2066, "out": 178, "id": "overlap03"}
+{"intent": "plan", "entities": {"course_codes": ["IS 445", "IS 457"]}, "answer": true, "status": "ready", "ms": 836.8516669142991, "in": 2066, "out": 193, "id": "overlap04"}
+{"intent": "course_info", "entities": {"course_code": "CS 425", "term": "Spring 2027"}, "answer": true, "status": "info", "ms": 12901.240832055919, "in": 2063, "out": 129, "id": "offered01"}
+{"intent": "course_info", "entities": {"course_code": "IS 457", "term": "Spring 2027"}, "answer": true, "status": "info", "ms": 827.4065409786999, "in": 2063, "out": 161, "id": "offered02"}
+{"intent": "course_info", "entities": {"course_code": "CS 400", "term": "Spring 2027"}, "answer": false, "status": "info", "ms": 972.4840831477195, "in": 2063, "out": 266, "id": "offered03"}
+{"intent": "course_info", "entities": {"course_code": "CS 401", "term": "Spring 2027"}, "answer": false, "status": "info", "ms": 683.0782090546563, "in": 2063, "out": 128, "id": "offered04"}
+{"intent": "policy", "entities": {"term": "Spring 2027", "topic": "deadlines"}, "answer": "2027-02-01", "status": "info", "ms": 13895.615833927877, "in": 3617, "out": 265, "id": "deadline01"}
+{"intent": "policy", "entities": {"term": "Spring 2027", "topic": "refunds"}, "answer": "2027-01-25", "status": "info", "ms": 14065.13995793648, "in": 3106, "out": 303, "id": "deadline02"}
+{"intent": "policy", "entities": {"term": "Spring 2027", "topic": "deadlines"}, "answer": "2027-03-26", "status": "info", "ms": 6216.921749990433, "in": 2082, "out": 334, "id": "deadline03"}
+{"intent": "policy", "entities": {"term": "Fall 2026", "topic": "deadlines"}, "answer": "2026-09-04", "status": "info", "ms": 2389.123000088148, "in": 2081, "out": 265, "id": "deadline04"}
+{"intent": "policy", "entities": {"topic": "full_time"}, "answer": 12, "status": "info", "ms": 12734.042374999262, "in": 2840, "out": 154, "id": "fulltime01"}
+{"intent": "policy", "entities": {"topic": "full_time"}, "answer": 8, "status": "info", "ms": 2889.8206668673083, "in": 2072, "out": 156, "id": "fulltime02"}
+{"intent": "hold", "entities": {}, "answer": 2, "status": "info", "ms": 849.7352079721168, "in": 2829, "out": 173, "id": "holds01"}
+{"intent": "hold", "entities": {}, "answer": 0, "status": "info", "ms": 6077.578041120432, "in": 2061, "out": 177, "id": "holds02"}
+{"intent": "hold", "entities": {}, "answer": 0, "status": "info", "ms": 14738.044292083941, "in": 3597, "out": 172, "id": "holds03"}
+{"intent": "hold", "entities": {}, "answer": 1, "status": "info", "ms": 8850.876166019589, "in": 4109, "out": 181, "id": "holds04"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 16, "status": "info", "ms": 54739.70716702752, "in": 4114, "out": 145, "id": "hours01"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 12, "status": "info", "ms": 649.5800419943407, "in": 2066, "out": 139, "id": "hours02"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 15, "status": "info", "ms": 682.9329989850521, "in": 2066, "out": 139, "id": "hours03"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 0, "status": "info", "ms": 681.2994169304147, "in": 4114, "out": 146, "id": "hours04"}

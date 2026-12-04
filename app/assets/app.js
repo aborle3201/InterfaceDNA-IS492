@@ -1014,12 +1014,12 @@ function viewCompare() {
     </div>
 
     <section class="card">
-      <h2>Study results — awaiting participant data</h2>
+      <h2>Study results</h2>
 
       <p class="muted small">
-        No comparative performance claims are made yet.
-        This table will contain measured results only after
-        the user study has been completed and analyzed.
+        10 student participants, each doing the same three tasks (a course drop,
+        a graduation check and registration holds) with all three methods,
+        on December 2, 2026. Exploratory results from a small sample.
       </p>
 
       <div class="table-wrap">
@@ -1030,25 +1030,28 @@ function viewCompare() {
               <th scope="col">ChatGPT</th>
               <th scope="col">University websites</th>
               <th scope="col">InterfaceDNA</th>
+              <th scope="col">Difference between methods</th>
             </tr>
           </thead>
 
           <tbody>
             ${[
-              'Task success (%)',
-              'Median time (seconds)',
-              'Incorrect or unsupported claims (count)',
-              'SUS (0–100)',
-              'UMUX-Lite (raw mean, 1–7)',
-              'Trust (1–5)',
-              'Usefulness (1–5)',
-              'Confidence (1–5)'
-            ].map(measure => `
+              // [measure, ChatGPT, university websites, InterfaceDNA, Friedman p] from docs/study_materials/data
+              ['Task success (%)', '76.7', '70.0', '90.0', 0.26],
+              ['Median time (seconds)', '160.5', '209.5', '117.0', 0.0001],
+              ['Unsupported claims (total over 30 tasks)', '14', '3', '2', 0.0014],
+              ['SUS (0–100, mean)', '74.5', '60.8', '84.0', 0.0001],
+              ['UMUX-Lite (raw mean, 1–7)', '5.15', '4.65', '5.85', 0.038],
+              ['Trust (1–5, mean)', '3.4', '4.9', '4.4', 0.0011],
+              ['Usefulness (1–5, mean)', '4.1', '3.6', '4.5', 0.010],
+              ['Confidence (1–5, mean)', '3.7', '4.1', '4.1', 0.51]
+            ].map(([measure, c, w, i, p]) => `
               <tr>
                 <th scope="row">${esc(measure)}</th>
-                <td>Pending</td>
-                <td>Pending</td>
-                <td>Pending</td>
+                <td>${esc(c)}</td>
+                <td>${esc(w)}</td>
+                <td><strong>${esc(i)}</strong></td>
+                <td class="small">${p < 0.05 ? `Significant (p ${p < 0.001 ? '< 0.001' : '= ' + p})` : `Not significant (p = ${p})`}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -1056,9 +1059,10 @@ function viewCompare() {
       </div>
 
       <p class="small muted">
-        Study materials and anonymized reporting templates
-        are in docs/study_materials/.
-        Identifiable participant data must not be published.
+        Differences tested with the Friedman test across the three methods; pairwise
+        Wilcoxon tests are in docs/study_materials/data/stats_results.csv. Participants
+        trusted the official university websites most, but found them the slowest and
+        hardest to use. Anonymized data and analysis scripts are in docs/study_materials/.
       </p>
     </section>
   `, null);

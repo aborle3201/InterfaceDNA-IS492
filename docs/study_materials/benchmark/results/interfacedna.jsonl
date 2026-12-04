@@ -1,0 +1,36 @@
+{"intent": "plan", "entities": {"course_codes": ["IS 142", "IS 413"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 1272.6774169132113, "in": 1960, "out": 227, "id": "clash01"}
+{"intent": "plan", "entities": {"course_codes": ["IS 142", "IS 493"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 770.9057498723269, "in": 1960, "out": 171, "id": "clash02"}
+{"intent": "plan", "entities": {"course_codes": ["IS 142", "IS 236"], "term": "Spring 2027"}, "answer": false, "status": "ready", "ms": 728.6264589056373, "in": 1960, "out": 162, "id": "clash03"}
+{"intent": "plan", "entities": {"course_codes": ["CS 340", "CS 402"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 602.2082500858232, "in": 1960, "out": 146, "id": "clash04"}
+{"intent": "plan", "entities": {"course_codes": ["CS 340", "CS 464"], "term": "Spring 2027"}, "answer": true, "status": "blocked", "ms": 9987.196707981639, "in": 1960, "out": 195, "id": "clash05"}
+{"intent": "plan", "entities": {"course_codes": ["CS 222", "CS 493"], "term": "Spring 2027"}, "answer": false, "status": "blocked", "ms": 2842.171667027287, "in": 1960, "out": 198, "id": "clash06"}
+{"intent": "course_fit", "entities": {"course_code": "CS 211"}, "answer": true, "status": "info", "ms": 2390.450792037882, "in": 1950, "out": 525, "id": "prereq01"}
+{"intent": "course_info", "entities": {"course_code": "CS 105"}, "answer": null, "status": "info", "ms": 5316.528833121993, "in": 1950, "out": 285, "id": "prereq02"}
+{"intent": "course_info", "entities": {"course_code": "CS 211"}, "answer": null, "status": "info", "ms": 3378.442875109613, "in": 1950, "out": 416, "id": "prereq03"}
+{"intent": "course_fit", "entities": {"course_code": "CS 494"}, "answer": false, "status": "info", "ms": 3189.909166889265, "in": 1950, "out": 393, "id": "prereq04"}
+{"intent": "unknown", "entities": {}, "answer": null, "status": "info", "ms": 1328.377958969213, "in": 1950, "out": 484, "id": "overlap01"}
+{"intent": "unknown", "entities": {}, "answer": null, "status": "info", "ms": 4201.508124009706, "in": 1950, "out": 937, "id": "overlap02"}
+{"intent": "course_fit", "entities": {"course_code": null}, "answer": null, "status": "blocked", "ms": 7224.283708957955, "in": 1950, "out": 842, "id": "overlap03"}
+{"intent": "course_fit", "entities": {"course_code": null}, "answer": null, "status": "blocked", "ms": 22739.190292079, "in": 1950, "out": 606, "id": "overlap04"}
+{"intent": "course_info", "entities": {"course_code": "CS 425", "term": "Spring 2027"}, "answer": true, "status": "info", "ms": 2610.41587498039, "in": 1947, "out": 145, "id": "offered01"}
+{"intent": "course_info", "entities": {"course_code": "IS 457", "term": "Spring 2027"}, "answer": true, "status": "info", "ms": 687.5390420900658, "in": 1947, "out": 164, "id": "offered02"}
+{"intent": "course_info", "entities": {"course_code": "CS 400", "term": "Spring 2027"}, "answer": false, "status": "info", "ms": 13712.781584006734, "in": 1947, "out": 199, "id": "offered03"}
+{"intent": "course_info", "entities": {"course_code": "CS 401", "term": "Spring 2027"}, "answer": false, "status": "info", "ms": 2791.944583063014, "in": 1947, "out": 198, "id": "offered04"}
+{"intent": "policy", "entities": {"term": "Spring 2027", "topic": "deadlines"}, "answer": "2027-02-01", "status": "info", "ms": 3129.4774169800803, "in": 1965, "out": 309, "id": "deadline01"}
+{"intent": "policy", "entities": {"term": "Spring 2027", "topic": "deadlines"}, "answer": "2027-01-25", "status": "info", "ms": 16861.62033304572, "in": 1966, "out": 275, "id": "deadline02"}
+{"intent": "policy", "entities": {"term": "Spring 2027", "topic": "deadlines"}, "answer": "2027-03-26", "status": "info", "ms": 2844.0760830417275, "in": 1966, "out": 273, "id": "deadline03"}
+{"intent": "policy", "entities": {"term": "Fall 2026", "topic": "refunds"}, "answer": "2026-09-04", "status": "info", "ms": 2011.604832019657, "in": 1965, "out": 332, "id": "deadline04"}
+{"intent": "policy", "entities": {"topic": "full_time"}, "answer": 12, "status": "info", "ms": 19793.867041007616, "in": 1956, "out": 160, "id": "fulltime01"}
+{"intent": "policy", "entities": {"topic": "full_time"}, "answer": 8, "status": "info", "ms": 772.9207498487085, "in": 1956, "out": 160, "id": "fulltime02"}
+{"intent": "hold", "entities": {}, "answer": 2, "status": "info", "ms": 770.8600409096107, "in": 1945, "out": 170, "id": "holds01"}
+{"intent": "hold", "entities": {}, "answer": 0, "status": "info", "ms": 17919.451290857978, "in": 1945, "out": 174, "id": "holds02"}
+{"intent": "hold", "entities": {}, "answer": 0, "status": "info", "ms": 2966.9654170284048, "in": 1945, "out": 174, "id": "holds03"}
+{"intent": "hold", "entities": {}, "answer": 1, "status": "info", "ms": 710.4195001302287, "in": 1945, "out": 174, "id": "holds04"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 16, "status": "info", "ms": 4654.375915881246, "in": 1950, "out": 149, "id": "hours01"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 12, "status": "info", "ms": 577.8777910163626, "in": 1950, "out": 149, "id": "hours02"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 15, "status": "info", "ms": 678.0183330411091, "in": 1950, "out": 149, "id": "hours03"}
+{"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 0, "status": "info", "ms": 2682.4441249482334, "in": 1950, "out": 140, "id": "hours04"}
+{"intent": "course_fit", "entities": {"course_code": "CS 425"}, "answer": true, "status": "info", "ms": 604.5375011162832, "in": 1946, "out": 131, "id": "degree01"}
+{"intent": "course_fit", "entities": {"course_code": "IS 457"}, "answer": false, "status": "info", "ms": 461.32629201747477, "in": 1946, "out": 128, "id": "degree02"}
+{"intent": "course_fit", "entities": {"course_code": "IS 457"}, "answer": true, "status": "info", "ms": 1853.0542080989107, "in": 1946, "out": 128, "id": "degree03"}
+{"intent": "course_fit", "entities": {"course_code": "CS 412"}, "answer": true, "status": "info", "ms": 609.1023340122774, "in": 1946, "out": 127, "id": "degree04"}

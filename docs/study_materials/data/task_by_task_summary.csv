@@ -1,0 +1,10 @@
+condition,task_id,success_rate,mean_time,success_pct
+General chatbot,T1,0.8,148.4,80.0
+General chatbot,T2,0.7,190.6,70.0
+General chatbot,T3,0.8,154.6,80.0
+InterfaceDNA,T1,0.9,108.4,90.0
+InterfaceDNA,T2,0.9,126.4,90.0
+InterfaceDNA,T3,0.9,107.8,90.0
+University pages,T1,0.6,205.2,60.0
+University pages,T2,0.8,246.6,80.0
+University pages,T3,0.7,206.4,70.0

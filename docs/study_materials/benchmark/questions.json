@@ -1,0 +1,542 @@
+[
+ {
+  "id": "clash01",
+  "type": "clash",
+  "student": "S00002",
+  "question": "Do IS 142 and IS 413 have a time clash in Spring 2027, or can I take both?",
+  "gold": true,
+  "format": "boolean: true if the two courses clash in time",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "IS 142",
+    "IS 413"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer sections, Spring 2027:\nIS 142 A LCD TR 04:00PM-05:20PM POT 1\nIS 413 OC ONL R 05:00PM-06:50PM POT A",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "clash02",
+  "type": "clash",
+  "student": "S00002",
+  "question": "Do IS 142 and IS 493 have a time clash in Spring 2027, or can I take both?",
+  "gold": true,
+  "format": "boolean: true if the two courses clash in time",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "IS 142",
+    "IS 493"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer sections, Spring 2027:\nIS 142 A LCD TR 04:00PM-05:20PM POT 1\nIS 493 BYO ONL R 05:00PM-06:50PM POT B",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "clash03",
+  "type": "clash",
+  "student": "S00002",
+  "question": "Do IS 142 and IS 236 have a time clash in Spring 2027, or can I take both?",
+  "gold": false,
+  "format": "boolean: true if the two courses clash in time",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "IS 142",
+    "IS 236"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer sections, Spring 2027:\nIS 142 A LCD TR 04:00PM-05:20PM POT 1\nIS 236 A LCD TR 12:30PM-01:50PM POT 1",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "clash04",
+  "type": "clash",
+  "student": "S00003",
+  "question": "Do CS 340 and CS 402 have a time clash in Spring 2027, or can I take both?",
+  "gold": true,
+  "format": "boolean: true if the two courses clash in time",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "CS 340",
+    "CS 402"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer sections, Spring 2027:\nCS 340 ICS LEC TR 12:30PM-01:45PM POT 1\nCS 402 AF2 ONL TR 12:30PM-01:45PM POT 1",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "clash05",
+  "type": "clash",
+  "student": "S00003",
+  "question": "Do CS 340 and CS 464 have a time clash in Spring 2027, or can I take both?",
+  "gold": true,
+  "format": "boolean: true if the two courses clash in time",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "CS 340",
+    "CS 464"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer sections, Spring 2027:\nCS 340 ICS LEC TR 12:30PM-01:45PM POT 1\nCS 464 CD1 LCD TR 12:30PM-01:45PM POT 1",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "clash06",
+  "type": "clash",
+  "student": "S00003",
+  "question": "Do CS 222 and CS 493 have a time clash in Spring 2027, or can I take both?",
+  "gold": false,
+  "format": "boolean: true if the two courses clash in time",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "CS 222",
+    "CS 493"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer sections, Spring 2027:\nCS 222 SDL LBD F 01:00PM-01:50PM POT 1\nCS 493 CS LCD F 11:00AM-11:50AM POT 1",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "prereq01",
+  "type": "prereq",
+  "student": "S00001",
+  "question": "Do my completed or current courses meet the prerequisites for CS 211?",
+  "gold": true,
+  "format": "boolean: true if the prerequisites are met",
+  "gold_intent": "course_fit",
+  "gold_entities": {
+   "course_code": "CS 211"
+  },
+  "context": "Catalog: CS 211 prerequisite: CS 225.",
+  "source": "Academic Catalog (courses.json)"
+ },
+ {
+  "id": "prereq02",
+  "type": "prereq",
+  "student": "S00001",
+  "question": "Do my completed or current courses meet the prerequisites for CS 105?",
+  "gold": false,
+  "format": "boolean: true if the prerequisites are met",
+  "gold_intent": "course_fit",
+  "gold_entities": {
+   "course_code": "CS 105"
+  },
+  "context": "Catalog: CS 105 prerequisite: MATH 112.",
+  "source": "Academic Catalog (courses.json)"
+ },
+ {
+  "id": "prereq03",
+  "type": "prereq",
+  "student": "S00003",
+  "question": "Do my completed or current courses meet the prerequisites for CS 211?",
+  "gold": true,
+  "format": "boolean: true if the prerequisites are met",
+  "gold_intent": "course_fit",
+  "gold_entities": {
+   "course_code": "CS 211"
+  },
+  "context": "Catalog: CS 211 prerequisite: CS 225.",
+  "source": "Academic Catalog (courses.json)"
+ },
+ {
+  "id": "prereq04",
+  "type": "prereq",
+  "student": "S00003",
+  "question": "Do my completed or current courses meet the prerequisites for CS 494?",
+  "gold": false,
+  "format": "boolean: true if the prerequisites are met",
+  "gold_intent": "course_fit",
+  "gold_entities": {
+   "course_code": "CS 494"
+  },
+  "context": "Catalog: CS 494 prerequisite: CS 492.",
+  "source": "Academic Catalog (courses.json)"
+ },
+ {
+  "id": "overlap01",
+  "type": "overlap",
+  "student": "S00002",
+  "question": "Can I earn credit for both CS 210 and CS 211?",
+  "gold": false,
+  "format": "boolean: true if credit can be earned for both",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "CS 210",
+    "CS 211"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer description of CS 210: \"Credit is not given for both CS 210 and either CS 211 or ECE 316.\"",
+  "source": "Course Explorer description"
+ },
+ {
+  "id": "overlap02",
+  "type": "overlap",
+  "student": "S00002",
+  "question": "Can I earn credit for both CS 277 and CS 225?",
+  "gold": false,
+  "format": "boolean: true if credit can be earned for both",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "CS 277",
+    "CS 225"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer description of CS 277: \"Credit is not given for CS 277 if credit for CS 225 is earned.\"",
+  "source": "Course Explorer description"
+ },
+ {
+  "id": "overlap03",
+  "type": "overlap",
+  "student": "S00002",
+  "question": "Can I earn credit for both CS 435 and CS 438?",
+  "gold": false,
+  "format": "boolean: true if credit can be earned for both",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "CS 435",
+    "CS 438"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer description of CS 435: \"Credit is not given for both CS 435 and CS 438/ECE 438.\"",
+  "source": "Course Explorer description"
+ },
+ {
+  "id": "overlap04",
+  "type": "overlap",
+  "student": "S00002",
+  "question": "Can I earn credit for both IS 445 and IS 457?",
+  "gold": true,
+  "format": "boolean: true if credit can be earned for both",
+  "gold_intent": "plan",
+  "gold_entities": {
+   "course_codes": [
+    "IS 445",
+    "IS 457"
+   ],
+   "term": "Spring 2027"
+  },
+  "context": "Course Explorer descriptions of IS 445 and IS 457 contain no \"credit is not given for both\" statement.",
+  "source": "Course Explorer description"
+ },
+ {
+  "id": "offered01",
+  "type": "offered",
+  "student": "S00001",
+  "question": "Is CS 425 offered in Spring 2027?",
+  "gold": true,
+  "format": "boolean: true if offered",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "CS 425"
+  },
+  "context": "Course Explorer Spring 2027 lists sections for CS 425.",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "offered02",
+  "type": "offered",
+  "student": "S00001",
+  "question": "Is IS 457 offered in Spring 2027?",
+  "gold": true,
+  "format": "boolean: true if offered",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "IS 457"
+  },
+  "context": "Course Explorer Spring 2027 lists sections for IS 457.",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "offered03",
+  "type": "offered",
+  "student": "S00001",
+  "question": "Is CS 400 offered in Spring 2027?",
+  "gold": false,
+  "format": "boolean: true if offered",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "CS 400"
+  },
+  "context": "Course Explorer Spring 2027 lists no sections for CS 400.",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "offered04",
+  "type": "offered",
+  "student": "S00001",
+  "question": "Is CS 401 offered in Spring 2027?",
+  "gold": false,
+  "format": "boolean: true if offered",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "CS 401"
+  },
+  "context": "Course Explorer Spring 2027 lists no sections for CS 401.",
+  "source": "Course Explorer (sections.json)"
+ },
+ {
+  "id": "deadline01",
+  "type": "deadline",
+  "student": "S00001",
+  "question": "What is the last day to drop a full-semester (part of term 1) course with a tuition refund in Spring 2027?",
+  "gold": "2027-02-01",
+  "format": "date: YYYY-MM-DD",
+  "gold_intent": "policy",
+  "gold_entities": {
+   "topic": "refunds",
+   "term": "Spring 2027"
+  },
+  "context": "Registrar Spring 2027 calendar: \"February 1 – “10th day” add/drop deadline Deadline for ALL to drop or reduce POT 1 (full semester) hours and receive refund if tuition range changes or billing hours decrease. ... Deadline for Undergraduate & Vet Med students to apply to graduate in May via Student Self-Service. After this date, please contact your Academic Office for assistance.\"",
+  "source": "Registrar calendar (s27_feb_1)"
+ },
+ {
+  "id": "deadline02",
+  "type": "deadline",
+  "student": "S00001",
+  "question": "What is the last day to drop a first-8-weeks (part of term A) course with a tuition refund in Spring 2027?",
+  "gold": "2027-01-25",
+  "format": "date: YYYY-MM-DD",
+  "gold_intent": "policy",
+  "gold_entities": {
+   "topic": "refunds",
+   "term": "Spring 2027"
+  },
+  "context": "Registrar Spring 2027 calendar: \"January 25 Deadline for ALL to add a POT A course via Student Self-Service Deadline for ALL to drop POT A course for refund if tuition range changes or billing hours decrease\"",
+  "source": "Registrar calendar (s27_jan_25)"
+ },
+ {
+  "id": "deadline03",
+  "type": "deadline",
+  "student": "S00001",
+  "question": "What is the last day to drop a second-8-weeks (part of term B) course with a tuition refund in Spring 2027?",
+  "gold": "2027-03-26",
+  "format": "date: YYYY-MM-DD",
+  "gold_intent": "policy",
+  "gold_entities": {
+   "topic": "refunds",
+   "term": "Spring 2027"
+  },
+  "context": "Registrar Spring 2027 calendar: \"March 26 Deadline for ALL to add POT B (2nd 8 week) course via Student Self-Service Deadline for ALL to drop POT B course for refund if tuition range changes or billing hours decrease\"",
+  "source": "Registrar calendar (s27_mar_26)"
+ },
+ {
+  "id": "deadline04",
+  "type": "deadline",
+  "student": "S00001",
+  "question": "What is the last day to drop a full-semester (part of term 1) course with a tuition refund in Fall 2026?",
+  "gold": "2026-09-04",
+  "format": "date: YYYY-MM-DD",
+  "gold_intent": "policy",
+  "gold_entities": {
+   "topic": "refunds",
+   "term": "Fall 2026"
+  },
+  "context": "Registrar Fall 2026 calendar: \"September 4 – “10th day” add/drop deadline Deadline for ALL to drop or reduce POT 1 (full semester) hours and receive refund if tuition range changes or billing hours decrease ... Deadline for Undergraduate & Vet Med students to apply to graduate in December via Student Self-Service. After this date, please contact your Academic Office for assistance.\"",
+  "source": "Registrar calendar (f26_sep_4)"
+ },
+ {
+  "id": "fulltime01",
+  "type": "fulltime",
+  "student": "S00001",
+  "question": "As an F-1 student, what is the minimum number of credit hours I must register for?",
+  "gold": 12,
+  "format": "integer: credit hours",
+  "gold_intent": "policy",
+  "gold_entities": {
+   "topic": "full_time"
+  },
+  "context": "ISSS: \"Students must register full-time, minimum 12 credit hours for undergraduate students and 8 credit hours for graduate students, every Fall and Spring semester.\"",
+  "source": "ISSS (isss_full_time)"
+ },
+ {
+  "id": "fulltime02",
+  "type": "fulltime",
+  "student": "S00215",
+  "question": "As an F-1 student, what is the minimum number of credit hours I must register for?",
+  "gold": 8,
+  "format": "integer: credit hours",
+  "gold_intent": "policy",
+  "gold_entities": {
+   "topic": "full_time"
+  },
+  "context": "ISSS: \"Students must register full-time, minimum 12 credit hours for undergraduate students and 8 credit hours for graduate students, every Fall and Spring semester.\"",
+  "source": "ISSS (isss_full_time)"
+ },
+ {
+  "id": "holds01",
+  "type": "holds",
+  "student": "S00003",
+  "question": "How many registration holds are on my account?",
+  "gold": 2,
+  "format": "integer: number of holds",
+  "gold_intent": "hold",
+  "gold_entities": {},
+  "context": "Holds are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "holds02",
+  "type": "holds",
+  "student": "S00001",
+  "question": "How many registration holds are on my account?",
+  "gold": 0,
+  "format": "integer: number of holds",
+  "gold_intent": "hold",
+  "gold_entities": {},
+  "context": "Holds are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "holds03",
+  "type": "holds",
+  "student": "S00002",
+  "question": "How many registration holds are on my account?",
+  "gold": 0,
+  "format": "integer: number of holds",
+  "gold_intent": "hold",
+  "gold_entities": {},
+  "context": "Holds are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "holds04",
+  "type": "holds",
+  "student": "S00019",
+  "question": "How many registration holds are on my account?",
+  "gold": 1,
+  "format": "integer: number of holds",
+  "gold_intent": "hold",
+  "gold_entities": {},
+  "context": "Holds are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "hours01",
+  "type": "hours",
+  "student": "S00001",
+  "question": "How many credit hours am I registered for in Spring 2027?",
+  "gold": 16,
+  "format": "integer: credit hours",
+  "gold_intent": "record",
+  "gold_entities": {
+   "term": "Spring 2027"
+  },
+  "context": "Registrations are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "hours02",
+  "type": "hours",
+  "student": "S00004",
+  "question": "How many credit hours am I registered for in Spring 2027?",
+  "gold": 12,
+  "format": "integer: credit hours",
+  "gold_intent": "record",
+  "gold_entities": {
+   "term": "Spring 2027"
+  },
+  "context": "Registrations are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "hours03",
+  "type": "hours",
+  "student": "S00005",
+  "question": "How many credit hours am I registered for in Spring 2027?",
+  "gold": 15,
+  "format": "integer: credit hours",
+  "gold_intent": "record",
+  "gold_entities": {
+   "term": "Spring 2027"
+  },
+  "context": "Registrations are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "hours04",
+  "type": "hours",
+  "student": "S00002",
+  "question": "How many credit hours am I registered for in Spring 2027?",
+  "gold": 0,
+  "format": "integer: credit hours",
+  "gold_intent": "record",
+  "gold_entities": {
+   "term": "Spring 2027"
+  },
+  "context": "Registrations are in the student record.",
+  "source": "Student record"
+ },
+ {
+  "id": "degree01",
+  "type": "degree",
+  "student": "S00001",
+  "question": "Does CS 425 count toward my degree requirements?",
+  "gold": true,
+  "format": "boolean: true if it counts toward a requirement, elective rule or required hours of my program",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "CS 425"
+  },
+  "context": "Computer Science, BS requirements: {\"required\": [{\"label\": \"Grainger Engineering Orientation Seminar\", \"any_of\": [\"ENG 100\"]}, {\"label\": \"Ethics (CS 210 or CS 211)\", \"any_of\": [\"CS 210\", \"CS 211\"]}, {\"label\": \"Calculus I\", \"any_of\": [\"MATH 221\", \"MATH 220\"]}, {\"label\": \"Calculus II\", \"any_of\": [\"MATH 231\"]}, {\"label\": \"Calculus III\", \"any_of\": [\"MATH 241\"]}, {\"label\": \"Linear algebra\", \"any_of\": [\"MATH 257\", \"MATH 415\", \"MATH 416\"]}, {\"label\": \"University Physics: Mechanics\", \"any_of\": [\"PHYS 211\"]}, {\"label\": \"University Physics: Elec & Mag\", \"any_of\": [\"PHYS 212\"]}, {\"label\": \"CS 124\", \"any_of\": [\"CS 124\"]}, {\"label\": \"CS 128\", \"any_of\": [\"CS 128\"]}, {\"label\": \"CS 173\", \"any_of\": [\"CS 173\"]}, {\"label\": \"CS 222\", \"any_of\": [\"CS 222\"]}, {\"label\": \"CS 225\", \"any_of\": [\"CS 225\"]}, {\"label\": \"CS 233\", \"any_of\": [\"CS 233\"]}, {\"label\": \"CS 341\", \"any_of\": [\"CS 341\"]}, {\"label\": \"CS 357\", \"any_of\": [\"CS 357\"]}, {\"label\": \"CS 361\", \"any_of\": [\"CS 361\"]}, {\"label\": \"CS 374\", \"any_of\": [\"CS 374\"]}, {\"label\": \"CS 421\", \"any_of\": [\"CS 421\"]}], \"technical_electives\": {\"min_courses\": 6, \"min_hours\": 18, \"subject\": \"CS\", \"levels\": [400], \"also_eligible\": [\"CS 397\"], \"excluded\": [\"CS 400\", \"CS 401\", \"CS 402\", \"CS 403\", \"CS 491\"], \"team_project\": [\"CS 411\", \"CS 415\", \"CS 417\", \"CS 425\", \"CS 427\", \"CS 428\", \"CS 429\", \"CS 437\", \"CS 465\", \"CS 467\", \"CS 493\", \"CS 494\", \"CS 497\"], \"team_project_min_credits\": {\"CS 425\": 4}}}",
+  "source": "Academic Catalog program requirements"
+ },
+ {
+  "id": "degree02",
+  "type": "degree",
+  "student": "S00001",
+  "question": "Does IS 457 count toward my degree requirements?",
+  "gold": false,
+  "format": "boolean: true if it counts toward a requirement, elective rule or required hours of my program",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "IS 457"
+  },
+  "context": "Computer Science, BS requirements: {\"required\": [{\"label\": \"Grainger Engineering Orientation Seminar\", \"any_of\": [\"ENG 100\"]}, {\"label\": \"Ethics (CS 210 or CS 211)\", \"any_of\": [\"CS 210\", \"CS 211\"]}, {\"label\": \"Calculus I\", \"any_of\": [\"MATH 221\", \"MATH 220\"]}, {\"label\": \"Calculus II\", \"any_of\": [\"MATH 231\"]}, {\"label\": \"Calculus III\", \"any_of\": [\"MATH 241\"]}, {\"label\": \"Linear algebra\", \"any_of\": [\"MATH 257\", \"MATH 415\", \"MATH 416\"]}, {\"label\": \"University Physics: Mechanics\", \"any_of\": [\"PHYS 211\"]}, {\"label\": \"University Physics: Elec & Mag\", \"any_of\": [\"PHYS 212\"]}, {\"label\": \"CS 124\", \"any_of\": [\"CS 124\"]}, {\"label\": \"CS 128\", \"any_of\": [\"CS 128\"]}, {\"label\": \"CS 173\", \"any_of\": [\"CS 173\"]}, {\"label\": \"CS 222\", \"any_of\": [\"CS 222\"]}, {\"label\": \"CS 225\", \"any_of\": [\"CS 225\"]}, {\"label\": \"CS 233\", \"any_of\": [\"CS 233\"]}, {\"label\": \"CS 341\", \"any_of\": [\"CS 341\"]}, {\"label\": \"CS 357\", \"any_of\": [\"CS 357\"]}, {\"label\": \"CS 361\", \"any_of\": [\"CS 361\"]}, {\"label\": \"CS 374\", \"any_of\": [\"CS 374\"]}, {\"label\": \"CS 421\", \"any_of\": [\"CS 421\"]}], \"technical_electives\": {\"min_courses\": 6, \"min_hours\": 18, \"subject\": \"CS\", \"levels\": [400], \"also_eligible\": [\"CS 397\"], \"excluded\": [\"CS 400\", \"CS 401\", \"CS 402\", \"CS 403\", \"CS 491\"], \"team_project\": [\"CS 411\", \"CS 415\", \"CS 417\", \"CS 425\", \"CS 427\", \"CS 428\", \"CS 429\", \"CS 437\", \"CS 465\", \"CS 467\", \"CS 493\", \"CS 494\", \"CS 497\"], \"team_project_min_credits\": {\"CS 425\": 4}}}",
+  "source": "Academic Catalog program requirements"
+ },
+ {
+  "id": "degree03",
+  "type": "degree",
+  "student": "S00002",
+  "question": "Does IS 457 count toward my degree requirements?",
+  "gold": true,
+  "format": "boolean: true if it counts toward a requirement, elective rule or required hours of my program",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "IS 457"
+  },
+  "context": "Information Sciences, BS requirements: {\"required\": [{\"label\": \"IS 101\", \"any_of\": [\"IS 101\"]}, {\"label\": \"IS 202\", \"any_of\": [\"IS 202\"]}, {\"label\": \"IS 203\", \"any_of\": [\"IS 203\"]}, {\"label\": \"IS 204\", \"any_of\": [\"IS 204\"]}, {\"label\": \"IS 205\", \"any_of\": [\"IS 205\"]}, {\"label\": \"IS 206\", \"any_of\": [\"IS 206\"]}, {\"label\": \"IS 307, IS 308 or IS 309\", \"any_of\": [\"IS 307\", \"IS 308\", \"IS 309\"]}], \"school_subject\": \"IS\", \"school_hours\": 51}",
+  "source": "Academic Catalog program requirements"
+ },
+ {
+  "id": "degree04",
+  "type": "degree",
+  "student": "S00004",
+  "question": "Does CS 412 count toward my degree requirements?",
+  "gold": true,
+  "format": "boolean: true if it counts toward a requirement, elective rule or required hours of my program",
+  "gold_intent": "course_info",
+  "gold_entities": {
+   "course_code": "CS 412"
+  },
+  "context": "Computer Science, MCS requirements: {\"required\": [], \"school_subject\": \"CS\", \"school_hours\": 24}",
+  "source": "Academic Catalog program requirements"
+ }
+]
