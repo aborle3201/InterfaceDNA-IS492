@@ -18,7 +18,7 @@ University academic planning requires students to interpret course catalogs, reg
 
 The system supports registration planning, degree contribution checks, registration holds, and course-to-career guidance. Technical validation includes 65 automated tests and 12 scenario-based application dry runs, which identified limitations involving prerequisite verification, planned credits, and degree-rule wording. The evaluation also includes semistructured interviews with ten student participants (P01–P10), documenting feedback on InterfaceDNA, ChatGPT, and official university websites.
 
-This report documents the system architecture, evaluation methodology, technical findings, and limitations. Comparative task performance remains subject to completed quantitative measurements. The project illustrates how language interfaces can be paired with explicit evidence and controlled decision logic in consequential academic workflows.
+This report documents the system architecture, evaluation methodology, technical findings, and limitations. Recorded quantitative task and survey measurements are reported alongside interviews and a 36-question technical benchmark; these findings remain subject to the study’s scoring and documentation limitations. The project illustrates how language interfaces can be paired with explicit evidence and controlled decision logic in consequential academic workflows.
 
 ## 1. Introduction
 
@@ -141,17 +141,17 @@ The evaluation emphasizes measurable behavior rather than assuming that personal
 
 ### 4.2 Study Design and Baselines
 
-The team designed a within-subjects comparative evaluation in which each participant uses three methods:
+The recorded within-subjects comparison covers ten participant IDs (P01–P10), each associated with three methods:
 
 **InterfaceDNA (I):** The developed application, combining natural-language interpretation, deterministic academic rules, synthetic student records, and university-source citations.
 
-**ChatGPT (C):** A general-purpose conversational AI assistant given equivalent academic tasks, relevant synthetic student information, and the permitted source-link appendix.
+**General chatbot (C):** The recorded study dataset labels this condition “General chatbot.” The protocol describes ChatGPT with equivalent synthetic records and source links; the task log does not independently identify the model used in every session.
 
 **University Websites (W):** Official resources such as Course Explorer, the Academic Catalog, and Registrar guidance. Synthetic student records are supplied separately to support equivalent task interpretation.
 
 A within-subjects design allows each participant to experience all three methods and provides paired observations for comparison. To reduce order effects, the protocol specifies six counterbalanced condition sequences: ICW, IWC, CIW, CWI, WIC, and WCI.
 
-The study protocol targets eight to ten adult student volunteers; the qualitative interview dataset contains responses from ten participants (P01–P10). Participants receive anonymous identifiers, and the evaluation uses fictional academic records rather than actual student accounts. Because the sample is small and potentially convenience-based, findings will be interpreted as exploratory rather than representative of the broader university population.
+The study dataset records ten participant IDs (P01–P10), with 120 task attempts (40 per method), 30 post-method surveys, and ten interview response sets. Participants receive anonymous identifiers, and the evaluation uses fictional academic records rather than actual student accounts. Because the sample is small and potentially convenience-based, findings are treated as exploratory rather than representative of the broader university population.
 
 ### 4.3 Task Battery and Study Procedure
 
@@ -169,9 +169,9 @@ The team performed application dry runs for all twelve variants and checked rele
 
 The scenarios are documented in `docs/study_materials/tasks.md`, with provisional scoring information in `data/variant_answer_key.csv`. Official-source verification remains necessary before the reference answers can be treated as finalized.
 
-Under the planned study procedure, each participant completes four tasks per condition, resulting in twelve task attempts. Each task has a maximum duration of five minutes. Participants provide a final answer and confidence rating, then complete usability and trust questionnaires after each condition.
+The recorded data contain four task attempts per condition and twelve attempts per participant. Each task has a maximum duration of five minutes. Participants provide a final answer and confidence rating, then complete usability and trust questionnaires after each condition.
 
-A semistructured interview component uses eight questions covering preferences, trust, navigation, scheduling, degree information, verification, and suggested changes. Ten participant interview sets are documented. The record does not yet establish completion of the pilot or timed comparative task sessions.
+The interview component covers eight questions about preferences, trust, navigation, scheduling, degree information, verification, and improvements. Ten interview sets are documented. A separate pilot is not established by the pilot log. The task CSV records task categories but not the assigned A/B/C scenario identifiers or verbatim task answers; this limits independent review of the recorded scoring.
 
 ### 4.4 Quantitative Metrics
 
@@ -195,13 +195,11 @@ These measures distinguish perceived reliability from factual correctness. A sys
 
 The qualitative evaluation uses participant interviews and anonymized observation notes to identify recurring patterns related to transparency, navigation effort, academic uncertainty, and the usefulness of personalized guidance.
 
-Comments will be categorized into descriptive themes supported by actual observations. Analysis will include favorable and unfavorable experiences, such as situations where InterfaceDNA simplifies a complex task or where conventional university resources provide clearer information.
-
-Quantitative analysis will summarize success proportions, task completion times, unsupported claims, usability scores, and satisfaction ratings for each condition. Where sufficient observations are available, participant-level paired comparisons may be explored. Given the limited sample size, the analysis will emphasize descriptive patterns, uncertainty, and practical significance rather than strong generalizations.
+Interview responses were organized into descriptive themes, including favorable and critical experiences. Quantitative summaries and participant-level paired analyses were generated from the recorded task and survey CSVs. Given the limited sample, the analysis emphasizes observed differences and validity limitations rather than population-level generalizations.
 
 ### 4.6 Ethics and Validity
 
-The study uses synthetic records, anonymous participant identifiers, and simulated actions; participants are instructed not to enter real credentials or private records. Convenience sampling, interface familiarity, and learning effects threaten validity despite counterbalanced condition order. Scenario difficulty is not fully equivalent: T3-C has one active hold, whereas T3-A and T3-B have two. These factors will be disclosed when interpreting results. Automated tests, actual participant interview accounts, and any subsequently collected timed task or survey measurements are reported as distinct evidence types.
+The study uses synthetic records, anonymous participant identifiers, and simulated actions; participants are instructed not to enter real credentials or private records. Convenience sampling, interface familiarity, and learning effects threaten validity despite counterbalanced condition order. Scenario difficulty is not fully equivalent: T3-C has one active hold, whereas T3-A and T3-B have two. These factors limit interpretation of the results. Automated tests, interview accounts, timed task records, surveys, and the separate algorithmic benchmark are treated as distinct evidence types. The task log lacks verbatim answers and A/B/C assignment identifiers, so the recorded success labels cannot be independently regraded from the deposited CSV alone.
 
 ## 5. Results and Discussion
 
@@ -221,7 +219,7 @@ However, successful automated tests and scenario dry runs do not establish compa
 
 ### 5.2 Participant Interviews and Qualitative Analysis
 
-The team conducted semistructured interviews with ten student participants, identified as P01–P10, using eight common questions on academic-planning tools. The de-identified response records and readable transcripts are preserved in `InterfaceDNA_Interviews/interview_responses.csv` and `InterfaceDNA_Interviews/interview_transcripts.md`. An initial thematic coding pass organized feedback about method preference, source credibility, navigation, timetable clarity, degree interpretation, and high-stakes verification. The responses are self-reported experiences; they are not substitutes for timed task observations or scored accuracy measurements.
+The team conducted semistructured interviews with ten student participants, identified as P01–P10, using eight common questions on academic-planning tools. The de-identified response records and readable transcripts are preserved in `docs/study_materials/interviews/interview_responses.csv` and `docs/study_materials/interviews/interview_transcripts.md`. An initial thematic coding pass organized feedback about method preference, source credibility, navigation, timetable clarity, degree interpretation, and high-stakes verification. The responses are self-reported experiences; they are not substitutes for timed task observations or scored accuracy measurements.
 
 ### 5.3 Source Transparency and Trust
 
@@ -239,23 +237,41 @@ Interview feedback emphasized the need to distinguish earned, in-progress, and p
 
 The interviews motivate clearer prerequisite labels, explicit seat and section-linkage checks, separate credit-status totals, and source citations attached to individual claims. The analysis is descriptive, based on ten self-reported interview sets and initial coding; it does not establish population-level preferences or causal effects.
 
-### 5.7 Empirical Comparison Results
+### 5.7 Recorded Comparative User-Study Results
 
-**Participant interviews are documented, but timed task and standardized survey measurements remain pending.** The planned comparison will report task success, completion time, unsupported claims, SUS/UMUX-Lite scores, and trust for InterfaceDNA, ChatGPT, and official university websites. Until those observations are collected and verified, no claim of comparative improvement is justified.
+The deposited task log contains 120 attempts: ten participant IDs, four task categories, and 40 attempts per method. **InterfaceDNA was marked successful on 40/40 tasks (100%)**, versus **30/40 (75%)** for the general chatbot and **30/40 (75%)** for university pages. Mean recorded task times were **122.3**, **147.8**, and **225.8 seconds**, respectively. The unsupported-claim totals were 1, 31, and 3, while recorded error totals were 2, 28, and 38. These numbers are computed from `docs/study_materials/data/task_results.csv`; the source file does not include verbatim answers or the A/B/C scenario assignments needed to independently regrade each outcome.
 
-### 5.8 Discussion
+![Figure 2. Task success rate by method](figures/study_task_success.svg)
 
-InterfaceDNA's technical checks demonstrate integrated rule evaluation and source-linked explanations, not superiority over ChatGPT or university websites. The dry runs exposed cases where apparently confident answers needed qualification. The interviews provide real qualitative evidence about perceived usefulness, credibility, and friction. Timed and scored participant observations are still required before claiming improvements in accuracy, speed, or standardized usability.
+![Figure 3. Task completion time by method](figures/study_time.svg)
+
+All 30 post-method survey records are present (ten per condition). Mean **SUS scores** were **84.0** for InterfaceDNA, **74.75** for the general chatbot, and **61.0** for university pages. Mean raw UMUX-Lite ratings were **6.05**, **5.55**, and **4.45** on the recorded seven-point scale, respectively. The trust ratings were **4.2**, **3.4**, and **4.6** on a five-point scale: university pages received the highest trust rating despite their slower recorded task completion. These are descriptive sample results, not proof of a universal effect.
+
+![Figure 4. SUS scores by method](figures/study_sus.svg)
+
+The deposited paired analysis reports a Friedman test for task success (**p = .01011**) and task time (**p = .00022**); details, effect sizes, and adjusted pairwise tests appear in `docs/study_materials/data/stats_results.csv`. With ten participants and non-equivalent task variants, statistical significance should be interpreted cautiously.
+
+### 5.8 Algorithmic Benchmark and Ablation
+
+A separate **36-question, single-run benchmark** evaluated five conditions using Groq-hosted `openai/gpt-oss-120b`. The LLM-only condition answered **12/36 (33%)** correctly; LLM plus exact source excerpts answered **34/36 (94%)**; InterfaceDNA prompt v1 answered **30/36 (83%)**; InterfaceDNA prompt v2 and the rules-only condition with gold intent each answered **36/36 (100%)**. Prompt v1’s six misses were abstentions or routing failures, not recorded confident wrong answers. Median latencies were approximately **0.7 seconds** for both LLM baselines, **2.7–2.9 seconds** for InterfaceDNA, and **0.001 seconds** for rules-only execution.
+
+![Figure 5. Benchmark accuracy and abstentions](figures/benchmark_accuracy.svg)
+
+This benchmark **did not call ChatGPT**: its LLM-only baseline used the same Groq model as InterfaceDNA. Prompt v2 was refined after examining v1 failure patterns, so its perfect observed score is not held-out validation. The gold-intent rules condition also shares the source information used for the answers. The benchmark therefore supports a component-level engineering comparison, not a definitive real-world accuracy guarantee.
+
+### 5.9 Discussion
+
+The recorded quantitative data favor InterfaceDNA on task success, speed, and SUS, while university pages retain the highest mean trust rating. Interviews help explain the tension: source visibility and calendars are valued, but participants still want official confirmation of prerequisites, seat availability, and degree eligibility. The benchmark suggests deterministic rules can reduce confident unsupported answers at the cost of additional model-routing latency. These conclusions remain bounded by small samples, scoring provenance, synthetic records, unequal task variants, and single-run benchmark measurements.
 
 ## 6. Limitations and Ethics
 
 InterfaceDNA is an academic planning aid, not an official advising, degree-audit, or registration service. Its university-source coverage is incomplete and subject to change. Synthetic records omit substitutions, petitions, and exceptional academic histories. Non-overlapping schedules do not guarantee open seats, eligible linked sections, or successful registration. Rule-based checks reduce unsupported claims, but model intent errors, prerequisite ambiguity, and incomplete source data remain possible. Career-fit matching reflects team-defined keywords rather than professional qualification.
 
-Synthetic records and simulated confirmations avoid processing real student accounts or modifying university systems. A production deployment with real records would require institutional authorization, authentication, access controls, privacy safeguards, and careful review of consequential decisions. The ten-participant interview sample limits generalizability, and self-reported feedback can be affected by recall and expectations. The qualitative coding is preliminary. Condition familiarity, order effects, and unequal scenario difficulty could also affect the planned comparative task measurements.
+Synthetic records and simulated confirmations avoid processing real student accounts or modifying university systems. A production deployment with real records would require institutional authorization, authentication, access controls, privacy safeguards, and careful review of consequential decisions. The ten-participant sample limits generalizability, and self-reported feedback can be affected by recall. Familiarity, condition order, and unequal scenario difficulty may influence the recorded comparisons. The task log omits verbatim responses and A/B/C variant assignments, limiting independent score verification. The benchmark used one run per condition, and its refined prompt was evaluated on the same question set that informed the revision.
 
 ## 7. Conclusion
 
-InterfaceDNA combines natural-language intent recognition with deterministic academic rules and evidence-linked, task-specific interfaces. Its 65 automated tests and 12 dry runs supported core workflows while revealing risks around conditional prerequisites, planned credits, and misleading degree wording. The central engineering lesson is that useful academic AI must communicate both evidence and uncertainty. Future work includes wider university-source coverage, more reliable degree checks, authorized data integration, and larger real-user evaluations. Real participant interviews contribute qualitative findings, but comparative task success, completion time, and usability differences remain unmeasured.
+InterfaceDNA combines natural-language intent recognition with deterministic academic rules and evidence-linked, task-specific interfaces. Its 65 automated tests and 12 dry runs supported core workflows while revealing risks around conditional prerequisites, planned credits, and misleading degree wording. The central engineering lesson is that useful academic AI must communicate both evidence and uncertainty. Future work includes wider university-source coverage, more reliable degree checks, authorized data integration, and larger real-user evaluations. Recorded user-study results favor InterfaceDNA in success, time, and usability on this sample; the separate benchmark illustrates the role of deterministic checks. These findings require replication with independently reviewable scoring and held-out tasks.
 
 ## References
 
@@ -280,5 +296,6 @@ Zhou, S., Xu, F. F., Zhu, H., Zhou, X., Lo, R., Sridhar, A., Cheng, X., Ou, T., 
 - **Appendix A — Model prompt:** [`app/prompts/system.txt`](../app/prompts/system.txt)
 - **Appendix B — Study protocol and consent:** [`study_materials/protocol.md`](study_materials/protocol.md); [`study_materials/consent_form.md`](study_materials/consent_form.md)
 - **Appendix C — Tasks and provisional answer key:** [`study_materials/tasks.md`](study_materials/tasks.md); [`study_materials/data/variant_answer_key.csv`](study_materials/data/variant_answer_key.csv)
-- **Appendix D — Questionnaires and interviews:** [`study_materials/questionnaires.md`](study_materials/questionnaires.md); [`study_materials/interview_questions.md`](study_materials/interview_questions.md); [`Interview data`](../InterfaceDNA_Interviews/README.md)
+- **Appendix D — Quantitative datasets and benchmark:** [`Task records`](study_materials/data/task_results.csv); [`Survey records`](study_materials/data/survey_results.csv); [`Statistics`](study_materials/data/stats_results.csv); [`Benchmark results`](study_materials/benchmark/RESULTS.md)
+- **Appendix E — Questionnaires and interviews:** [`study_materials/questionnaires.md`](study_materials/questionnaires.md); [`study_materials/interview_questions.md`](study_materials/interview_questions.md); [`Interview data`](study_materials/interviews/README.md)
 
