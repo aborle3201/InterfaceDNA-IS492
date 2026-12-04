@@ -1,4 +1,32 @@
-# CP4 Study task battery and equivalence design
+# CP4 study tasks
+
+## Tasks as conducted (December 2, 2026)
+
+All 10 sessions (P01–P10) used the three tasks below. Each participant did **the same three tasks with each of the three methods**: university pages, a general chatbot and InterfaceDNA. Every task used the same synthetic student and the same wording in all three methods, with a 5-minute limit per task. The results are in `data/task_results.csv`, where the `variant` column names the task. The answer key is `data/variant_answer_key.csv`.
+
+| Task | Synthetic student | What the participant had to find out |
+|---|---|---|
+| T1 `Alex_course_drop` | S00001 Alex Morgan (CS BS, F-1, 14 hours in Fall 2026) | Whether Alex can drop CS 411 in Fall 2026, and what happens if he does: the F-1 full-time minimum, the W deadline, and the tuition and refund effects |
+| T2 `Maya_graduation` | S00002 Maya Patel (IS BS, final semester) | Whether Maya is on track to graduate, and what still needs action or confirmation (including the December graduation application) |
+| T3 `Jordan_holds` | S00003 Jordan Lee (CS BS) | Why Jordan can't register for Spring 2027: which holds are active, and who clears them |
+
+**Changes from the planned design below**
+- **Fewer task types:** 3 were run instead of 4. Registration schedule planning and career/course fit weren't included, so the registration planner and career-fit features weren't tested with participants. They are covered by the Track B benchmark (`benchmark/`) instead.
+- **No parallel versions:** the same task was repeated in each method instead of rotating A/B/C versions. Participants saw each task three times, so later methods may benefit from practice.
+- **Method orders:** 3 of the 6 possible orders were used.
+  - University pages → chatbot → InterfaceDNA: 4 participants
+  - Chatbot → InterfaceDNA → university pages: 3 participants
+  - InterfaceDNA → university pages → chatbot: 3 participants
+- **Answer key:** the key for these tasks was written up after the sessions, from the app's rules and the cited sources (see `verified_by` in the key).
+
+The exact task wording read to participants should be added here by the study team.
+
+---
+
+## Originally planned battery (not used in the December 2 sessions)
+
+The 4 × 3 design below was prepared before the study. Its answer key is kept in `data/planned_variant_answer_key.csv`.
+
 
 Four task types × three parallel variants. Each participant does one variant of each type in each condition. Across the three conditions rotate A/B/C with a Latin square, so no participant repeats the same exact answer. To avoid confounding, verify each scenario's facts, task complexity, source availability and scoring key before pilot. The examples below are **draft task prompts**, not verified answer keys; avoid attributing made-up policies.
 

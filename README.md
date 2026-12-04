@@ -21,8 +21,12 @@
 - **Live Application:** https://interfacedna.onrender.com
 - **Final Report:** [FINAL_REPORT.md](docs/FINAL_REPORT.md)
 - **Architecture Diagram:** [architecture.png](docs/figures/architecture.png)
-- **Study Materials:** [Study Protocol](docs/study_materials/protocol.md)
-- **Evaluation Tasks:** [Task Battery](docs/study_materials/tasks.md)
+- **Study Materials:** [Study Protocol](docs/study_materials/protocol.md) · [Tasks](docs/study_materials/tasks.md) · [Consent](docs/study_materials/consent_form.md) · [Questionnaires](docs/study_materials/questionnaires.md) · [Interview questions](docs/study_materials/interview_questions.md)
+- **User Study Data (10 participants):** [Task results](docs/study_materials/data/task_results.csv) · [Survey results](docs/study_materials/data/survey_results.csv) · [Statistical tests](docs/study_materials/data/stats_results.csv) (run `python docs/study_materials/stats_tests.py`)
+- **Interviews:** [Transcripts and coded responses](docs/study_materials/interviews/README.md)
+- **Track B Benchmark and Ablation:** [Results](docs/study_materials/benchmark/RESULTS.md) · [Method and how to rerun](docs/study_materials/benchmark/README.md)
+- **Figures:** [docs/figures/](docs/figures/) (study charts, benchmark accuracy, latency and cost, architecture)
+- **Comparison page in the app:** https://interfacedna.onrender.com/#/compare
 - **Installation Instructions:** [INSTALL.md](app/INSTALL.md)
 - **Automated Tests:** 65 tests (`python -m pytest tests -q`)
 

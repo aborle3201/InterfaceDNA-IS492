@@ -46,7 +46,7 @@ We test with real students (a user study) and with a set of questions that have 
   - [x] a weekly calendar view of the classes
   - [x] progress bars for the degree
   - [ ] make sure the pages are easy to use and accessible
-- [x] Build the comparison page (fill in the numbers after the study) — page built at `#/compare`; numbers still "Pending"
+- [x] Build the comparison page (fill in the numbers after the study) — page at `#/compare` shows the study results
 - [x] Prepare the study materials in `docs/study_materials/`:
   - [x] study steps (protocol)
   - [x] consent form
@@ -55,13 +55,13 @@ We test with real students (a user study) and with a set of questions that have 
   - [x] rating questions on trust, usefulness and confidence
   - [x] interview questions
   - [x] a spreadsheet template for the results
-- [ ] Find 8–10 students to take part (the whole team helps)
-- [ ] Try the study with 1 student first, then run it. Every participant tries all three ways, in a different order.
-- [ ] For each participant and task, record:
-  - [ ] whether they finished the task
-  - [ ] how long it took
-  - [ ] mistakes, including wrong information they believed
-  - [ ] questionnaire answers
+- [x] Find 8–10 students to take part (the whole team helps) — 10 participants
+- [x] Try the study with 1 student first, then run it. Every participant tries all three ways, in a different order. — run Dec 2 with 10 participants; no separate pilot, 3 of 6 orders used (see protocol.md)
+- [x] For each participant and task, record:
+  - [x] whether they finished the task
+  - [x] how long it took
+  - [x] mistakes, including wrong information they believed
+  - [x] questionnaire answers
   - [x] interview notes — 10 participants, in `docs/study_materials/interviews/` and `data/interview_codes.csv`
 
   Save the results as CSV files in `docs/study_materials/data/`.
@@ -71,22 +71,22 @@ We test with real students (a user study) and with a set of questions that have 
 
 - [x] Benchmark (`docs/study_materials/benchmark/`):
   - [x] write 30–40 questions with correct answers from our sources — 36 questions
-  - [x] ask InterfaceDNA and ChatGPT the same questions — same model on its own stands in for ChatGPT (no OpenAI key); running
-  - [x] also compare InterfaceDNA's AI on its own against AI plus our rules — running
-  - [ ] measure accuracy, made-up facts, response time and cost
-  - [ ] group the mistakes by type
-- [ ] Analyse the study results:
-  - [ ] task success
-  - [ ] time taken
-  - [ ] questionnaire scores
-  - [ ] statistical tests
-- [x] Make charts and an architecture diagram in `docs/figures/` — architecture diagram done; benchmark charts being generated
+  - [x] ask InterfaceDNA and ChatGPT the same questions — same model on its own stands in for ChatGPT (no OpenAI key)
+  - [x] also compare InterfaceDNA's AI on its own against AI plus our rules
+  - [x] measure accuracy, made-up facts, response time and cost
+  - [x] group the mistakes by type — `benchmark/RESULTS.md`, `results/errors.csv`
+- [x] Analyse the study results:
+  - [x] task success
+  - [x] time taken
+  - [x] questionnaire scores
+  - [x] statistical tests — Friedman and Wilcoxon, `data/stats_results.csv`
+- [x] Make charts and an architecture diagram in `docs/figures/` — architecture, 4 study charts and 4 benchmark charts
 - [ ] Write `docs/FINAL_REPORT.md` (3,500–4,500 words):
   - [ ] Abstract, Introduction and Related Work
   - [ ] Results, Limitations and Ethics, and Conclusion
   - [ ] add Sakshi's and Anisha's sections
   - [ ] APA references and appendices
-- [ ] Final check:
+- [x] Final check:
   - [x] the website link works
   - [x] the README links to the report and the website
   - [x] all tests pass — 65 pass
@@ -99,22 +99,18 @@ We test with real students (a user study) and with a set of questions that have 
 - Student records are made up, and actions are only simulated. University rules must always come from a real source.
 - Report authors: Aabha Borle, Sakshi Katolkar, Anisha Kango.
 
-## Status on Dec 3
+## Status on Dec 3 (evening)
 
 **Done**
-- **Website:** online at https://interfacedna.onrender.com.
-- **UI:** weekly calendar, progress bars and Compare page.
-- **Study materials:** all written.
-- **Interviews:** 10 participants interviewed and coded.
-- **Report drafts:** Methodology, Evaluation Design and Qualitative Results.
-- **Benchmark:** questions and script done (`docs/study_materials/benchmark/`); the AI runs are in progress.
+- **Website:** online, with the Compare page showing the study results.
+- **User study:** run with 10 participants. Task results, surveys, interviews and statistical tests are all in `docs/study_materials/`.
+- **Benchmark and prompt ablation:** finished; see `docs/study_materials/benchmark/RESULTS.md`.
+- **Figures:** all charts are in `docs/figures/`.
 
 **Still open**
-- **Study numbers:** fill in `task_results` and `survey_results` (task success, time, SUS, UMUX).
-- **Pilot log:** `pilot_log.md`.
-- **Compare page:** replace "Pending" with the real numbers.
-- **Report:** update `FINAL_REPORT.md` with the results.
+- **Report:** update `FINAL_REPORT.md` with the study results, statistics and benchmark.
 - **Slides:** the 8-slide deck.
+- **Task wording:** the study team should add the exact task wording read to participants to `tasks.md`, and confirm the pilot note in `pilot_log.md`.
 
 ## Handoff notes
 

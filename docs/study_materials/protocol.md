@@ -1,6 +1,6 @@
-# InterfaceDNA CP4 — Within-subjects study protocol (draft)
+# InterfaceDNA CP4 — Within-subjects study protocol
 
-**Status:** Ready for pilot, not a record of any completed human study. **Target:** 8–10 adult student volunteers. **Conditions:** InterfaceDNA (I), general ChatGPT (C), university websites (W). University sites include Course Explorer, Academic Catalog and Registrar/ISSS pages. Use synthetic student profiles only. Apply university/course facts only if supported by the repo's cited source data. Obtain instructor guidance about whether ethics review/consent requirements apply before recruitment; this is a course prototype study, not blanket IRB approval.
+**Status:** The study was run on December 2, 2026 with 10 participants (P01–P10). The section "As conducted" below records how the sessions actually differed from this plan. **Target:** 8–10 adult student volunteers. **Conditions:** InterfaceDNA (I), general ChatGPT (C), university websites (W). University sites include Course Explorer, Academic Catalog and Registrar/ISSS pages. Use synthetic student profiles only. Apply university/course facts only if supported by the repo's cited source data. Obtain instructor guidance about whether ethics review/consent requirements apply before recruitment; this is a course prototype study, not blanket IRB approval.
 
 ## Research questions and hypotheses
 - RQ1: Which condition has higher task completion and fewer unsupported claims?
@@ -27,11 +27,32 @@ Use an answer key independently verified from source citations, not the model's 
 ## Privacy and integrity
 Do not record screen, audio or identifiable responses without separate consent. Never upload participant chats to public GitHub. Because ChatGPT inputs may be processed by a third-party provider, use synthetic task packets only and inform participants. Consent forms and signed sheets stay private, not in the public repository. Raw anonymous CSV should remain uncommitted until the team and instructor agree it is safe to release; otherwise share aggregates and a blank template publicly. Record deviations, network outages and excluded trials rather than silently deleting them.
 
-## Pilot readiness checklist
+## As conducted (December 2, 2026)
+
+- **Participants:** 10 student volunteers, with anonymous IDs P01–P10.
+- **Methods:** all three per participant: university pages, a general chatbot and InterfaceDNA.
+- **Tasks:** three, the same in every method. T1 Alex's course drop, T2 Maya's graduation check, T3 Jordan's holds (see `tasks.md`). The planned four task types with A/B/C versions were not used.
+- **Method order:** 3 of the 6 planned orders.
+  - University pages → chatbot → InterfaceDNA: 4 participants
+  - Chatbot → InterfaceDNA → university pages: 3 participants
+  - InterfaceDNA → university pages → chatbot: 3 participants
+- **Measures:** as planned, with a 5-minute cap per task. Two trials hit the cap.
+  - per task: success, time, unsupported claims, errors, confidence, whether sources were checked
+  - per method: SUS, UMUX-Lite, trust, usefulness, confidence, source clarity
+  - after all methods: a semistructured interview
+- **Pilot:** no separate pilot was recorded (see `pilot_log.md`).
+- **Analysis:** `analyze_study.py` (descriptive) and `stats_tests.py` (Friedman across methods, pairwise exact Wilcoxon with Holm correction). Results are in `data/stats_results.csv`.
+- **Known limitations from these changes:**
+  - repeating the same tasks makes later methods easier;
+  - the order balancing is only partial;
+  - the planner and career-fit features weren't part of the participant tasks;
+  - with n = 10, the results are exploratory.
+
+## Pilot readiness checklist (as planned)
 - [ ] Instructor agrees to recruitment/consent plan
 - [ ] Source-backed answer key checked for all 12 task variants
 - [ ] InterfaceDNA / ChatGPT / websites reachable and configured
-- [ ] One consenting participant pilot completed (NOT YET DONE)
+- [ ] One consenting participant pilot completed (no separate pilot recorded)
 - [ ] Pilot timing, ambiguities and navigation issues logged
 - [ ] Task wording and study instructions frozen before the full study
-- [ ] Eight to ten consenting participant sessions completed (NOT YET DONE)
+- [x] Eight to ten consenting participant sessions completed (10 sessions, December 2, 2026)
