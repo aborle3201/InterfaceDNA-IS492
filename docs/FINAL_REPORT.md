@@ -16,9 +16,9 @@ academic actions. No real university records are modified.
 
 University academic planning requires students to interpret course catalogs, registration information, degree requirements, and institutional policies across multiple systems. InterfaceDNA is a personalized academic assistance interface that combines natural-language understanding with deterministic rules and source-grounded university information. A large language model identifies the student's request, while rule-based components evaluate synthetic academic records and display task-specific explanations, warnings, and visualizations.
 
-The system supports registration planning, degree contribution checks, registration holds, and course-to-career guidance. Technical validation includes 65 automated tests and 12 scenario-based application dry runs, which identified limitations involving prerequisite verification, planned credits, and degree-rule wording. The project also establishes a comparative evaluation protocol involving InterfaceDNA, ChatGPT, and official university websites.
+The system supports registration planning, degree contribution checks, registration holds, and course-to-career guidance. Technical validation includes 65 automated tests and 12 scenario-based application dry runs, which identified limitations involving prerequisite verification, planned credits, and degree-rule wording. The evaluation also includes semistructured interviews with ten student participants (P01–P10), documenting feedback on InterfaceDNA, ChatGPT, and official university websites.
 
-This report documents the system architecture, evaluation methodology, technical findings, and limitations. Comparative effectiveness remains subject to completed empirical measurements. The project illustrates how language interfaces can be paired with explicit evidence and controlled decision logic in consequential academic workflows.
+This report documents the system architecture, evaluation methodology, technical findings, and limitations. Comparative task performance remains subject to completed quantitative measurements. The project illustrates how language interfaces can be paired with explicit evidence and controlled decision logic in consequential academic workflows.
 
 ## 1. Introduction
 
@@ -151,7 +151,7 @@ The team designed a within-subjects comparative evaluation in which each partici
 
 A within-subjects design allows each participant to experience all three methods and provides paired observations for comparison. To reduce order effects, the protocol specifies six counterbalanced condition sequences: ICW, IWC, CIW, CWI, WIC, and WCI.
 
-The planned study targets approximately eight to ten adult student volunteers recruited voluntarily. Participants receive anonymous identifiers, and the evaluation uses fictional academic records rather than actual student accounts. Because the sample is small and potentially convenience-based, findings will be interpreted as exploratory rather than representative of the broader university population.
+The study protocol targets eight to ten adult student volunteers; the qualitative interview dataset contains responses from ten participants (P01–P10). Participants receive anonymous identifiers, and the evaluation uses fictional academic records rather than actual student accounts. Because the sample is small and potentially convenience-based, findings will be interpreted as exploratory rather than representative of the broader university population.
 
 ### 4.3 Task Battery and Study Procedure
 
@@ -171,7 +171,7 @@ The scenarios are documented in `docs/study_materials/tasks.md`, with provisiona
 
 Under the planned study procedure, each participant completes four tasks per condition, resulting in twelve task attempts. Each task has a maximum duration of five minutes. Participants provide a final answer and confidence rating, then complete usability and trust questionnaires after each condition.
 
-A brief semistructured interview follows the tasks. A preliminary pilot is intended to identify confusing instructions, technical difficulties, and differences in scenario complexity before the main evaluation.
+A semistructured interview component uses eight questions covering preferences, trust, navigation, scheduling, degree information, verification, and suggested changes. Ten participant interview sets are documented. The record does not yet establish completion of the pilot or timed comparative task sessions.
 
 ### 4.4 Quantitative Metrics
 
@@ -201,7 +201,7 @@ Quantitative analysis will summarize success proportions, task completion times,
 
 ### 4.6 Ethics and Validity
 
-The study uses synthetic records, anonymous participant identifiers, and simulated actions; participants are instructed not to enter real credentials or private records. Convenience sampling, interface familiarity, and learning effects threaten validity despite counterbalanced condition order. Scenario difficulty is not fully equivalent: T3-C has one active hold, whereas T3-A and T3-B have two. These factors will be disclosed when interpreting results. Automated tests, structured role-play responses, and actual participant evidence will be reported separately.
+The study uses synthetic records, anonymous participant identifiers, and simulated actions; participants are instructed not to enter real credentials or private records. Convenience sampling, interface familiarity, and learning effects threaten validity despite counterbalanced condition order. Scenario difficulty is not fully equivalent: T3-C has one active hold, whereas T3-A and T3-B have two. These factors will be disclosed when interpreting results. Automated tests, actual participant interview accounts, and any subsequently collected timed task or survey measurements are reported as distinct evidence types.
 
 ## 5. Results and Discussion
 
@@ -219,47 +219,43 @@ These findings demonstrate the value of testing not only whether an application 
 
 However, successful automated tests and scenario dry runs do not establish comparative usability, task efficiency, or effectiveness with actual users.
 
-### 5.2 Exploratory Qualitative Analysis
+### 5.2 Participant Interviews and Qualitative Analysis
 
-To explore potential usability and trust concerns before interpreting participant-study results, the team developed a structured role-play response set comprising ten fictional student profiles (P01–P10). Each profile addressed eight semistructured interview questions related to academic planning and the comparison of InterfaceDNA, ChatGPT, and university websites.
-
-Responses were analyzed through an initial thematic coding pass. The analysis identified recurring issues involving source credibility, scheduling clarity, uncertainty communication, academic progress, and appropriate reliance on official university resources.
-
-Because the responses were constructed through role-play rather than collected from recruited participants, these themes represent **exploratory design hypotheses**, not observed user preferences or independently validated interview findings.
+The team conducted semistructured interviews with ten student participants, identified as P01–P10, using eight common questions on academic-planning tools. The de-identified response records and readable transcripts are preserved in `InterfaceDNA_Interviews/interview_responses.csv` and `InterfaceDNA_Interviews/interview_transcripts.md`. An initial thematic coding pass organized feedback about method preference, source credibility, navigation, timetable clarity, degree interpretation, and high-stakes verification. The responses are self-reported experiences; they are not substitutes for timed task observations or scored accuracy measurements.
 
 ### 5.3 Source Transparency and Trust
 
-The role-play responses suggested that citations could help students evaluate academic claims but may create misplaced confidence if a cited passage does not support the conclusion. University-sourced prerequisites and course descriptions should remain visibly distinct from InterfaceDNA's team-defined career-fit interpretation. These are design hypotheses, not measured participant preferences.
+Interviewees described different sources of trust. Participants valued direct access to official course descriptions and policy wording, while also finding InterfaceDNA's citations useful for locating supporting evidence. P01 cautioned that a citation needs to support the specific claim made. Several responses described uncertainty when positive-looking status labels appeared stronger than the record justified—for example, CS 341 being in progress rather than completed. These accounts support a design recommendation to show evidence scope and conditional prerequisite status explicitly.
 
 ### 5.4 Registration Planning and Uncertainty
 
-The proposed calendar consolidates course meetings but cannot establish linked-section completeness, seat availability, or registration success. This concern aligned with actual dry runs: in-progress prerequisites lacked final grades, so eligibility was conditional rather than proven. Future status labels should separate completed, in-progress, and unverified requirements.
+Participants identified the combined weekly calendar as helpful for understanding course combinations without manually reconciling separate course pages. They also noted limitations: linked lecture and lab components, seat availability, restrictions, and status-label clarity remain unresolved by a visually conflict-free schedule. Those concerns align with the team's independent application dry runs, in which current enrollment sometimes could not prove a completed prerequisite.
 
 ### 5.5 Degree Progress and Career Guidance
 
-The role-play analysis also raised concerns about estimated degree hours and recommendations. Future registrations do not count as earned credits, repeat-credit rules may apply, and the app is not an official degree audit. Career relevance is heuristic guidance, not a verified outcome.
+Interview feedback emphasized the need to distinguish earned, in-progress, and planned credits, and to label degree totals as unofficial estimates. Participants described course-to-career recommendations as potentially useful for exploring options, but the underlying topic matching should remain clearly separated from university-defined degree requirements. These are themes in the interview records, not quantitative measures of effectiveness.
 
 ### 5.6 Design Implications
 
-Priorities are clearer prerequisite states, separate earned/in-progress/planned credit totals, conspicuous seat and section-linkage uncertainty, and direct citations for individual claims. Such changes would improve interpretability without overstating the application's authority.
+The interviews motivate clearer prerequisite labels, explicit seat and section-linkage checks, separate credit-status totals, and source citations attached to individual claims. The analysis is descriptive, based on ten self-reported interview sets and initial coding; it does not establish population-level preferences or causal effects.
 
 ### 5.7 Empirical Comparison Results
 
-**Pending actual participant or benchmark measurements.** The planned comparison will report task success, completion time, unsupported claims, SUS/UMUX-Lite scores, and trust for InterfaceDNA, ChatGPT, and official university websites. Until those observations are collected and verified, no claim of comparative improvement is justified.
+**Participant interviews are documented, but timed task and standardized survey measurements remain pending.** The planned comparison will report task success, completion time, unsupported claims, SUS/UMUX-Lite scores, and trust for InterfaceDNA, ChatGPT, and official university websites. Until those observations are collected and verified, no claim of comparative improvement is justified.
 
 ### 5.8 Discussion
 
-InterfaceDNA's technical checks demonstrate integrated rule evaluation and source-linked explanations, not superiority over ChatGPT or university websites. The dry runs exposed cases where apparently confident answers needed qualification. Real participant observations are required before claiming improvements in accuracy, speed, usability, or trust.
+InterfaceDNA's technical checks demonstrate integrated rule evaluation and source-linked explanations, not superiority over ChatGPT or university websites. The dry runs exposed cases where apparently confident answers needed qualification. The interviews provide real qualitative evidence about perceived usefulness, credibility, and friction. Timed and scored participant observations are still required before claiming improvements in accuracy, speed, or standardized usability.
 
 ## 6. Limitations and Ethics
 
 InterfaceDNA is an academic planning aid, not an official advising, degree-audit, or registration service. Its university-source coverage is incomplete and subject to change. Synthetic records omit substitutions, petitions, and exceptional academic histories. Non-overlapping schedules do not guarantee open seats, eligible linked sections, or successful registration. Rule-based checks reduce unsupported claims, but model intent errors, prerequisite ambiguity, and incomplete source data remain possible. Career-fit matching reflects team-defined keywords rather than professional qualification.
 
-Synthetic records and simulated confirmations avoid processing real student accounts or modifying university systems. A production deployment with real records would require institutional authorization, authentication, access controls, privacy safeguards, and careful review of consequential decisions. The planned small volunteer study limits generalizability; condition familiarity, order effects, and unequal scenario difficulty may influence results. Role-play analysis is exploratory and must never be reported as actual participant testimony.
+Synthetic records and simulated confirmations avoid processing real student accounts or modifying university systems. A production deployment with real records would require institutional authorization, authentication, access controls, privacy safeguards, and careful review of consequential decisions. The ten-participant interview sample limits generalizability, and self-reported feedback can be affected by recall and expectations. The qualitative coding is preliminary. Condition familiarity, order effects, and unequal scenario difficulty could also affect the planned comparative task measurements.
 
 ## 7. Conclusion
 
-InterfaceDNA combines natural-language intent recognition with deterministic academic rules and evidence-linked, task-specific interfaces. Its 65 automated tests and 12 dry runs supported core workflows while revealing risks around conditional prerequisites, planned credits, and misleading degree wording. The central engineering lesson is that useful academic AI must communicate both evidence and uncertainty. Future work includes wider university-source coverage, more reliable degree checks, authorized data integration, and larger real-user evaluations. Comparative effectiveness remains unproven until empirical measurements are available.
+InterfaceDNA combines natural-language intent recognition with deterministic academic rules and evidence-linked, task-specific interfaces. Its 65 automated tests and 12 dry runs supported core workflows while revealing risks around conditional prerequisites, planned credits, and misleading degree wording. The central engineering lesson is that useful academic AI must communicate both evidence and uncertainty. Future work includes wider university-source coverage, more reliable degree checks, authorized data integration, and larger real-user evaluations. Real participant interviews contribute qualitative findings, but comparative task success, completion time, and usability differences remain unmeasured.
 
 ## References
 
@@ -284,5 +280,5 @@ Zhou, S., Xu, F. F., Zhu, H., Zhou, X., Lo, R., Sridhar, A., Cheng, X., Ou, T., 
 - **Appendix A — Model prompt:** [`app/prompts/system.txt`](../app/prompts/system.txt)
 - **Appendix B — Study protocol and consent:** [`study_materials/protocol.md`](study_materials/protocol.md); [`study_materials/consent_form.md`](study_materials/consent_form.md)
 - **Appendix C — Tasks and provisional answer key:** [`study_materials/tasks.md`](study_materials/tasks.md); [`study_materials/data/variant_answer_key.csv`](study_materials/data/variant_answer_key.csv)
-- **Appendix D — Questionnaires and interviews:** [`study_materials/questionnaires.md`](study_materials/questionnaires.md); [`study_materials/interview_questions.md`](study_materials/interview_questions.md)
+- **Appendix D — Questionnaires and interviews:** [`study_materials/questionnaires.md`](study_materials/questionnaires.md); [`study_materials/interview_questions.md`](study_materials/interview_questions.md); [`Interview data`](../InterfaceDNA_Interviews/README.md)
 
