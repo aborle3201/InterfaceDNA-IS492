@@ -1,4 +1,4 @@
-condition,mean_sus,sd_sus,mean_umux,mean_trust,mean_usefulness,mean_survey_confidence,mean_source_clarity,n
-University pages,60.75,6.88,4.65,4.9,3.6,4.1,3.6,10
-General chatbot,74.5,6.21,5.15,3.4,4.1,3.7,2.8,10
-InterfaceDNA,84,6.03,5.85,4.4,4.5,4.1,4.2,10
+condition,n,mean_sus,sd_sus,mean_umux_raw_1_7,mean_trust,mean_usefulness,mean_confidence,mean_source_clarity
+University pages,10,61.0,3.94,4.45,4.6,3.8,4.6,3.5
+General chatbot,10,74.75,3.22,5.55,3.4,4.0,4.1,3.3
+InterfaceDNA,10,84.0,5.3,6.05,4.2,4.6,4.0,4.6

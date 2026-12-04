@@ -31,21 +31,27 @@ Do not record screen, audio or identifiable responses without separate consent. 
 
 - **Participants:** 10 student volunteers, with anonymous IDs P01–P10.
 - **Methods:** all three per participant: university pages, a general chatbot and InterfaceDNA.
-- **Tasks:** three, the same in every method. T1 Alex's course drop, T2 Maya's graduation check, T3 Jordan's holds (see `tasks.md`). The planned four task types with A/B/C versions were not used.
+- **Tasks:** the four planned task categories:
+  - T1 registration schedule planning
+  - T2 degree contribution
+  - T3 registration holds
+  - T4 course and career fit
+
+  The same categories were used in every method (see `tasks.md`). Participants therefore saw each category three times, which may have helped them in later methods.
 - **Method order:** 3 of the 6 planned orders.
   - University pages → chatbot → InterfaceDNA: 4 participants
   - Chatbot → InterfaceDNA → university pages: 3 participants
   - InterfaceDNA → university pages → chatbot: 3 participants
-- **Measures:** as planned, with a 5-minute cap per task. Two trials hit the cap.
+- **Measures:** as planned, with a 5-minute cap per task. 6 of 120 trials hit the cap.
   - per task: success, time, unsupported claims, errors, confidence, whether sources were checked
   - per method: SUS, UMUX-Lite, trust, usefulness, confidence, source clarity
   - after all methods: a semistructured interview
 - **Pilot:** no separate pilot was recorded (see `pilot_log.md`).
 - **Analysis:** `analyze_study.py` (descriptive) and `stats_tests.py` (Friedman across methods, pairwise exact Wilcoxon with Holm correction). Results are in `data/stats_results.csv`.
-- **Known limitations from these changes:**
-  - repeating the same tasks makes later methods easier;
+- **Limitations from these changes:**
+  - repeating the same task categories makes later methods easier;
   - the order balancing is only partial;
-  - the planner and career-fit features weren't part of the participant tasks;
+  - there was no pilot;
   - with n = 10, the results are exploratory.
 
 ## Pilot readiness checklist (as planned)

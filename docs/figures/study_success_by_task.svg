@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="370" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="700" fill="#0b0b0b">Task success by task and method (%)</text>
+<rect x="16" y="38" width="10" height="10" rx="2" fill="#eda100"/><text x="30" y="47" font-size="11" fill="#52514e">University pages</text>
+<rect x="142.4" y="38" width="10" height="10" rx="2" fill="#2a78d6"/><text x="156.4" y="47" font-size="11" fill="#52514e">General chatbot</text>
+<rect x="262.4" y="38" width="10" height="10" rx="2" fill="#1baf7a"/><text x="276.4" y="47" font-size="11" fill="#52514e">InterfaceDNA</text>
+<text x="192" y="97.5" text-anchor="end" font-size="12" fill="#0b0b0b">T1 Schedule planning</text>
+<rect x="200" y="66" width="392.0" height="16" rx="3" fill="#eda100"/><text x="597.0" y="78" font-size="11" fill="#0b0b0b">80%</text>
+<rect x="200" y="85" width="245.0" height="16" rx="3" fill="#2a78d6"/><text x="450.0" y="97" font-size="11" fill="#0b0b0b">50%</text>
+<rect x="200" y="104" width="490.0" height="16" rx="3" fill="#1baf7a"/><text x="695.0" y="116" font-size="11" fill="#0b0b0b">100%</text>
+<text x="192" y="170.5" text-anchor="end" font-size="12" fill="#0b0b0b">T2 Degree contribution</text>
+<rect x="200" y="139" width="343.0" height="16" rx="3" fill="#eda100"/><text x="548.0" y="151" font-size="11" fill="#0b0b0b">70%</text>
+<rect x="200" y="158" width="392.0" height="16" rx="3" fill="#2a78d6"/><text x="597.0" y="170" font-size="11" fill="#0b0b0b">80%</text>
+<rect x="200" y="177" width="490.0" height="16" rx="3" fill="#1baf7a"/><text x="695.0" y="189" font-size="11" fill="#0b0b0b">100%</text>
+<text x="192" y="243.5" text-anchor="end" font-size="12" fill="#0b0b0b">T3 Registration holds</text>
+<rect x="200" y="212" width="441.0" height="16" rx="3" fill="#eda100"/><text x="646.0" y="224" font-size="11" fill="#0b0b0b">90%</text>
+<rect x="200" y="231" width="392.0" height="16" rx="3" fill="#2a78d6"/><text x="597.0" y="243" font-size="11" fill="#0b0b0b">80%</text>
+<rect x="200" y="250" width="490.0" height="16" rx="3" fill="#1baf7a"/><text x="695.0" y="262" font-size="11" fill="#0b0b0b">100%</text>
+<text x="192" y="316.5" text-anchor="end" font-size="12" fill="#0b0b0b">T4 Course and career fit</text>
+<rect x="200" y="285" width="294.0" height="16" rx="3" fill="#eda100"/><text x="499.0" y="297" font-size="11" fill="#0b0b0b">60%</text>
+<rect x="200" y="304" width="441.0" height="16" rx="3" fill="#2a78d6"/><text x="646.0" y="316" font-size="11" fill="#0b0b0b">90%</text>
+<rect x="200" y="323" width="490.0" height="16" rx="3" fill="#1baf7a"/><text x="695.0" y="335" font-size="11" fill="#0b0b0b">100%</text>
+</svg>

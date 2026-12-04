@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="260" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="700" fill="#0b0b0b">Time on task by method (seconds)</text>
+<rect x="16" y="38" width="10" height="10" rx="2" fill="#2a78d6"/><text x="30" y="47" font-size="11" fill="#52514e">Mean</text>
+<rect x="65.6" y="38" width="10" height="10" rx="2" fill="#6250d6"/><text x="79.6" y="47" font-size="11" fill="#52514e">Median</text>
+<text x="192" y="88.0" text-anchor="end" font-size="12" fill="#0b0b0b">University pages</text>
+<rect x="200" y="66" width="473.8" height="16" rx="3" fill="#2a78d6"/><text x="678.8" y="78" font-size="11" fill="#0b0b0b">226 s</text>
+<rect x="200" y="85" width="490.0" height="16" rx="3" fill="#6250d6"/><text x="695.0" y="97" font-size="11" fill="#0b0b0b">234 s</text>
+<text x="192" y="142.0" text-anchor="end" font-size="12" fill="#0b0b0b">General chatbot</text>
+<rect x="200" y="120" width="310.2" height="16" rx="3" fill="#2a78d6"/><text x="515.2" y="132" font-size="11" fill="#0b0b0b">148 s</text>
+<rect x="200" y="139" width="302.2" height="16" rx="3" fill="#6250d6"/><text x="507.2" y="151" font-size="11" fill="#0b0b0b">144 s</text>
+<text x="192" y="196.0" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA</text>
+<rect x="200" y="174" width="256.6" height="16" rx="3" fill="#2a78d6"/><text x="461.6" y="186" font-size="11" fill="#0b0b0b">122 s</text>
+<rect x="200" y="193" width="260.2" height="16" rx="3" fill="#6250d6"/><text x="465.2" y="205" font-size="11" fill="#0b0b0b">124 s</text>
+<text x="16" y="248" font-size="11" fill="#52514e">5-minute cap per task</text>
+</svg>

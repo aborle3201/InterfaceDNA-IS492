@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="240" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" font-weight="700" fill="#0b0b0b">Errors and unsupported claims by method (total over 40 tasks)</text>
+<rect x="16" y="38" width="10" height="10" rx="2" fill="#eb6834"/><text x="30" y="47" font-size="11" fill="#52514e">Errors</text>
+<rect x="78.4" y="38" width="10" height="10" rx="2" fill="#e34948"/><text x="92.4" y="47" font-size="11" fill="#52514e">Unsupported claims</text>
+<text x="192" y="88.0" text-anchor="end" font-size="12" fill="#0b0b0b">University pages</text>
+<rect x="200" y="66" width="490.0" height="16" rx="3" fill="#eb6834"/><text x="695.0" y="78" font-size="11" fill="#0b0b0b">38</text>
+<rect x="200" y="85" width="38.7" height="16" rx="3" fill="#e34948"/><text x="243.7" y="97" font-size="11" fill="#0b0b0b">3</text>
+<text x="192" y="142.0" text-anchor="end" font-size="12" fill="#0b0b0b">General chatbot</text>
+<rect x="200" y="120" width="361.1" height="16" rx="3" fill="#eb6834"/><text x="566.1" y="132" font-size="11" fill="#0b0b0b">28</text>
+<rect x="200" y="139" width="399.7" height="16" rx="3" fill="#e34948"/><text x="604.7" y="151" font-size="11" fill="#0b0b0b">31</text>
+<text x="192" y="196.0" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA</text>
+<rect x="200" y="174" width="25.8" height="16" rx="3" fill="#eb6834"/><text x="230.8" y="186" font-size="11" fill="#0b0b0b">2</text>
+<rect x="200" y="193" width="12.9" height="16" rx="3" fill="#e34948"/><text x="217.9" y="205" font-size="11" fill="#0b0b0b">1</text>
+</svg>

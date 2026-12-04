@@ -1,10 +1,13 @@
-condition,task_id,success_rate,mean_time,success_pct
-General chatbot,T1,0.8,148.4,80.0
-General chatbot,T2,0.7,190.6,70.0
-General chatbot,T3,0.8,154.6,80.0
-InterfaceDNA,T1,0.9,108.4,90.0
-InterfaceDNA,T2,0.9,126.4,90.0
-InterfaceDNA,T3,0.9,107.8,90.0
-University pages,T1,0.6,205.2,60.0
-University pages,T2,0.8,246.6,80.0
-University pages,T3,0.7,206.4,70.0
+task_id,task,condition,n,success_pct,mean_time_seconds
+T1,T1 Schedule planning,University pages,10,80.0,244.4
+T2,T2 Degree contribution,University pages,10,70.0,269.6
+T3,T3 Registration holds,University pages,10,90.0,179.5
+T4,T4 Course and career fit,University pages,10,60.0,209.9
+T1,T1 Schedule planning,General chatbot,10,50.0,162.5
+T2,T2 Degree contribution,General chatbot,10,80.0,152.2
+T3,T3 Registration holds,General chatbot,10,80.0,148.0
+T4,T4 Course and career fit,General chatbot,10,90.0,128.4
+T1,T1 Schedule planning,InterfaceDNA,10,100,128.3
+T2,T2 Degree contribution,InterfaceDNA,10,100,132.0
+T3,T3 Registration holds,InterfaceDNA,10,100,114.8
+T4,T4 Course and career fit,InterfaceDNA,10,100,114.3

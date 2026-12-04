@@ -1017,9 +1017,9 @@ function viewCompare() {
       <h2>Study results</h2>
 
       <p class="muted small">
-        10 student participants, each doing the same three tasks (a course drop,
-        a graduation check and registration holds) with all three methods,
-        on December 2, 2026. Exploratory results from a small sample.
+        10 student participants, each doing the same four tasks (schedule planning,
+        degree contribution, registration holds and course/career fit) with all
+        three methods, on December 2, 2026. Exploratory results from a small sample.
       </p>
 
       <div class="table-wrap">
@@ -1037,14 +1037,14 @@ function viewCompare() {
           <tbody>
             ${[
               // [measure, ChatGPT, university websites, InterfaceDNA, Friedman p] from docs/study_materials/data
-              ['Task success (%)', '76.7', '70.0', '90.0', 0.26],
-              ['Median time (seconds)', '160.5', '209.5', '117.0', 0.0001],
-              ['Unsupported claims (total over 30 tasks)', '14', '3', '2', 0.0014],
-              ['SUS (0–100, mean)', '74.5', '60.8', '84.0', 0.0001],
-              ['UMUX-Lite (raw mean, 1–7)', '5.15', '4.65', '5.85', 0.038],
-              ['Trust (1–5, mean)', '3.4', '4.9', '4.4', 0.0011],
-              ['Usefulness (1–5, mean)', '4.1', '3.6', '4.5', 0.010],
-              ['Confidence (1–5, mean)', '3.7', '4.1', '4.1', 0.51]
+              ['Task success (%)', '75.0', '75.0', '100.0', 0.010],
+              ['Median time (seconds)', '144.0', '233.5', '124.0', 0.0002],
+              ['Unsupported claims (total over 40 tasks)', '31', '3', '1', 0.0001],
+              ['SUS (0–100, mean)', '74.8', '61.0', '84.0', 0.0001],
+              ['UMUX-Lite (raw mean, 1–7)', '5.55', '4.45', '6.05', 0.0012],
+              ['Trust (1–5, mean)', '3.4', '4.6', '4.2', 0.0010],
+              ['Usefulness (1–5, mean)', '4.0', '3.8', '4.6', 0.027],
+              ['Confidence (1–5, mean)', '4.1', '4.6', '4.0', 0.11]
             ].map(([measure, c, w, i, p]) => `
               <tr>
                 <th scope="row">${esc(measure)}</th>

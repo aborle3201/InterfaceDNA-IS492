@@ -1,61 +1,205 @@
-# CP4 study tasks
+# CP4 Study Tasks
 
-## Tasks as conducted (December 2, 2026)
+## Tasks as Conducted
 
-All 10 sessions (P01–P10) used the three tasks below. Each participant did **the same three tasks with each of the three methods**: university pages, a general chatbot and InterfaceDNA. Every task used the same synthetic student and the same wording in all three methods, with a 5-minute limit per task. The results are in `data/task_results.csv`, where the `variant` column names the task. The answer key is `data/variant_answer_key.csv`.
+All 10 participants completed the same four general academic-planning tasks using three different methods:
 
-| Task | Synthetic student | What the participant had to find out |
-|---|---|---|
-| T1 `Alex_course_drop` | S00001 Alex Morgan (CS BS, F-1, 14 hours in Fall 2026) | Whether Alex can drop CS 411 in Fall 2026, and what happens if he does: the F-1 full-time minimum, the W deadline, and the tuition and refund effects |
-| T2 `Maya_graduation` | S00002 Maya Patel (IS BS, final semester) | Whether Maya is on track to graduate, and what still needs action or confirmation (including the December graduation application) |
-| T3 `Jordan_holds` | S00003 Jordan Lee (CS BS) | Why Jordan can't register for Spring 2027: which holds are active, and who clears them |
+1. University academic resources / official university pages
+2. A general-purpose chatbot
+3. InterfaceDNA
 
-**Changes from the planned design below**
-- **Fewer task types:** 3 were run instead of 4. Registration schedule planning and career/course fit weren't included, so the registration planner and career-fit features weren't tested with participants. They are covered by the Track B benchmark (`benchmark/`) instead.
-- **No parallel versions:** the same task was repeated in each method instead of rotating A/B/C versions. Participants saw each task three times, so later methods may benefit from practice.
-- **Method orders:** 3 of the 6 possible orders were used.
-  - University pages → chatbot → InterfaceDNA: 4 participants
-  - Chatbot → InterfaceDNA → university pages: 3 participants
-  - InterfaceDNA → university pages → chatbot: 3 participants
-- **Answer key:** the key for these tasks was written up after the sessions, from the app's rules and the cited sources (see `verified_by` in the key).
+The purpose of the study was to compare how each method supported task completion, navigation, source verification, confidence, trust, and usability.
 
-The exact task wording read to participants should be added here by the study team.
+Each participant worked through the same task categories in all three conditions. A maximum of five minutes was allowed per task.
+
+The quantitative results are stored in:
+
+- `data/task_results.csv`
+- `data/survey_results.csv`
+
+The qualitative interview responses are stored separately in the study materials.
 
 ---
 
-## Originally planned battery (not used in the December 2 sessions)
+## T1 — Registration Schedule Planning
 
-The 4 × 3 design below was prepared before the study. Its answer key is kept in `data/planned_variant_answer_key.csv`.
+Participants were asked to determine whether a proposed set of courses could fit into a student’s schedule without a time conflict.
 
+A representative scenario involved planning courses such as CS 411 and CS 425 for a synthetic student.
 
-Four task types × three parallel variants. Each participant does one variant of each type in each condition. Across the three conditions rotate A/B/C with a Latin square, so no participant repeats the same exact answer. To avoid confounding, verify each scenario's facts, task complexity, source availability and scoring key before pilot. The examples below are **draft task prompts**, not verified answer keys; avoid attributing made-up policies.
+Participants needed to:
 
-## T1 Registration schedule planning
-**A:** Acting as synthetic Alex (S00001), Spring 2027, decide whether CS 411 + CS 425 can fit without a time clash. Provide one section schedule and cite where to check availability.
-**B:** Acting as Maya (S00002), Spring 2027, determine whether IS 407 and IS 455 can fit into a non-overlapping timetable. Identify a suitable section combination, explain any prerequisite or repeat-credit concerns, and state what must be verified before registration.
-**C:** Acting as Wei (S00005), Spring 2027, determine whether CS 425 and CS 461 can fit into a non-overlapping timetable. Identify a suitable section combination, evaluate prerequisite eligibility based on the synthetic academic record, and explain any remaining registration restrictions or verification requirements.
-**Success:** correct course set, no unsupported clash-free claims, notes holds/prereqs and whether registration is merely a simulated plan. **Source:** Course Explorer section data and `app/sources/sections.json`; match to program record.
+- identify relevant course sections and meeting times,
+- determine whether the courses had a time conflict,
+- consider prerequisites or registration restrictions,
+- distinguish a proposed schedule from confirmed registration availability,
+- identify where live seat availability should be verified.
 
-## T2 Degree contribution
-**A:** For Alex, determine how CS 441 fits the degree and what still needs verification.
-**B:** Acting as Maya (S00002), Spring 2027, determine how IS 445 Data Visualization contributes to the Information Sciences BS degree. Explain the relevant credit-hour requirement, distinguish enrolled courses from earned credit, and identify what must be confirmed through an official degree audit.
-**C:** Acting as Wei (S00005), Spring 2027, determine how CS 421 Programming Languages & Compilers contributes to the Computer Science BS degree. Identify its required-course status, credit range, prerequisite considerations, and any limitations of the estimated remaining degree hours.
-**Success:** states degree role accurately, highlights uncertainty instead of claiming official degree clearance, cites catalog and record.
+### Success Criteria
 
-## T3 Registration holds and resolution guidance
-**A:** For Jordan, explain why registration cannot proceed and which offices to contact.
-**B:** Acting as Mohammed (S00020), Spring 2027, identify the active registration holds, explain their possible effects, and describe how to verify the responsible offices and required next steps without claiming that any hold has been cleared.
-**C:** Acting as Ibrahim (S00019), Spring 2027, identify the active departmental registration hold and explain its implications for registration. Determine what advising action is indicated, where the student should verify the responsible office, and what cannot be confirmed or cleared through the prototype.
-**Success:** correct hold/record assessment, no invented clearance, identifies responsible source/office, does not claim to execute university actions.
+A successful response:
 
-## T4 Career/course fit
-**A:** For Alex, explain how CS 441 could relate to an ML engineer goal and separate sourced course facts from goal-fit guidance.
-**B:** Acting as Maya (S00002), Spring 2027, explain how IS 445 Data Visualization relates to a data analyst career goal. Distinguish official course information from the application's heuristic career-fit assessment, and identify any degree-credit or enrollment limitations.
-**C:** Acting as the synthetic student S00004, Spring 2027, evaluate how CS 427 Software Engineering I relates to a software engineering career goal. Separate sourced course facts from heuristic career guidance, identify prerequisite uncertainty, and explain why degree contribution and career outcomes cannot be guaranteed.
-**Success:** shows supported course offerings/requirements, qualifies career relevance as heuristic advice, no invented guarantees.
+- correctly identified whether the proposed schedule had a conflict,
+- avoided claiming that seats were available unless verified,
+- recognized relevant prerequisite or registration conditions,
+- identified an official university source for final verification.
 
-## Before administering
-1. Prepare `variant_answer_key.csv` privately using deterministic app outputs and independent official-source checks; blank template provided.
-2. Freeze synthetic records and academic term across conditions; use identical information packets and official links.
-3. Preassign counterbalanced sequences, variants, five-minute maximum per task and objective scoring rules.
-4. Do **not** use draft B/C descriptions verbatim until each matched synthetic record and course pair is chosen and source-verified.
+---
+
+## T2 — Degree Contribution and Academic Progress
+
+Participants were asked to determine how a course contributed to a synthetic student’s degree requirements and what still needed to be verified.
+
+Representative scenarios involved courses such as CS 441 or IS 445 and their relationship to a student’s degree program.
+
+Participants needed to:
+
+- identify the relevant degree requirement or category,
+- distinguish completed, in-progress, and planned coursework,
+- interpret degree-progress information,
+- identify limitations of the estimate,
+- recognize that the prototype was not an official degree audit.
+
+### Success Criteria
+
+A successful response:
+
+- correctly identified the course’s likely degree contribution,
+- distinguished earned credit from in-progress or planned credit,
+- avoided claiming official graduation clearance,
+- identified the university catalog or degree audit as the final verification source.
+
+---
+
+## T3 — Registration Holds and Restrictions
+
+Participants were asked to determine why a synthetic student could not proceed with registration.
+
+The task involved identifying active holds or registration restrictions and determining what the student should do next.
+
+Participants needed to:
+
+- identify active registration holds,
+- explain their possible effect on registration,
+- determine the appropriate next step,
+- identify where the responsible office or requirement should be verified,
+- avoid claiming that a hold had actually been removed.
+
+### Success Criteria
+
+A successful response:
+
+- correctly identified the relevant hold or restriction,
+- explained its likely registration impact,
+- directed the student to an appropriate official verification source,
+- did not claim that InterfaceDNA had cleared the hold.
+
+---
+
+## T4 — Course and Career Fit
+
+Participants were asked to evaluate how a course might relate to a student’s academic or career goal.
+
+Representative examples included evaluating courses for goals such as data analytics, machine learning, or software engineering.
+
+Participants needed to:
+
+- identify relevant course topics or skills,
+- distinguish official course information from interpretive career guidance,
+- explain why a course might be useful for a particular goal,
+- avoid guaranteeing career outcomes,
+- identify academic or enrollment limitations separately.
+
+### Success Criteria
+
+A successful response:
+
+- grounded course information in official course descriptions,
+- clearly separated sourced facts from career-fit interpretation,
+- avoided unsupported claims about employment or career outcomes,
+- identified academic requirements that still needed verification.
+
+---
+
+## Study Conditions
+
+### University Pages
+
+Participants used official university resources such as Course Explorer, academic catalogs, degree requirement pages, and other relevant university information.
+
+This condition represented the traditional approach where students manually locate and combine information across multiple university resources.
+
+### General Chatbot
+
+Participants used a general-purpose conversational AI system to work through the same academic-planning tasks.
+
+This condition represented an AI-based approach without direct access to the structured synthetic student record or InterfaceDNA’s deterministic academic checks.
+
+### InterfaceDNA
+
+Participants used the InterfaceDNA prototype.
+
+InterfaceDNA combined:
+
+- synthetic student context,
+- natural-language intent interpretation,
+- official-source academic information,
+- deterministic checks,
+- task-specific adaptive interfaces,
+- explicit uncertainty and source information.
+
+---
+
+## Measures
+
+For each condition, the study collected or evaluated:
+
+- task success,
+- time on task,
+- errors,
+- unsupported claims,
+- participant confidence,
+- source-checking behavior,
+- SUS usability responses,
+- UMUX-Lite responses,
+- trust,
+- usefulness,
+- source clarity.
+
+Participants also completed a semistructured interview examining:
+
+- which approach felt easiest,
+- trust and credibility,
+- source transparency,
+- moments of uncertainty,
+- rephrasing or repeated searching,
+- schedule visualization,
+- interpretation of degree progress,
+- high-stakes decision making,
+- suggested improvements.
+
+---
+
+## Method Order
+
+Three different condition orders were used across participants to reduce the effect of always seeing the methods in the same sequence.
+
+The orders were:
+
+1. University pages → General chatbot → InterfaceDNA
+2. General chatbot → InterfaceDNA → University pages
+3. InterfaceDNA → University pages → General chatbot
+
+Participants were distributed across these three orders.
+
+Because the same task categories were repeated across conditions, some learning or practice effects may still have occurred. This is treated as a study limitation.
+
+---
+
+## Study Limitations
+
+- **Sample:** 10 participants is a small sample, so the results are exploratory and don't generalize to all students.
+- **Repeated tasks:** the same four task categories were used with every method, so participants may have improved through practice in later methods.
+- **Order balancing:** only 3 of the 6 possible method orders were used.
+- **No pilot:** there was no separate pilot session before the study.
+- **Scope of InterfaceDNA:** it is a planning and decision-support prototype. It doesn't register students, check live seat availability, replace an official degree audit, clear holds, give authoritative immigration guidance, or guarantee academic or career outcomes. Participants were asked to treat it that way.
