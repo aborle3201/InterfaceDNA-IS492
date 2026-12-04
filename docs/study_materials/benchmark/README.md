@@ -13,6 +13,7 @@ It also includes an ablation. One condition gives the LLM the exact source text 
 | `results/<condition>.jsonl` | Every answer, with latency and token counts. One line per question. |
 | `results/summary.json` | Accuracy, wrong-answer rate, no-answer rate, latency, tokens and cost for each condition, plus accuracy by question type. |
 | `results/errors.csv` | Every answer that wasn't correct, used for the error analysis. |
+| `RESULTS.md` | The results and what they show. |
 | `../../figures/benchmark_*.svg` | Charts: outcome by condition, accuracy by question type, latency and cost. |
 
 ## Questions (36)
@@ -39,7 +40,8 @@ All conditions use the same questions, the same synthetic student and the same m
 |---|---|
 | **LLM only** | The question and the student's full record (program, visa, holds, every course with term, status, grade and credits). This is the same situation as a student pasting their record into a chatbot such as ChatGPT. |
 | **LLM + source text** | The same, plus the exact source text needed (section times, the catalog sentence, the calendar quote). This is an upper bound for retrieval-augmented generation, because retrieval here is perfect. |
-| **InterfaceDNA** | The full app pipeline: the LLM extracts the intent and details, the server validates them, and the rules answer. |
+| **InterfaceDNA, prompt v1** | The full app pipeline with the prompt as it was before this benchmark (`prompts/system_v1.txt`): the LLM extracts the intent and details, the server validates them, and the rules answer. |
+| **InterfaceDNA, prompt v2** | The same pipeline with the current app prompt (`app/prompts/system.txt`). It adds two few-shot examples, for credit overlap and prerequisites, using courses that aren't in the benchmark. This is the prompt-variant ablation. |
 | **Rules, gold intent** | The rules with the correct intent and details supplied, and no LLM. It shows how much of the pipeline's error comes from the understanding step. |
 
 ## Scoring

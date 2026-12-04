@@ -30,3 +30,7 @@
 {"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 12, "status": "info", "ms": 649.5800419943407, "in": 2066, "out": 139, "id": "hours02"}
 {"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 15, "status": "info", "ms": 682.9329989850521, "in": 2066, "out": 139, "id": "hours03"}
 {"intent": "record", "entities": {"term": "Spring 2027"}, "answer": 0, "status": "info", "ms": 681.2994169304147, "in": 4114, "out": 146, "id": "hours04"}
+{"intent": "course_fit", "entities": {"course_code": "CS 425"}, "answer": true, "status": "info", "ms": 1104.6035418985412, "in": 2062, "out": 139, "id": "degree01"}
+{"intent": "course_fit", "entities": {"course_code": "IS 457"}, "answer": false, "status": "info", "ms": 585.0128749152645, "in": 4110, "out": 127, "id": "degree02"}
+{"intent": "course_fit", "entities": {"course_code": "IS 457"}, "answer": true, "status": "info", "ms": 768.2491670129821, "in": 2062, "out": 127, "id": "degree03"}
+{"intent": "course_fit", "entities": {"course_code": "CS 412"}, "answer": true, "status": "info", "ms": 612.6732910051942, "in": 2062, "out": 130, "id": "degree04"}

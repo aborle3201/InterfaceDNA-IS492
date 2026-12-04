@@ -257,9 +257,18 @@ def run_llm(client, q, packet, with_context):
     user = (f'Student record: {packet}\n'
             + (f'Relevant official source text:\n{q["context"]}\n' if with_context else '')
             + f'Question: {q["question"]}\nAnswer format: {q["format"]}.')
-    resp, ms = call(lambda: client.chat.completions.create(
-        model=MODEL, temperature=0, response_format={'type': 'json_object'}, max_tokens=2000,
-        messages=[{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': user}]))
+    for attempt in range(3):  # the model occasionally emits invalid JSON (Groq returns 400)
+        try:
+            resp, ms = call(lambda: client.chat.completions.create(
+                model=MODEL, temperature=0, response_format={'type': 'json_object'}, max_tokens=2000,
+                messages=[{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': user}]))
+            break
+        except Exception as e:  # noqa: BLE001
+            if 'json_validate_failed' not in str(e):
+                raise
+    else:
+        return {'raw': {'answer': None, 'unsure': True, 'reason': 'invalid JSON from the model (3 attempts)'},
+                'answer': None, 'unsure': True, 'ms': 0, 'in': 0, 'out': 0, 'invalid_json': True}
     try:
         out = json.loads(resp.choices[0].message.content or '{}')
     except json.JSONDecodeError:
@@ -330,6 +339,19 @@ def run_pipeline(q, prompt):
     import rules
     import server
     server.SYSTEM = prompt.read_text()
+    # The app's OpenAI client retries rate limits internally (max_retries=1), which would add the
+    # wait to the measured latency; force no internal retries so call() handles them untimed.
+    import openai
+    if not getattr(openai.OpenAI, '_benchmark_patched', False):
+        base = openai.OpenAI
+
+        class NoRetry(base):
+            _benchmark_patched = True
+
+            def __init__(self, *a, **k):
+                k['max_retries'] = 0
+                super().__init__(*a, **k)
+        openai.OpenAI = NoRetry
     (intent, entities, _, usage), model_ms = call(lambda: server.classify_live(q['question']))
     t = time.perf_counter()
     stop = server.precheck(intent, q['question'])

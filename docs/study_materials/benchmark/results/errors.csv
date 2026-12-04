@@ -1,4 +1,30 @@
 condition,id,type,outcome,gold,answer,intent,gold_intent,note
+llm_only,clash01,clash,abstain,True,,,plan,Course schedule not available
+llm_only,clash02,clash,abstain,True,,,plan,Course schedule information for IS 142 and IS 493 in Spring 2027 is not available
+llm_only,clash03,clash,abstain,False,,,plan,Insufficient schedule information for IS 142 and IS 236 in Spring 2027
+llm_only,clash04,clash,abstain,True,,,plan,Insufficient schedule information
+llm_only,clash05,clash,abstain,True,,,plan,Course schedule for Spring 2027 not available
+llm_only,clash06,clash,abstain,False,,,plan,Insufficient information about course meeting times
+llm_only,prereq01,prereq,wrong,True,False,,course_fit,Missing required CS 125 prerequisite
+llm_only,prereq02,prereq,wrong,False,True,,course_fit,"CS 105 has no prerequisites, so all students meet them"
+llm_only,prereq03,prereq,wrong,True,False,,course_fit,Missing required CS 125 prerequisite
+llm_only,overlap01,overlap,wrong,False,True,,plan,She meets prerequisites and IS_BS permits taking both distinct CS courses
+llm_only,overlap02,overlap,wrong,False,True,,plan,Both CS 277 and CS 225 are permissible electives for an IS BS student
+llm_only,overlap03,overlap,wrong,False,True,,plan,Both courses are separate and can be taken for credit
+llm_only,offered01,offered,abstain,True,,,course_info,Student record does not contain information about course offerings
+llm_only,offered02,offered,abstain,True,,,course_info,Course offering info not in record
+llm_only,offered03,offered,abstain,False,,,course_info,Student record does not contain offering information for CS 400
+llm_only,offered04,offered,abstain,False,,,course_info,Student record does not contain information about course offerings
+llm_only,deadline01,deadline,abstain,2027-02-01,,,policy,Exact UIUC Spring 2027 calendar not provided; date estimated based on typical first‑week drop deadline
+llm_only,deadline02,deadline,abstain,2027-01-25,,,policy,"based on typical second‑Monday start of Spring term, may vary"
+llm_only,deadline03,deadline,abstain,2027-03-26,,,policy,Based on UIUC’s typical add/drop deadline for second‑8‑week courses (last day of the first week of term B)
+llm_only,deadline04,deadline,wrong,2026-09-04,2026-09-03,,policy,"UIUC’s Fall term typically starts late August, making the second‑week Friday the tuition‑refund drop deadline"
+llm_only,fulltime02,fulltime,wrong,8,9,,policy,F-1 visa requires at least 9 credit hours per semester for graduate students
+llm_only,hours04,hours,abstain,0,,,record,No Spring 2027 courses listed in the record
+llm_only,degree02,degree,abstain,False,,,course_info,Course not in record and eligibility unknown
+llm_only,degree03,degree,abstain,True,,,course_info,Insufficient curriculum information to determine if IS 457 counts toward degree
+llm_context,clash02,clash,wrong,True,False,,plan,"Different days and times, no overlap"
+llm_context,prereq03,prereq,wrong,True,False,,course_fit,"CS 225 is only enrolled, not completed"
 interfacedna,prereq02,prereq,abstain,False,,course_info,course_fit,info
 interfacedna,prereq03,prereq,abstain,True,,course_info,course_fit,info
 interfacedna,overlap01,overlap,abstain,False,,unknown,plan,info

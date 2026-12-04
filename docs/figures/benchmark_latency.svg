@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" width="760" height="252" font-family="Helvetica, Arial, sans-serif">
-<rect width="760" height="252" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="360" fill="#ffffff"/>
 <text x="16" y="26" font-size="16" font-weight="700" fill="#0b0b0b">Latency per question (ms)</text>
 <rect x="16" y="38" width="10" height="10" rx="2" fill="#2a78d6"/><text x="30" y="47" font-size="11" fill="#52514e">Median</text>
 <rect x="77.6" y="38" width="10" height="10" rx="2" fill="#eb6834"/><text x="91.6" y="47" font-size="11" fill="#52514e">90th percentile</text>
-<text x="182" y="86.0" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v1</text>
-<rect x="190" y="64" width="79.5" height="16" rx="3" fill="#2a78d6"/><text x="274.5" y="76" font-size="11" fill="#0b0b0b">2682</text>
-<rect x="190" y="83" width="500.0" height="16" rx="3" fill="#eb6834"/><text x="695.0" y="95" font-size="11" fill="#0b0b0b">16862</text>
-<text x="182" y="140.0" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v2</text>
-<rect x="190" y="118" width="180.2" height="16" rx="3" fill="#2a78d6"/><text x="375.2" y="130" font-size="11" fill="#0b0b0b">6078</text>
-<rect x="190" y="137" width="470.3" height="16" rx="3" fill="#eb6834"/><text x="665.3" y="149" font-size="11" fill="#0b0b0b">15861</text>
-<text x="182" y="194.0" text-anchor="end" font-size="12" fill="#0b0b0b">Rules, gold intent</text>
-<rect x="190" y="172" width="1.0" height="16" rx="3" fill="#2a78d6"/><text x="196.0" y="184" font-size="11" fill="#0b0b0b">1</text>
-<rect x="190" y="191" width="1.0" height="16" rx="3" fill="#eb6834"/><text x="196.0" y="203" font-size="11" fill="#0b0b0b">5</text>
+<text x="182" y="86.0" text-anchor="end" font-size="12" fill="#0b0b0b">LLM only</text>
+<rect x="190" y="64" width="22.2" height="16" rx="3" fill="#2a78d6"/><text x="217.2" y="76" font-size="11" fill="#0b0b0b">748</text>
+<rect x="190" y="83" width="40.1" height="16" rx="3" fill="#eb6834"/><text x="235.1" y="95" font-size="11" fill="#0b0b0b">1353</text>
+<text x="182" y="140.0" text-anchor="end" font-size="12" fill="#0b0b0b">LLM + source text</text>
+<rect x="190" y="118" width="19.5" height="16" rx="3" fill="#2a78d6"/><text x="214.5" y="130" font-size="11" fill="#0b0b0b">658</text>
+<rect x="190" y="137" width="33.0" height="16" rx="3" fill="#eb6834"/><text x="228.0" y="149" font-size="11" fill="#0b0b0b">1111</text>
+<text x="182" y="194.0" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v1</text>
+<rect x="190" y="172" width="79.5" height="16" rx="3" fill="#2a78d6"/><text x="274.5" y="184" font-size="11" fill="#0b0b0b">2682</text>
+<rect x="190" y="191" width="500.0" height="16" rx="3" fill="#eb6834"/><text x="695.0" y="203" font-size="11" fill="#0b0b0b">16862</text>
+<text x="182" y="248.0" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v2</text>
+<rect x="190" y="226" width="85.7" height="16" rx="3" fill="#2a78d6"/><text x="280.7" y="238" font-size="11" fill="#0b0b0b">2890</text>
+<rect x="190" y="245" width="470.3" height="16" rx="3" fill="#eb6834"/><text x="665.3" y="257" font-size="11" fill="#0b0b0b">15861</text>
+<text x="182" y="302.0" text-anchor="end" font-size="12" fill="#0b0b0b">Rules, gold intent</text>
+<rect x="190" y="280" width="1.0" height="16" rx="3" fill="#2a78d6"/><text x="196.0" y="292" font-size="11" fill="#0b0b0b">1</text>
+<rect x="190" y="299" width="1.0" height="16" rx="3" fill="#eb6834"/><text x="196.0" y="311" font-size="11" fill="#0b0b0b">5</text>
 </svg>

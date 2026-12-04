@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 195" width="760" height="195" font-family="Helvetica, Arial, sans-serif">
-<rect width="760" height="195" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" width="760" height="265" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="265" fill="#ffffff"/>
 <text x="16" y="26" font-size="16" font-weight="700" fill="#0b0b0b">Token cost per 100 questions (USD, Groq list price)</text>
 <rect x="16" y="38" width="10" height="10" rx="2" fill="#2a78d6"/><text x="30" y="47" font-size="11" fill="#52514e">Cost</text>
-<text x="182" y="76.5" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v1</text>
-<rect x="190" y="64" width="41.7" height="16" rx="3" fill="#2a78d6"/><text x="236.7" y="76" font-size="11" fill="#0b0b0b">$0.083</text>
-<text x="182" y="111.5" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v2</text>
-<rect x="190" y="99" width="48.9" height="16" rx="3" fill="#2a78d6"/><text x="243.9" y="111" font-size="11" fill="#0b0b0b">$0.098</text>
-<text x="182" y="146.5" text-anchor="end" font-size="12" fill="#0b0b0b">Rules, gold intent</text>
-<rect x="190" y="134" width="1.0" height="16" rx="3" fill="#2a78d6"/><text x="196.0" y="146" font-size="11" fill="#0b0b0b">$0.000</text>
+<text x="182" y="76.5" text-anchor="end" font-size="12" fill="#0b0b0b">LLM only</text>
+<rect x="190" y="64" width="20.7" height="16" rx="3" fill="#2a78d6"/><text x="215.7" y="76" font-size="11" fill="#0b0b0b">$0.041</text>
+<text x="182" y="111.5" text-anchor="end" font-size="12" fill="#0b0b0b">LLM + source text</text>
+<rect x="190" y="99" width="18.9" height="16" rx="3" fill="#2a78d6"/><text x="213.9" y="111" font-size="11" fill="#0b0b0b">$0.038</text>
+<text x="182" y="146.5" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v1</text>
+<rect x="190" y="134" width="41.7" height="16" rx="3" fill="#2a78d6"/><text x="236.7" y="146" font-size="11" fill="#0b0b0b">$0.083</text>
+<text x="182" y="181.5" text-anchor="end" font-size="12" fill="#0b0b0b">InterfaceDNA, prompt v2</text>
+<rect x="190" y="169" width="48.7" height="16" rx="3" fill="#2a78d6"/><text x="243.7" y="181" font-size="11" fill="#0b0b0b">$0.097</text>
+<text x="182" y="216.5" text-anchor="end" font-size="12" fill="#0b0b0b">Rules, gold intent</text>
+<rect x="190" y="204" width="1.0" height="16" rx="3" fill="#2a78d6"/><text x="196.0" y="216" font-size="11" fill="#0b0b0b">$0.000</text>
 </svg>
